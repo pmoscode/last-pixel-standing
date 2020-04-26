@@ -5,9 +5,12 @@ export var MAX_SPEED = 80
 export var ROLL_SPEED = 120
 export var FRICTION = 500
 
+signal player_died
+
 onready var animationPlayer = $AnimationPlayer
 onready var animationTree = $AnimationTree
 onready var animationState = animationTree.get("parameters/playback")
+onready var hurtbox = $Hurtbox
 
 var velocity = Vector2.ZERO
 
@@ -35,3 +38,9 @@ func _physics_process(delta):
 	
 func move():
 	velocity = move_and_slide(velocity)
+
+
+func _on_Hurtbox_area_entered(area):
+	hurtbox.create_hit_effect()
+	print("player died")
+	# emit_signal("player_died")
