@@ -4,12 +4,11 @@
 [ext_resource path="res://Shadows/LargeShadow.png" type="Texture" id=2]
 [ext_resource path="res://Player/Player.gd" type="Script" id=3]
 
-[sub_resource type="CapsuleShape2D" id=9]
+[sub_resource type="CapsuleShape2D" id=1]
 radius = 6.19275
 height = 10.7001
 
-[sub_resource type="Animation" id=1]
-resource_name = "Idle_down"
+[sub_resource type="Animation" id=2]
 length = 0.4
 tracks/0/type = "value"
 tracks/0/path = NodePath("Player:frame")
@@ -56,7 +55,7 @@ tracks/0/keys = {
 "values": [ 28 ]
 }
 
-[sub_resource type="Animation" id=7]
+[sub_resource type="Animation" id=5]
 resource_name = "Idle_up"
 length = 0.4
 tracks/0/type = "value"
@@ -72,8 +71,7 @@ tracks/0/keys = {
 "values": [ 40 ]
 }
 
-[sub_resource type="Animation" id=2]
-resource_name = "Run_down"
+[sub_resource type="Animation" id=6]
 length = 0.8
 loop = true
 tracks/0/type = "value"
@@ -89,8 +87,7 @@ tracks/0/keys = {
 "values": [ 3, 5 ]
 }
 
-[sub_resource type="Animation" id=5]
-resource_name = "Run_left"
+[sub_resource type="Animation" id=7]
 length = 0.8
 loop = true
 tracks/0/type = "value"
@@ -106,8 +103,7 @@ tracks/0/keys = {
 "values": [ 15, 17 ]
 }
 
-[sub_resource type="Animation" id=6]
-resource_name = "Run_right"
+[sub_resource type="Animation" id=8]
 length = 0.8
 loop = true
 tracks/0/type = "value"
@@ -123,8 +119,7 @@ tracks/0/keys = {
 "values": [ 27, 29 ]
 }
 
-[sub_resource type="Animation" id=8]
-resource_name = "Run_up"
+[sub_resource type="Animation" id=9]
 length = 0.8
 loop = true
 tracks/0/type = "value"
@@ -165,47 +160,47 @@ min_space = Vector2( -1, -1.1 )
 max_space = Vector2( 1, 1.1 )
 blend_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id=18]
+[sub_resource type="AnimationNodeAnimation" id=15]
 animation = "Run_left"
 
-[sub_resource type="AnimationNodeAnimation" id=19]
+[sub_resource type="AnimationNodeAnimation" id=16]
 animation = "Run_right"
 
-[sub_resource type="AnimationNodeAnimation" id=20]
+[sub_resource type="AnimationNodeAnimation" id=17]
 animation = "Run_down"
 
-[sub_resource type="AnimationNodeAnimation" id=21]
+[sub_resource type="AnimationNodeAnimation" id=18]
 animation = "Run_up"
 
-[sub_resource type="AnimationNodeBlendSpace2D" id=15]
-blend_point_0/node = SubResource( 18 )
+[sub_resource type="AnimationNodeBlendSpace2D" id=19]
+blend_point_0/node = SubResource( 15 )
 blend_point_0/pos = Vector2( -1, 0 )
-blend_point_1/node = SubResource( 19 )
+blend_point_1/node = SubResource( 16 )
 blend_point_1/pos = Vector2( 1, 0 )
-blend_point_2/node = SubResource( 20 )
+blend_point_2/node = SubResource( 17 )
 blend_point_2/pos = Vector2( 0, 1.1 )
-blend_point_3/node = SubResource( 21 )
+blend_point_3/node = SubResource( 18 )
 blend_point_3/pos = Vector2( 0, -1.1 )
 min_space = Vector2( -1, -1.1 )
 max_space = Vector2( 1, 1.1 )
 blend_mode = 1
 
-[sub_resource type="AnimationNodeStateMachineTransition" id=22]
+[sub_resource type="AnimationNodeStateMachineTransition" id=20]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id=23]
+[sub_resource type="AnimationNodeStateMachineTransition" id=21]
 
-[sub_resource type="AnimationNodeStateMachine" id=16]
+[sub_resource type="AnimationNodeStateMachine" id=22]
 states/Idle/node = SubResource( 14 )
 states/Idle/position = Vector2( 301, 85 )
-states/Run/node = SubResource( 15 )
+states/Run/node = SubResource( 19 )
 states/Run/position = Vector2( 526, 85 )
-transitions = [ "Idle", "Run", SubResource( 22 ), "Run", "Idle", SubResource( 23 ) ]
+transitions = [ "Idle", "Run", SubResource( 20 ), "Run", "Idle", SubResource( 21 ) ]
 start_node = "Idle"
 
-[sub_resource type="AnimationNodeStateMachinePlayback" id=17]
+[sub_resource type="AnimationNodeStateMachinePlayback" id=23]
 
 [node name="Player" type="KinematicBody2D"]
-position = Vector2( -15.3823, -27.6417 )
+position = Vector2( -15.7145, -32.126 )
 script = ExtResource( 3 )
 
 [node name="Shadow" type="Sprite" parent="."]
@@ -223,21 +218,21 @@ frame = 16
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2( 15.6966, 27.1123 )
 rotation = 1.5708
-shape = SubResource( 9 )
+shape = SubResource( 1 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-anims/Idle_down = SubResource( 1 )
+anims/Idle_down = SubResource( 2 )
 anims/Idle_left = SubResource( 3 )
 anims/Idle_right = SubResource( 4 )
-anims/Idle_up = SubResource( 7 )
-anims/Run_down = SubResource( 2 )
-anims/Run_left = SubResource( 5 )
-anims/Run_right = SubResource( 6 )
-anims/Run_up = SubResource( 8 )
+anims/Idle_up = SubResource( 5 )
+anims/Run_down = SubResource( 6 )
+anims/Run_left = SubResource( 7 )
+anims/Run_right = SubResource( 8 )
+anims/Run_up = SubResource( 9 )
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-tree_root = SubResource( 16 )
+tree_root = SubResource( 22 )
 anim_player = NodePath("../AnimationPlayer")
-parameters/playback = SubResource( 17 )
+parameters/playback = SubResource( 23 )
 parameters/Idle/blend_position = Vector2( 0, 0 )
 parameters/Run/blend_position = Vector2( 0, 0 )
