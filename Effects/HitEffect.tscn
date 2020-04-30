@@ -22,9 +22,8 @@ animations = [ {
 } ]
 
 [node name="HitEffect" type="AnimatedSprite"]
+position = Vector2( -0.24826, -12.9095 )
 z_index = 3
 frames = SubResource( 3 )
 animation = "Animation"
-centered = false
-offset = Vector2( 5, 0 )
 script = ExtResource( 1 )

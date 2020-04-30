@@ -24,6 +24,10 @@ config/name="Last Pixel Standing"
 run/main_scene="res://Game.tscn"
 config/icon="res://icon.png"
 
+[autoload]
+
+PlayerData="*res://PlayerData.gd"
+
 [display]
 
 window/size/width=640
@@ -45,7 +49,6 @@ singletons=[ "res://git_api.gdnlib" ]
 2d_physics/layer_4="EnemyHurtbox"
 2d_physics/layer_5="Enemy"
 2d_physics/layer_6="SoftCollisions"
-2d_physics/layer_7="Traps"
 
 [rendering]
 

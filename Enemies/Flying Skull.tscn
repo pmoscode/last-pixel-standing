@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Enemies/GenericEnemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Enemies/Dungeon_Character_2.png" type="Texture" id=2]
+[ext_resource path="res://Shadows/SmallShadow.png" type="Texture" id=3]
+
+[sub_resource type="CapsuleShape2D" id=1]
+radius = 4.65416
+height = 5.06535
+
+[sub_resource type="CapsuleShape2D" id=2]
+radius = 3.57328
+height = 8.57086
+
+[sub_resource type="CapsuleShape2D" id=3]
+radius = 6.19034
+height = 9.86686
+
+[node name="Flying Skull" instance=ExtResource( 1 )]
+MAX_SPEED = 90
+FRICTION = 400
+
+[node name="Shadow" parent="." index="0"]
+texture = ExtResource( 3 )
+
+[node name="Enemy" parent="." index="1"]
+position = Vector2( 0, -12.4563 )
+texture = ExtResource( 2 )
+region_rect = Rect2( 16, 16, 16, 16 )
+
+[node name="CollisionShape2D" parent="." index="2"]
+rotation = 1.5708
+shape = SubResource( 1 )
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
+position = Vector2( 0, -6.20045 )
+shape = SubResource( 2 )
+
+[node name="CollisionShape2D" parent="Hitbox" index="0"]
+position = Vector2( 0.830421, -9.63284 )
+shape = SubResource( 3 )
+
+[editable path="Hurtbox"]
+
+[editable path="Hitbox"]

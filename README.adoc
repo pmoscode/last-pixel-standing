@@ -1,1 +1,9 @@
 ## Last Pixel Standing
+
+
+### TODOS
+
+- hole doesn't affect skull (=> different collision layer)
+- tile "torch" flipped for right wall
+- do some animation on enemies
+- 

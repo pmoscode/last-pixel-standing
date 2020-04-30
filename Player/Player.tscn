@@ -201,29 +201,29 @@ start_node = "Idle"
 [sub_resource type="AnimationNodeStateMachinePlayback" id=23]
 
 [sub_resource type="CapsuleShape2D" id=24]
-radius = 7.95383
+radius = 9.36032
 height = 10.7459
 
 [node name="Player" type="KinematicBody2D"]
-position = Vector2( -15.7145, -32.126 )
+position = Vector2( -0.155106, -0.482731 )
 collision_layer = 2
-collision_mask = 69
 script = ExtResource( 3 )
 
 [node name="Shadow" type="Sprite" parent="."]
-position = Vector2( 0, 18.7622 )
+position = Vector2( -15.4582, -13.9944 )
 texture = ExtResource( 2 )
 centered = false
 
 [node name="Player" type="Sprite" parent="."]
+position = Vector2( -15.4582, -32.7566 )
 texture = ExtResource( 1 )
 centered = false
 vframes = 8
 hframes = 12
-frame = 16
+frame = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( 15.6966, 27.1123 )
+position = Vector2( 0.238417, -5.64432 )
 rotation = 1.5708
 shape = SubResource( 1 )
 
@@ -245,9 +245,10 @@ parameters/Idle/blend_position = Vector2( 0, 0 )
 parameters/Run/blend_position = Vector2( 0, 0 )
 
 [node name="Hurtbox" parent="." instance=ExtResource( 4 )]
+collision_layer = 4
 
 [node name="CollisionShape2D" parent="Hurtbox" index="0"]
-position = Vector2( 16.2762, 17.6048 )
+position = Vector2( 0.0819168, -15.1518 )
 shape = SubResource( 24 )
 [connection signal="area_entered" from="Hurtbox" to="." method="_on_Hurtbox_area_entered"]
 

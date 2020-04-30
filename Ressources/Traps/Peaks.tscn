@@ -9,20 +9,19 @@
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
-"frames": [ ExtResource( 3 ), ExtResource( 1 ), ExtResource( 4 ), ExtResource( 2 ), ExtResource( 4 ), ExtResource( 1 ), ExtResource( 3 ) ],
+"frames": [ ExtResource( 3 ), ExtResource( 1 ), ExtResource( 4 ), ExtResource( 2 ), ExtResource( 4 ), ExtResource( 1 ) ],
 "loop": false,
 "name": "hurt",
-"speed": 5.0
+"speed": 10.0
 } ]
 
-[sub_resource type="RectangleShape2D" id=3]
-extents = Vector2( 16.1372, 16.3153 )
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 16.3855, 16.5636 )
 
-[sub_resource type="RectangleShape2D" id=4]
+[sub_resource type="RectangleShape2D" id=3]
 
 [node name="Peaks" type="Area2D"]
-collision_layer = 64
-collision_mask = 12
+collision_mask = 18
 script = ExtResource( 5 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
@@ -31,13 +30,16 @@ frames = SubResource( 1 )
 animation = "hurt"
 
 [node name="AnimationStartCollision" type="CollisionShape2D" parent="."]
-shape = SubResource( 3 )
+shape = SubResource( 2 )
 
 [node name="Hitbox" parent="." instance=ExtResource( 6 )]
+collision_layer = 64
+collision_mask = 12
 
 [node name="CollisionShape2D" parent="Hitbox" index="0"]
-shape = SubResource( 4 )
+shape = SubResource( 3 )
 [connection signal="body_entered" from="." to="." method="_on_Peaks_body_entered"]
 [connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_Hitbox_area_entered"]
 
 [editable path="Hitbox"]

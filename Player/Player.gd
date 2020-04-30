@@ -1,7 +1,7 @@
 extends KinematicBody2D
 
 export var ACCELERATION = 500
-export var MAX_SPEED = 80
+export var MAX_SPEED = 100
 export var ROLL_SPEED = 120
 export var FRICTION = 500
 
@@ -11,7 +11,9 @@ onready var animationPlayer = $AnimationPlayer
 onready var animationTree = $AnimationTree
 onready var animationState = animationTree.get("parameters/playback")
 onready var hurtbox = $Hurtbox
+onready var sprite = $Player
 
+var walk_direction = 0
 var velocity = Vector2.ZERO
 
 func _ready():
@@ -24,23 +26,22 @@ func _physics_process(delta):
 	input_vector = input_vector.normalized()
 	
 	if input_vector != Vector2.ZERO:
-		# swordHitbox.knockback_vector = input_vector
 		animationTree.set("parameters/Idle/blend_position", input_vector)
 		animationTree.set("parameters/Run/blend_position", input_vector)
 
 		animationState.travel("Run")
+		walk_direction = -input_vector.x
 		velocity = velocity.move_toward(input_vector * MAX_SPEED, ACCELERATION * delta)
 	else:
 		animationState.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 	
-	move()
-	
-func move():
 	velocity = move_and_slide(velocity)
 
-
 func _on_Hurtbox_area_entered(area):
-	hurtbox.create_hit_effect()
+	hurtbox.create_hit_effect(sprite.position, walk_direction)
 	print("player died")
-	# emit_signal("player_died")
+	hurtbox.connect("hurtanimation_finished", self, "player_died_animation_finished")
+
+func player_died_animation_finished():
+	emit_signal("player_died")
