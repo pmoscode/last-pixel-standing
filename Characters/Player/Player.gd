@@ -16,6 +16,8 @@ onready var sprite = $Player
 var walk_direction = 0
 var velocity = Vector2.ZERO
 
+var items = {}
+
 func _ready():
 	animationTree.active = true
 
@@ -37,6 +39,14 @@ func _physics_process(delta):
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 	
 	velocity = move_and_slide(velocity)
+
+func add_item(item):
+	if not items.has(item):
+		items[item] = 1
+	else:
+		items[item] += 1
+	
+	print(items)
 
 func _on_Hurtbox_area_entered(area):
 	hurtbox.create_hit_effect(sprite.position, walk_direction)

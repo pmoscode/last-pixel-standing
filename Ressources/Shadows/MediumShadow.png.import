@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/peaks_3.png-eb33826b54abc7f8b8a49cc3b6d86d34.stex"
+path="res://.import/MediumShadow.png-87a4ee1509d61c7734b1e5cc1f07e563.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Ressources/Traps/peaks/peaks_3.png"
-dest_files=[ "res://.import/peaks_3.png-eb33826b54abc7f8b8a49cc3b6d86d34.stex" ]
+source_file="res://Ressources/Shadows/MediumShadow.png"
+dest_files=[ "res://.import/MediumShadow.png-87a4ee1509d61c7734b1e5cc1f07e563.stex" ]
 
 [params]
 

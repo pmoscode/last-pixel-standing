@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/SmallShadow.png-5e32714e38d94da2c1b597c947bda29e.stex"
+path="res://.import/flamethrower_1_4.png-42194e3952ac23b8a28309f7db432bfc.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Shadows/SmallShadow.png"
-dest_files=[ "res://.import/SmallShadow.png-5e32714e38d94da2c1b597c947bda29e.stex" ]
+source_file="res://Ressources/Traps/Flamethrower/flamethrower_1_4.png"
+dest_files=[ "res://.import/flamethrower_1_4.png-42194e3952ac23b8a28309f7db432bfc.stex" ]
 
 [params]
 

@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/LargeShadow.png-f9f465d3bd6a830d0053dcccc744b5ab.stex"
+path="res://.import/Explosion.png-8cc6683339fb9a09884155aecca9fd5b.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Shadows/LargeShadow.png"
-dest_files=[ "res://.import/LargeShadow.png-f9f465d3bd6a830d0053dcccc744b5ab.stex" ]
+source_file="res://Ressources/Items/Dynamite/Explosion.png"
+dest_files=[ "res://.import/Explosion.png-8cc6683339fb9a09884155aecca9fd5b.stex" ]
 
 [params]
 
