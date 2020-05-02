@@ -17,8 +17,9 @@ func add_item(item):
 	emit_signal("item_changed", item, items[item])
 
 func remove_item(item):
-	if items.has(item):
-		var current_value = items[item]
-		items[item] = clamp(current_value - 1, 0, 50)
-	
+	if has_item(item):
+		items[item] -= 1
 		emit_signal("item_changed", item, items[item])
+
+func has_item(item):
+	return items.has(item) and items[item] > 0

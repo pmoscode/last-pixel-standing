@@ -12,6 +12,9 @@ var player_data = PlayerData
 
 var velocity = Vector2.ZERO
 
+func _ready():
+	hurtbox.connect("hurtanimation_finished", self, "enemy_died_animation_finished")
+
 func _physics_process(delta):
 	if player_data.player != null:
 		var direction = global_position.direction_to(player_data.player.global_position)
@@ -26,7 +29,6 @@ func hurt(hit_points):
 
 func _on_Hurtbox_area_entered(area):
 	hurtbox.create_hit_effect(enemy_sprite.position, velocity.x)
-	hurtbox.connect("hurtanimation_finished", self, "enemy_died_animation_finished")
 
 func enemy_died_animation_finished():
 	queue_free()

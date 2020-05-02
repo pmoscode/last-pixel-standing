@@ -518,13 +518,13 @@ position = Vector2( -66.7423, -255.609 )
 position = Vector2( 203.644, 159.762 )
 
 [node name="Item chest" parent="Items" instance=ExtResource( 14 )]
-position = Vector2( 337.189, 165.176 )
+position = Vector2( 370.061, 162.741 )
 weapon_type = "bear_trap"
 
 [node name="Item chest3" parent="Items" instance=ExtResource( 14 )]
-position = Vector2( 264.751, 161.614 )
+position = Vector2( 283.013, 162.831 )
 weapon_type = "bear_trap"
 
 [node name="Exit" parent="Items" instance=ExtResource( 19 )]
 visible = false
-position = Vector2( 592.389, -128.042 )
+position = Vector2( 660.702, 127.164 )

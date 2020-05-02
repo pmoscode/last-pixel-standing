@@ -9,8 +9,6 @@ func _ready():
 	playerData.connect("item_changed", self, "set_ui_items")
 
 func set_ui_items(item, new_value):
-	print("got item: " + item)
-	print("got value: " + str(new_value))
 	match item:
 		"dynamite":
 			dynamite_count.text = str(new_value)

@@ -20,6 +20,7 @@ var playerData = PlayerData
 
 func _ready():
 	animationTree.active = true
+	hurtbox.connect("hurtanimation_finished", self, "player_died_animation_finished")
 
 func _physics_process(delta):
 	var input_vector = Vector2.ZERO
@@ -42,7 +43,7 @@ func _physics_process(delta):
 	
 	velocity = move_and_slide(velocity)
 
-func add_item(item):
+func add_item(item: String):
 	playerData.add_item(item)
 
 func check_item_drop():
@@ -54,7 +55,6 @@ func check_item_drop():
 
 func die():
 	hurtbox.create_hit_effect(sprite.position, walk_direction)
-	hurtbox.connect("hurtanimation_finished", self, "player_died_animation_finished")
 
 func _on_Hurtbox_area_entered(area):
 	die()
