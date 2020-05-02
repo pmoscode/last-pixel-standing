@@ -5,9 +5,9 @@
 [ext_resource path="res://Overlap/Hitbox.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Characters/Enemies/GenericEnemy.gd" type="Script" id=5]
 
-
-
-[node name="GenericEnemy" type="KinematicBody2D"]
+[node name="GenericEnemy" type="KinematicBody2D" groups=[
+"enemy",
+]]
 collision_layer = 16
 script = ExtResource( 5 )
 

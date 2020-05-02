@@ -21,9 +21,11 @@ func _physics_process(delta):
 	
 	velocity = move_and_slide(velocity)
 
+func hurt(hit_points):
+	_on_Hurtbox_area_entered(null)
+
 func _on_Hurtbox_area_entered(area):
 	hurtbox.create_hit_effect(enemy_sprite.position, velocity.x)
-	print("enemy died")
 	hurtbox.connect("hurtanimation_finished", self, "enemy_died_animation_finished")
 
 func enemy_died_animation_finished():

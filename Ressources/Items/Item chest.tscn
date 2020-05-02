@@ -4,12 +4,13 @@
 [ext_resource path="res://Ressources/Items/Item chest.gd" type="Script" id=2]
 
 [sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 7.02607, 6.1351 )
+extents = Vector2( 13.9587, 12.037 )
 
 [node name="Item chest" type="Area2D"]
 script = ExtResource( 2 )
 
 [node name="Sprite" type="Sprite" parent="."]
+scale = Vector2( 2, 2 )
 texture = ExtResource( 1 )
 region_enabled = true
 region_rect = Rect2( 64, 128, 16, 16 )
