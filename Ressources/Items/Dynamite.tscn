@@ -5,7 +5,6 @@
 [ext_resource path="res://Ressources/Items/Dynamite/Explosion.png" type="Texture" id=3]
 [ext_resource path="res://Ressources/Items/Dynamite.gd" type="Script" id=4]
 
-
 [sub_resource type="AtlasTexture" id=1]
 flags = 4
 atlas = ExtResource( 3 )
@@ -83,20 +82,22 @@ script = ExtResource( 4 )
 
 [node name="Dynamite" type="Sprite" parent="."]
 texture = ExtResource( 2 )
+centered = false
 region_enabled = true
 region_rect = Rect2( 0, 0, 32, 32 )
 
 [node name="Explosion" type="AnimatedSprite" parent="."]
 visible = false
-position = Vector2( 0, -0.24826 )
+position = Vector2( -30.7689, -34.2873 )
 frames = SubResource( 13 )
 animation = "explode"
+centered = false
 
 [node name="Hitbox" parent="." instance=ExtResource( 1 )]
 collision_mask = 12
 
 [node name="CollisionShape2D" parent="Hitbox" index="0"]
-position = Vector2( 1.2413, 1.48956 )
+position = Vector2( 15.9812, 16.7485 )
 rotation = 0.785398
 shape = SubResource( 14 )
 [connection signal="animation_finished" from="Explosion" to="." method="_on_Explosion_animation_finished"]

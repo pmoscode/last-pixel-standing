@@ -19,3 +19,4 @@ region_rect = Rect2( 96, 96, 32, 16 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2( -0.121071, -0.242142 )
 shape = SubResource( 1 )
+[connection signal="body_entered" from="." to="." method="_on_Exit_body_entered"]
