@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://Characters/Player/Player.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Maps/Map_1.tscn" type="PackedScene" id=2]
@@ -8,7 +8,47 @@
 [ext_resource path="res://Ressources/Items/Bear Trap/Bear-trap-open-ui.png" type="Texture" id=15]
 [ext_resource path="res://UI/HUD.gd" type="Script" id=16]
 
+[sub_resource type="DynamicFontData" id=1]
+font_path = "res://UI/fonts/exepixelperfect/EXEPixelPerfect.ttf"
+
+[sub_resource type="DynamicFont" id=2]
+size = 52
+font_data = SubResource( 1 )
+
+[sub_resource type="Animation" id=3]
+resource_name = "fade_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Fader/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=4]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Fader/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
+}
+
 [node name="Game" type="Node2D"]
+pause_mode = 2
 position = Vector2( 4, 0 )
 script = ExtResource( 5 )
 
@@ -22,6 +62,7 @@ limit_bottom = 700
 limit_smoothed = true
 
 [node name="Player" parent="." instance=ExtResource( 1 )]
+pause_mode = 1
 position = Vector2( 450, 325 )
 z_index = 1
 
@@ -88,6 +129,53 @@ text = "0"
 align = 1
 valign = 1
 
+[node name="Countdown" type="Control" parent="CanvasLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Countdown"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Number" type="Label" parent="CanvasLayer/Countdown/CenterContainer"]
+margin_left = 310.0
+margin_top = 219.0
+margin_right = 330.0
+margin_bottom = 261.0
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.964706, 0.619608, 0.619608, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 2
+custom_constants/shadow_offset_y = 2
+text = "3"
+
+[node name="Fader" type="Control" parent="CanvasLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Fader"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AnimationPlayerFader" type="AnimationPlayer" parent="CanvasLayer"]
+anims/fade_in = SubResource( 3 )
+anims/fade_out = SubResource( 4 )
+
 [node name="Map_1" parent="." instance=ExtResource( 2 )]
+
+[node name="CountdownTimer" type="Timer" parent="."]
 [connection signal="player_died" from="Player" to="." method="_on_Player_player_died"]
 [connection signal="player_dropped_item" from="Player" to="." method="_on_Player_player_dropped_item"]
