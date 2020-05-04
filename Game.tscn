@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://Characters/Player/Player.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Maps/Map_1.tscn" type="PackedScene" id=2]
@@ -7,16 +7,10 @@
 [ext_resource path="res://Game.gd" type="Script" id=5]
 [ext_resource path="res://PlayerData.gd" type="Script" id=6]
 [ext_resource path="res://Sounds/Music/level-music.ogg" type="AudioStream" id=7]
+[ext_resource path="res://UI/CustomFont.tres" type="DynamicFont" id=8]
 [ext_resource path="res://Ressources/Items/Dynamite/Dynamite.png" type="Texture" id=14]
 [ext_resource path="res://Ressources/Items/Bear Trap/Bear-trap-open-ui.png" type="Texture" id=15]
 [ext_resource path="res://UI/HUD.gd" type="Script" id=16]
-
-[sub_resource type="DynamicFontData" id=1]
-font_path = "res://UI/fonts/exepixelperfect/EXEPixelPerfect.ttf"
-
-[sub_resource type="DynamicFont" id=2]
-size = 52
-font_data = SubResource( 1 )
 
 [sub_resource type="Animation" id=3]
 resource_name = "fade_in"
@@ -151,12 +145,36 @@ margin_left = 310.0
 margin_top = 219.0
 margin_right = 330.0
 margin_bottom = 261.0
-custom_fonts/font = SubResource( 2 )
+custom_fonts/font = ExtResource( 8 )
 custom_colors/font_color = Color( 0.964706, 0.619608, 0.619608, 1 )
 custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
 custom_constants/shadow_offset_x = 2
 custom_constants/shadow_offset_y = 2
 text = "3"
+
+[node name="GameOver" type="Control" parent="CanvasLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/GameOver"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="GameOver" type="Label" parent="CanvasLayer/GameOver/CenterContainer"]
+visible = false
+margin_left = 234.0
+margin_top = 219.0
+margin_right = 406.0
+margin_bottom = 261.0
+custom_fonts/font = ExtResource( 8 )
+custom_colors/font_color = Color( 0.964706, 0.619608, 0.619608, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 2
+custom_constants/shadow_offset_y = 2
+text = "Game Over"
 
 [node name="Fader" type="Control" parent="CanvasLayer"]
 anchor_right = 1.0

@@ -19,6 +19,7 @@ onready var sound = $AudioStreamPlayer2D
 var walk_direction = 0
 var velocity = Vector2.ZERO
 var playerData = PlayerData
+var is_dead = false
 
 func _ready():
 	hurtbox.get_node("CollisionShape2D").disabled = false
@@ -26,6 +27,12 @@ func _ready():
 	hurtbox.connect("hurtanimation_finished", self, "player_died_animation_finished")
 
 func _physics_process(delta):
+	
+	if is_dead:
+		velocity = Vector2.ZERO
+		animationState.travel("Idle")
+		return
+	
 	var input_vector = Vector2.ZERO
 	input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	input_vector.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
@@ -65,6 +72,7 @@ func _on_Hurtbox_area_entered(area):
 
 func player_died_animation_finished():
 	hurtbox.get_node("CollisionShape2D").disabled = true
+	is_dead = true
 	emit_signal("player_dying")
 
 func _on_AudioStreamPlayer2D_finished():

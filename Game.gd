@@ -10,6 +10,7 @@ onready var player = $Player
 onready var camera = $Camera2D
 onready var countdown_timer = $CountdownTimer
 onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/Number
+onready var game_over_label = $CanvasLayer/GameOver/CenterContainer/GameOver
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
 onready var sound_game_over = $AudioGameOver
 onready var sound_level_complete = $AudioLevelComplete
@@ -110,6 +111,7 @@ func _on_CountdownTimer_timeout():
 
 func _on_animationPlayerFader_animation_finished(anim_name: String):
 	level_music.stop()
+	game_over_label.visible = false
 	match anim_name:
 		"fade_in":
 			start_countdown()
@@ -119,5 +121,4 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 			start_countdown()
 
 func _on_Player_player_dying():
-	# Print Game over on screen
-	pass
+	game_over_label.visible = true
