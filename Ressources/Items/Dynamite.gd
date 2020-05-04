@@ -2,10 +2,12 @@ extends Area2D
 
 onready var sprite = $Dynamite
 onready var animatedSprite = $Explosion
+onready var sound = $AudioStreamPlayer2D
 
 func _on_Hitbox_body_entered(body):
 	animatedSprite.visible = true
 	animatedSprite.play("explode")
+	sound.play()
 
 func _on_Explosion_animation_finished():
 	queue_free()

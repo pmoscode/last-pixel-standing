@@ -6,6 +6,7 @@ export var ROLL_SPEED = 120
 export var FRICTION = 500
 
 signal player_died
+signal player_dying
 signal player_dropped_item(item)
 
 onready var animationPlayer = $AnimationPlayer
@@ -13,12 +14,14 @@ onready var animationTree = $AnimationTree
 onready var animationState = animationTree.get("parameters/playback")
 onready var hurtbox = $Hurtbox
 onready var sprite = $Player
+onready var sound = $AudioStreamPlayer2D
 
 var walk_direction = 0
 var velocity = Vector2.ZERO
 var playerData = PlayerData
 
 func _ready():
+	hurtbox.get_node("CollisionShape2D").disabled = false
 	animationTree.active = true
 	hurtbox.connect("hurtanimation_finished", self, "player_died_animation_finished")
 
@@ -55,9 +58,14 @@ func check_item_drop():
 
 func die():
 	hurtbox.create_hit_effect(sprite.position, walk_direction)
+	sound.play()
 
 func _on_Hurtbox_area_entered(area):
 	die()
 
 func player_died_animation_finished():
+	hurtbox.get_node("CollisionShape2D").disabled = true
+	emit_signal("player_dying")
+
+func _on_AudioStreamPlayer2D_finished():
 	emit_signal("player_died")

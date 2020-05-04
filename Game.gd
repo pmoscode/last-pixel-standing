@@ -11,6 +11,9 @@ onready var camera = $Camera2D
 onready var countdown_timer = $CountdownTimer
 onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/Number
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
+onready var sound_game_over = $AudioGameOver
+onready var sound_level_complete = $AudioLevelComplete
+onready var level_music = $AudioLevelMusic
 
 func _ready():
 	player_data.player = player
@@ -49,6 +52,7 @@ func get_current_map_node():
 
 func change_map():
 	get_current_map_node().get_tree().paused = true
+	sound_level_complete.play()
 	animation_player_fader.play("fade_out")
 
 func start_countdown():
@@ -56,10 +60,12 @@ func start_countdown():
 	countdown_label.visible = true
 	countdown_timer.one_shot = false
 	countdown_timer.start()
+	level_music.play()
 
 func _on_Player_player_died():
-	print("game over")
 	player_data.player = null
+	get_current_map_node().get_tree().paused = true
+	sound_game_over.play()
 	animation_player_fader.play("fade_out")
 
 func _on_Player_player_dropped_item(item: String):
@@ -79,7 +85,6 @@ func _on_Player_player_dropped_item(item: String):
 					item_instance = item_bear_trap.instance()		
 			
 			item_instance.global_position = item_position
-			item_instance.z_index = 2
 			# item_instance.get_node("Hitbox/CollisionShape2D").disabled = true
 			get_current_map_node().get_node("Traps").add_child(item_instance)
 			player_data.remove_item(item)
@@ -104,6 +109,7 @@ func _on_CountdownTimer_timeout():
 		countdown_label.text = str(current_countdown)
 
 func _on_animationPlayerFader_animation_finished(anim_name: String):
+	level_music.stop()
 	match anim_name:
 		"fade_in":
 			start_countdown()
@@ -111,3 +117,7 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 			get_tree().reload_current_scene()
 			setup_map(1)
 			start_countdown()
+
+func _on_Player_player_dying():
+	# Print Game over on screen
+	pass
