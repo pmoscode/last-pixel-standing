@@ -16,8 +16,8 @@ func _ready():
 	player_data.player = player
 	player_data.items = {}
 	animation_player_fader.connect("animation_finished", self, "_on_animationPlayerFader_animation_finished")
-	setup_map(1)
 	countdown_timer.connect("timeout", self, "_on_CountdownTimer_timeout")
+	setup_map(1)
 	
 func setup_map(map: int):
 	current_map = map
@@ -48,18 +48,19 @@ func get_current_map_node():
 	return get_node(get_current_map_name())
 
 func change_map():
-	print("here the next map would come")
-	# setup_map(current_map + 1)	
+	get_current_map_node().get_tree().paused = true
+	animation_player_fader.play("fade_out")
 
 func start_countdown():
 	current_countdown = 3
 	countdown_label.visible = true
+	countdown_timer.one_shot = false
 	countdown_timer.start()
 
 func _on_Player_player_died():
 	print("game over")
 	player_data.player = null
-	get_tree().reload_current_scene()
+	animation_player_fader.play("fade_out")
 
 func _on_Player_player_dropped_item(item: String):
 	if player_data.has_item(item): # or true:
@@ -107,4 +108,6 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 		"fade_in":
 			start_countdown()
 		"fade_out":
-			pass
+			get_tree().reload_current_scene()
+			setup_map(1)
+			start_countdown()
