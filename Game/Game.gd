@@ -3,7 +3,6 @@ extends Node2D
 var item_dynamite = preload("res://Ressources/Items/Dynamite.tscn")
 var item_bear_trap = preload("res://Ressources/Items/BaerTrap.tscn")
 
-var player_data = PlayerData
 var current_map = 1 # Maps 1, 2, 3 are training levels
 var current_countdown = 3
 onready var player = $Player
@@ -11,19 +10,25 @@ onready var camera = $Camera2D
 onready var countdown_timer = $CountdownTimer
 onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/Number
 onready var game_over_label = $CanvasLayer/GameOver/CenterContainer/GameOver
+onready var map_label = $CanvasLayer/HUD/HBoxContainer/MapValue
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
 onready var sound_game_over = $AudioGameOver
 onready var sound_level_complete = $AudioLevelComplete
 onready var level_music = $AudioLevelMusic
 
 func _ready():
-	player_data.player = player
-	player_data.items = {}
+	Global.player = player
+	Global.player_items = {}
 	animation_player_fader.connect("animation_finished", self, "_on_animationPlayerFader_animation_finished")
 	countdown_timer.connect("timeout", self, "_on_CountdownTimer_timeout")
-	setup_map(1)
+	
+	var map_number = get_map_number_from_dificulty(Global.difficulty)
+	setup_map(map_number)
 	
 func setup_map(map: int):
+	if map > Global.map_count:
+		pass # Game won!!!
+	
 	current_map = map
 	var map_name = get_current_map_name()
 	var map_scene = load("res://Maps/" + map_name + ".tscn")
@@ -31,6 +36,7 @@ func setup_map(map: int):
 	map_node.connect("map_finished", self, "change_map")
 	map_node.setup_map(1)
 	setup_environment(map_node)
+	map_label.text = str(map)
 	
 	if has_node(map_name):
 		remove_child(get_node(map_name))
@@ -41,9 +47,20 @@ func setup_map(map: int):
 	
 	animation_player_fader.play("fade_in")
 
+func get_map_number_from_dificulty(difficulty: int):
+	match difficulty:
+		0:
+			continue
+		2:
+			return 1
+		_:
+			return 4
+		
+	
 func setup_environment(settings: Node2D):	
 	camera.limit_right = settings.camera_limit_right
 	camera.limit_bottom = settings.camera_limit_bottom
+	player.position = settings.player_position
 
 func get_current_map_name():
 	return "Map_" + str(current_map)
@@ -64,13 +81,13 @@ func start_countdown():
 	level_music.play()
 
 func _on_Player_player_died():
-	player_data.player = null
+	Global.player = null
 	get_current_map_node().get_tree().paused = true
 	sound_game_over.play()
 	animation_player_fader.play("fade_out")
 
 func _on_Player_player_dropped_item(item: String):
-	if player_data.has_item(item): # or true:
+	if Global.has_player_item(item): # or true:
 		var direction = player.velocity.normalized() * Vector2(-1, -1)
 		var correction = Vector2(40, 15) # Why the hell I have to do this???
 		var check_correction = Vector2(-55, -30) # Why the hell I have to do this too???
@@ -88,7 +105,7 @@ func _on_Player_player_dropped_item(item: String):
 			item_instance.global_position = item_position
 			# item_instance.get_node("Hitbox/CollisionShape2D").disabled = true
 			get_current_map_node().get_node("Traps").add_child(item_instance)
-			player_data.remove_item(item)
+			Global.remove_item_from_player(item)
 		else:
 			print("Object on position: " + str(item_position))
 
@@ -112,13 +129,15 @@ func _on_CountdownTimer_timeout():
 func _on_animationPlayerFader_animation_finished(anim_name: String):
 	level_music.stop()
 	game_over_label.visible = false
+	get_current_map_node().get_tree().paused = false
 	match anim_name:
 		"fade_in":
 			start_countdown()
-		"fade_out":
-			get_tree().reload_current_scene()
-			setup_map(1)
+		"fade_out_next_level":
+			setup_map(current_map + 1)
 			start_countdown()
+		"fade_out_player_died":
+			get_tree().change_scene("res://UI/MainMenu.tscn")
 
 func _on_Player_player_dying():
 	game_over_label.visible = true

@@ -15,4 +15,5 @@ func _on_Hitbox_area_entered(area):
 	open_sprite.visible = false
 	close_sprite.visible = true
 	sound.play()
-	self.remove_child(hitbox)  # When "Hitbox" removed => Player's / Enemy's "hurtbox" won't notified 
+	call_deferred("remove_child", hitbox)
+	# self.remove_child(hitbox)  # When "Hitbox" removed => Player's / Enemy's "hurtbox" won't notified 

@@ -3,10 +3,8 @@ extends Control
 onready var dynamite_count = $HBoxContainer/DynamiteCount
 onready var beartrap_count = $HBoxContainer/BaerTrapCount
 
-onready var playerData = PlayerData
-
 func _ready():
-	playerData.connect("item_changed", self, "set_ui_items")
+	Global.connect("player_item_changed", self, "set_ui_items")
 
 func set_ui_items(item, new_value):
 	match item:

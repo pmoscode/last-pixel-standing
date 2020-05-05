@@ -1,19 +1,28 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=17 format=2]
 
-[ext_resource path="res://Characters/Player/Player.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Maps/Map_1.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Sounds/Level/game-over.wav" type="AudioStream" id=3]
-[ext_resource path="res://Sounds/Level/level-complete.wav" type="AudioStream" id=4]
-[ext_resource path="res://Game.gd" type="Script" id=5]
-[ext_resource path="res://PlayerData.gd" type="Script" id=6]
-[ext_resource path="res://Sounds/Music/level-music.ogg" type="AudioStream" id=7]
-[ext_resource path="res://UI/CustomFont.tres" type="DynamicFont" id=8]
-[ext_resource path="res://Ressources/Items/Dynamite/Dynamite.png" type="Texture" id=14]
-[ext_resource path="res://Ressources/Items/Bear Trap/Bear-trap-open-ui.png" type="Texture" id=15]
-[ext_resource path="res://UI/HUD.gd" type="Script" id=16]
+[ext_resource path="res://Game/Game.gd" type="Script" id=2]
+[ext_resource path="res://UI/HUD.gd" type="Script" id=3]
+[ext_resource path="res://Ressources/Items/Bear Trap/Bear-trap-open-ui.png" type="Texture" id=4]
+[ext_resource path="res://Ressources/Items/Dynamite/Dynamite.png" type="Texture" id=5]
+[ext_resource path="res://UI/CustomFont.tres" type="DynamicFont" id=6]
+[ext_resource path="res://Sounds/Level/game-over.wav" type="AudioStream" id=7]
+[ext_resource path="res://Sounds/Level/level-complete.wav" type="AudioStream" id=8]
+[ext_resource path="res://Sounds/Music/level-music.ogg" type="AudioStream" id=9]
+[ext_resource path="res://Characters/Player/Player.tscn" type="PackedScene" id=10]
+[ext_resource path="res://Maps/Map_1.tscn" type="PackedScene" id=11]
 
-[sub_resource type="Animation" id=3]
-resource_name = "fade_in"
+[sub_resource type="DynamicFontData" id=1]
+font_path = "res://UI/fonts/exepixelperfect/EXEPixelPerfect.ttf"
+
+[sub_resource type="DynamicFont" id=2]
+size = 30
+font_data = SubResource( 1 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 30
+font_data = SubResource( 1 )
+
+[sub_resource type="Animation" id=4]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -28,8 +37,24 @@ tracks/0/keys = {
 "values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
 }
 
-[sub_resource type="Animation" id=4]
-resource_name = "fade_out"
+[sub_resource type="Animation" id=6]
+resource_name = "fade_out_next_level"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Fader/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
+}
+
+[sub_resource type="Animation" id=5]
+resource_name = "fade_out_player_died"
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -47,10 +72,10 @@ tracks/0/keys = {
 [node name="Game" type="Node2D"]
 pause_mode = 2
 position = Vector2( 4, 0 )
-script = ExtResource( 5 )
+script = ExtResource( 2 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2( 450, 325 )
+position = Vector2( 200, 150 )
 current = true
 limit_left = 0
 limit_top = 0
@@ -58,23 +83,20 @@ limit_right = 1000
 limit_bottom = 700
 limit_smoothed = true
 
-[node name="Player" parent="." instance=ExtResource( 1 )]
+[node name="Player" parent="." instance=ExtResource( 10 )]
 pause_mode = 1
-position = Vector2( 450, 325 )
+position = Vector2( 200, 150 )
 z_index = 1
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
 remote_path = NodePath("../../Camera2D")
-
-[node name="PlayerData" type="Node2D" parent="."]
-script = ExtResource( 6 )
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="HUD" type="Control" parent="CanvasLayer"]
 anchor_right = 1.0
 margin_bottom = 43.0
-script = ExtResource( 16 )
+script = ExtResource( 3 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -91,7 +113,7 @@ margin_top = 5.0
 margin_right = 32.0
 margin_bottom = 37.0
 size_flags_vertical = 4
-texture = ExtResource( 14 )
+texture = ExtResource( 5 )
 
 [node name="DynamiteCount" type="Label" parent="CanvasLayer/HUD/HBoxContainer"]
 margin_left = 36.0
@@ -114,7 +136,7 @@ margin_top = 8.0
 margin_right = 88.0
 margin_bottom = 35.0
 size_flags_vertical = 4
-texture = ExtResource( 15 )
+texture = ExtResource( 4 )
 
 [node name="BaerTrapCount" type="Label" parent="CanvasLayer/HUD/HBoxContainer"]
 margin_left = 92.0
@@ -123,6 +145,33 @@ margin_right = 100.0
 margin_bottom = 28.0
 size_flags_horizontal = 4
 text = "0"
+align = 1
+valign = 1
+
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/HUD/HBoxContainer"]
+margin_left = 104.0
+margin_right = 108.0
+margin_bottom = 43.0
+
+[node name="MapLabel" type="Label" parent="CanvasLayer/HUD/HBoxContainer"]
+margin_left = 112.0
+margin_top = 9.0
+margin_right = 149.0
+margin_bottom = 33.0
+size_flags_horizontal = 4
+custom_fonts/font = SubResource( 2 )
+text = "Map:"
+align = 1
+valign = 1
+
+[node name="MapValue" type="Label" parent="CanvasLayer/HUD/HBoxContainer"]
+margin_left = 153.0
+margin_top = 9.0
+margin_right = 164.0
+margin_bottom = 33.0
+size_flags_horizontal = 4
+custom_fonts/font = SubResource( 3 )
+text = "1"
 align = 1
 valign = 1
 
@@ -145,7 +194,7 @@ margin_left = 310.0
 margin_top = 219.0
 margin_right = 330.0
 margin_bottom = 261.0
-custom_fonts/font = ExtResource( 8 )
+custom_fonts/font = ExtResource( 6 )
 custom_colors/font_color = Color( 0.964706, 0.619608, 0.619608, 1 )
 custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
 custom_constants/shadow_offset_x = 2
@@ -169,7 +218,7 @@ margin_left = 234.0
 margin_top = 219.0
 margin_right = 406.0
 margin_bottom = 261.0
-custom_fonts/font = ExtResource( 8 )
+custom_fonts/font = ExtResource( 6 )
 custom_colors/font_color = Color( 0.964706, 0.619608, 0.619608, 1 )
 custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
 custom_constants/shadow_offset_x = 2
@@ -177,6 +226,7 @@ custom_constants/shadow_offset_y = 2
 text = "Game Over"
 
 [node name="Fader" type="Control" parent="CanvasLayer"]
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 __meta__ = {
@@ -186,29 +236,30 @@ __meta__ = {
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/Fader"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color( 0, 0, 0, 1 )
+color = Color( 0, 0, 0, 0 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="AnimationPlayerFader" type="AnimationPlayer" parent="CanvasLayer"]
-anims/fade_in = SubResource( 3 )
-anims/fade_out = SubResource( 4 )
+anims/fade_in = SubResource( 4 )
+anims/fade_out_next_level = SubResource( 6 )
+anims/fade_out_player_died = SubResource( 5 )
 
-[node name="Map_1" parent="." instance=ExtResource( 2 )]
+[node name="Map_1" parent="." instance=ExtResource( 11 )]
 
 [node name="CountdownTimer" type="Timer" parent="."]
 
 [node name="AudioGameOver" type="AudioStreamPlayer2D" parent="."]
 position = Vector2( 450, 325 )
-stream = ExtResource( 3 )
+stream = ExtResource( 7 )
 
 [node name="AudioLevelComplete" type="AudioStreamPlayer2D" parent="."]
 position = Vector2( 450, 325 )
-stream = ExtResource( 4 )
+stream = ExtResource( 8 )
 
 [node name="AudioLevelMusic" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource( 7 )
+stream = ExtResource( 9 )
 [connection signal="player_died" from="Player" to="." method="_on_Player_player_died"]
 [connection signal="player_dropped_item" from="Player" to="." method="_on_Player_player_dropped_item"]
 [connection signal="player_dying" from="Player" to="." method="_on_Player_player_dying"]

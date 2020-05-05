@@ -18,7 +18,6 @@ onready var sound = $AudioStreamPlayer2D
 
 var walk_direction = 0
 var velocity = Vector2.ZERO
-var playerData = PlayerData
 var is_dead = false
 
 func _ready():
@@ -54,7 +53,7 @@ func _physics_process(delta):
 	velocity = move_and_slide(velocity)
 
 func add_item(item: String):
-	playerData.add_item(item)
+	Global.add_item_to_player(item)
 
 func check_item_drop():
 	if Input.is_action_just_pressed("ui_item_1"):

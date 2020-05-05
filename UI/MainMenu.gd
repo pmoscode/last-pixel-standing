@@ -1,0 +1,36 @@
+extends Control
+
+onready var difficulty_dialog = $DifficultyDialog
+onready var difficulty_label = $MarginContainer/VBoxContainer/VBoxContainer/Difficulty
+
+func _ready():
+	var difficulty_settings = $DifficultyDialog/ItemList
+	difficulty_settings.add_item(Global.difficulty_options.ewt)
+	difficulty_settings.add_item(Global.difficulty_options.ewot)
+	difficulty_settings.add_item(Global.difficulty_options.nwt)
+	difficulty_settings.add_item(Global.difficulty_options.nwot)
+	difficulty_settings.add_item(Global.difficulty_options.h)
+	difficulty_settings.add_item(Global.difficulty_options.n)
+	
+	change_difficulty_button_text()
+	
+func change_difficulty_button_text():
+	var difficulty = Global.difficulty
+	var difficulty_key = Global.get_difficulty_of_menu_index(difficulty)
+	
+	var text = "Difficulty (" + Global.difficulty_options[difficulty_key] + ")"
+	difficulty_label.text = text
+
+func _on_StartGame_pressed():
+	get_tree().change_scene("res://Game/Game.tscn")
+
+func _on_Difficulty_pressed():
+	difficulty_dialog.popup()
+
+func _on_Exit_pressed():
+	get_tree().quit()
+
+func _on_ItemList_item_selected(index):
+	Global.difficulty = index
+	difficulty_dialog.hide()
+	change_difficulty_button_text()

@@ -9,7 +9,6 @@ onready var hitbox = $Hitbox
 onready var enemy_sprite = $Enemy
 onready var sound = $AudioStreamPlayer2D
 
-var player_data = PlayerData
 var velocity = Vector2.ZERO
 var is_dead = false
 
@@ -19,8 +18,8 @@ func _ready():
 	hurtbox.connect("hurtanimation_finished", self, "enemy_died_animation_finished")
 
 func _physics_process(delta):
-	if player_data.player != null and not is_dead:
-		var direction = global_position.direction_to(player_data.player.global_position)
+	if Global.player != null and not is_dead:
+		var direction = global_position.direction_to(Global.player.global_position)
 		velocity = velocity.move_toward(direction * MAX_SPEED, ACCELERATION * delta)
 
 	if is_dead:
