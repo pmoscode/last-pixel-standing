@@ -1,12 +1,20 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://Maps/BaseMap.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Game/TextBlock.tscn" type="PackedScene" id=2]
 [ext_resource path="res://Ressources/Items/Dynamite.tscn" type="PackedScene" id=11]
 [ext_resource path="res://Characters/Enemies/Priest.tscn" type="PackedScene" id=16]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 188.257, 28.7593 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 188.257, 19.8341 )
 
 [node name="Map_1" instance=ExtResource( 1 )]
 camera_limit_right = 650
 camera_limit_bottom = 500
+player_position = Vector2( 92, 110 )
 
 [node name="Floor" parent="." index="0"]
 position = Vector2( -53.5706, -48.7007 )
@@ -23,3 +31,41 @@ position = Vector2( 493.801, 364.074 )
 
 [node name="Priest" parent="Enemies" index="0" instance=ExtResource( 16 )]
 position = Vector2( 529.826, 129.295 )
+
+[node name="First_hint" parent="." index="6" instance=ExtResource( 2 )]
+position = Vector2( 0, -0.657898 )
+text_string = "Hi there! You noticed the priest on the right side? He tries to move towards you. You don't want to know, what he will do to you when he gets you... 
+But you can escape him... 
+Move down... "
+box_dimension = Vector2( 230, 100 )
+
+[node name="TextBox" parent="First_hint" index="0"]
+margin_left = 187.259
+margin_top = 52.05
+margin_right = 367.259
+margin_bottom = 132.05
+
+[node name="CollisionShape2D" parent="First_hint/ContactArea" index="0"]
+position = Vector2( 222.134, 196.351 )
+shape = SubResource( 1 )
+
+[node name="Second_hint" parent="." index="7" instance=ExtResource( 2 )]
+position = Vector2( 0, -0.657898 )
+text_string = "... You can try to guide him to that explosive on the right side...
+Try it out, and when done, you're done with this first level.
+Then head upwards to the exit..."
+box_dimension = Vector2( 200, 90 )
+
+[node name="TextBox" parent="Second_hint" index="0"]
+margin_left = 55.3665
+margin_top = 345.584
+margin_right = 235.367
+margin_bottom = 425.584
+
+[node name="CollisionShape2D" parent="Second_hint/ContactArea" index="0"]
+position = Vector2( 223.126, 309.401 )
+shape = SubResource( 2 )
+
+[editable path="First_hint"]
+
+[editable path="Second_hint"]

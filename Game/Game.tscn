@@ -37,7 +37,7 @@ tracks/0/keys = {
 "values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
 }
 
-[sub_resource type="Animation" id=6]
+[sub_resource type="Animation" id=5]
 resource_name = "fade_out_next_level"
 length = 2.0
 tracks/0/type = "value"
@@ -53,8 +53,7 @@ tracks/0/keys = {
 "values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
 }
 
-[sub_resource type="Animation" id=5]
-resource_name = "fade_out_player_died"
+[sub_resource type="Animation" id=6]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -243,8 +242,8 @@ __meta__ = {
 
 [node name="AnimationPlayerFader" type="AnimationPlayer" parent="CanvasLayer"]
 anims/fade_in = SubResource( 4 )
-anims/fade_out_next_level = SubResource( 6 )
-anims/fade_out_player_died = SubResource( 5 )
+anims/fade_out_next_level = SubResource( 5 )
+anims/fade_out_player_died = SubResource( 6 )
 
 [node name="Map_1" parent="." instance=ExtResource( 11 )]
 

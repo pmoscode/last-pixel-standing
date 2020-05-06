@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Maps/BaseMap.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Game/TextBlock.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Characters/Enemies/Skeleton.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Ressources/Items/Item chest.tscn" type="PackedScene" id=4]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 142.158, 16.8814 )
+
+[node name="Map_2" instance=ExtResource( 1 )]
+camera_limit_right = 650
+camera_limit_bottom = 500
+player_position = Vector2( 92, 110 )
+
+[node name="Floor" parent="." index="0"]
+position = Vector2( -53.5706, -48.7007 )
+scale = Vector2( 0.816982, 1.2595 )
+
+[node name="TileMap" parent="." index="1"]
+tile_data = PoolIntArray( -1, 13, 0, -65536, 13, 0, -65535, 13, 0, -65534, 13, 0, -65533, 13, 0, -65532, 13, 0, -65531, 13, 0, -65530, 13, 0, -65529, 13, 0, -65528, 13, 0, -65527, 13, 0, -65526, 13, 0, -65525, 13, 0, -65524, 13, 0, -65523, 13, 0, -65522, 13, 0, -65521, 13, 0, -65520, 13, 0, -65519, 13, 0, -65518, 13, 0, -65517, 13, 0, -65516, 13, 0, 65535, 13, 0, 0, 0, 0, 1, 9, 0, 2, 10, 0, 3, 10, 0, 4, 8, 0, 5, 9, 0, 6, 10, 0, 7, 10, 0, 8, 8, 0, 9, 10, 0, 10, 8, 0, 11, 10, 0, 12, 10, 0, 13, 7, 0, 14, 0, 0, 15, 10, 0, 16, 9, 0, 17, 10, 0, 18, 9, 0, 19, 6, 0, 20, 13, 0, 131071, 13, 0, 65536, 1, 0, 65549, 7, 0, 65550, 1, 0, 65555, 7, 0, 65556, 13, 0, 196607, 13, 0, 131072, 0, 0, 131085, 6, 0, 131086, 0, 0, 131091, 7, 0, 131092, 13, 0, 262143, 13, 0, 196608, 0, 0, 196621, 7, 0, 196622, 1, 0, 196627, 6, 0, 196628, 13, 0, 327679, 13, 0, 262144, 1, 0, 262157, 6, 0, 262158, 0, 0, 262163, 7, 0, 262164, 13, 0, 393215, 13, 0, 327680, 0, 0, 327693, 6, 0, 327694, 1, 0, 327699, 7, 0, 327700, 13, 0, 458751, 13, 0, 393216, 1, 0, 393229, 6, 0, 393230, 0, 0, 393235, 6, 0, 393236, 13, 0, 524287, 13, 0, 458752, 0, 0, 458758, 11, 0, 458759, 12, 0, 458761, 11, 0, 458762, 3, 0, 458763, 4, 0, 458764, 3, 0, 458765, 5, 0, 458766, 0, 0, 458771, 7, 0, 458772, 13, 0, 589823, 13, 0, 524288, 0, 0, 524294, 6, 0, 524295, 0, 0, 524297, 7, 0, 524298, 13, 0, 524299, 13, 0, 524300, 13, 0, 524301, 13, 0, 524302, 1, 0, 524307, 7, 0, 524308, 13, 0, 655359, 13, 0, 589824, 1, 0, 589830, 7, 0, 589831, 1, 0, 589833, 7, 0, 589834, 13, 0, 589835, 13, 0, 589836, 13, 0, 589837, 13, 0, 589838, 0, 0, 589843, 6, 0, 589844, 13, 0, 720895, 13, 0, 655360, 0, 0, 655366, 6, 0, 655367, 0, 0, 655369, 7, 0, 655370, 13, 0, 655371, 13, 0, 655372, 13, 0, 655373, 13, 0, 655374, 1, 0, 655379, 6, 0, 655380, 13, 0, 786431, 13, 0, 720896, 1, 0, 720902, 6, 0, 720903, 1, 0, 720905, 9, 0, 720906, 10, 0, 720907, 9, 0, 720908, 10, 0, 720909, 9, 0, 720910, 8, 0, 720915, 7, 0, 720916, 13, 0, 851967, 13, 0, 786432, 0, 0, 786438, 7, 0, 786439, 0, 0, 786451, 6, 0, 786452, 13, 0, 917503, 13, 0, 851968, 1, 0, 851974, 6, 0, 851975, 2, 0, 851976, 3, 0, 851977, 4, 0, 851978, 3, 0, 851979, 4, 0, 851980, 3, 0, 851981, 4, 0, 851982, 12, 0, 851987, 6, 0, 851988, 13, 0, 983039, 13, 0, 917504, 2, 0, 917505, 3, 0, 917506, 4, 0, 917507, 3, 0, 917508, 3, 0, 917509, 4, 0, 917510, 5, 0, 917511, 13, 0, 917512, 13, 0, 917513, 13, 0, 917514, 13, 0, 917515, 13, 0, 917516, 13, 0, 917517, 13, 0, 917518, 2, 0, 917519, 4, 0, 917520, 4, 0, 917521, 3, 0, 917522, 3, 0, 917523, 5, 0, 917524, 13, 0, 1048575, 13, 0, 983040, 13, 0, 983041, 13, 0, 983042, 13, 0, 983043, 13, 0, 983044, 13, 0, 983045, 13, 0, 983046, 13, 0, 983047, 13, 0, 983048, 13, 0, 983049, 13, 0, 983050, 13, 0, 983051, 13, 0, 983052, 13, 0, 983053, 13, 0, 983054, 13, 0, 983055, 13, 0, 983056, 13, 0, 983057, 13, 0, 983058, 13, 0, 983059, 13, 0, 983060, 13, 0 )
+
+[node name="Exit" parent="Items" index="0"]
+position = Vector2( 305.315, 31.9114 )
+
+[node name="Item chest" parent="Items" index="1" instance=ExtResource( 4 )]
+position = Vector2( 349.138, 118.937 )
+weapon_type = "bear_trap"
+
+[node name="Skeleton" parent="Enemies" index="0" instance=ExtResource( 3 )]
+position = Vector2( 536.26, 203.264 )
+
+[node name="TextBlock" parent="." index="6" instance=ExtResource( 2 )]
+position = Vector2( 200.489, 148.736 )
+z_index = 2
+text_string = "So, the next one.
+You see the wonderful chest over there? Inside you will will find a bear trap.
+Place the bear trap inside the hall way (by pressing \"2\") in the middle and guard the skeleton to it...
+
+BUT, place the trap while running. If you place the trap while standing, you will kill yourself!!"
+box_dimension = Vector2( 230, 180 )
+
+[node name="TextBox" parent="TextBlock" index="0"]
+margin_left = -180.659
+margin_top = 135.63
+margin_right = -0.658905
+margin_bottom = 215.63
+
+[node name="TextureRect3" parent="TextBlock/TextBox/HBoxContainer" index="1"]
+margin_right = 173.0
+
+[node name="TextureRect2" parent="TextBlock/TextBox/HBoxContainer" index="2"]
+margin_left = 173.0
+margin_right = 179.0
+
+[node name="CollisionShape2D" parent="TextBlock/ContactArea" index="0"]
+position = Vector2( -32.2281, 16.8814 )
+rotation = -0.785398
+shape = SubResource( 1 )
+
+[editable path="TextBlock"]

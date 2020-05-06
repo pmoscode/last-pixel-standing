@@ -38,8 +38,7 @@ func setup_map(map: int):
 	setup_environment(map_node)
 	map_label.text = str(map)
 	
-	if has_node(map_name):
-		remove_child(get_node(map_name))
+	remove_existing_map_nodes()
 	
 	add_child(map_node)
 	map_node.pause_mode = Node.PAUSE_MODE_STOP
@@ -55,8 +54,13 @@ func get_map_number_from_dificulty(difficulty: int):
 			return 1
 		_:
 			return 4
-		
-	
+
+func remove_existing_map_nodes():
+	var nodes = get_children()
+	for node in nodes:
+		if node.name.begins_with("Map_"):
+			remove_child(node)
+
 func setup_environment(settings: Node2D):	
 	camera.limit_right = settings.camera_limit_right
 	camera.limit_bottom = settings.camera_limit_bottom
@@ -71,9 +75,10 @@ func get_current_map_node():
 func change_map():
 	get_current_map_node().get_tree().paused = true
 	sound_level_complete.play()
-	animation_player_fader.play("fade_out")
+	animation_player_fader.play("fade_out_next_level")
 
 func start_countdown():
+	get_current_map_node().get_tree().paused = true
 	current_countdown = 3
 	countdown_label.visible = true
 	countdown_timer.one_shot = false
@@ -84,13 +89,13 @@ func _on_Player_player_died():
 	Global.player = null
 	get_current_map_node().get_tree().paused = true
 	sound_game_over.play()
-	animation_player_fader.play("fade_out")
+	animation_player_fader.play("fade_out_player_died")
 
 func _on_Player_player_dropped_item(item: String):
 	if Global.has_player_item(item): # or true:
 		var direction = player.velocity.normalized() * Vector2(-1, -1)
-		var correction = Vector2(40, 15) # Why the hell I have to do this???
-		var check_correction = Vector2(-55, -30) # Why the hell I have to do this too???
+		var correction = Vector2(-10, -10)
+		var check_correction = Vector2.ZERO # Vector2(-55, -30) # Why the hell I have to do this too???
 		var item_position = player.global_position + correction + (direction * Vector2(40, 40))
 		var object_check_position = item_position + check_correction
 		
@@ -129,7 +134,6 @@ func _on_CountdownTimer_timeout():
 func _on_animationPlayerFader_animation_finished(anim_name: String):
 	level_music.stop()
 	game_over_label.visible = false
-	get_current_map_node().get_tree().paused = false
 	match anim_name:
 		"fade_in":
 			start_countdown()
