@@ -12,7 +12,7 @@ var difficulty_options = {
 var difficulty: int = 3
 var player = null setget set_player
 var player_items = {}
-var map_count = 13
+var map_count = 3
 
 signal player_item_changed(item, new_value)
 

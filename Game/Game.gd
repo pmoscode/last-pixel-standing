@@ -27,7 +27,8 @@ func _ready():
 
 func setup_map(map: int):
 	if map > Global.map_count:
-		pass # Game won!!!
+		get_tree().change_scene("res://UI/MainMenu.tscn") # Game won!!!
+		return
 
 	current_map = map
 	var map_name = get_current_map_name()
