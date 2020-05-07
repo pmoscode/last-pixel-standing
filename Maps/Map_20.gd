@@ -2,6 +2,7 @@ extends Node2D
 
 var camera_limit_right = 1000 setget ,get_camera_limit_right 
 var camera_limit_bottom = 700 setget ,get_camera_limit_bottom
+export(Vector2) var player_position = Vector2(200, 150) setget ,get_player_position
 
 signal map_finished
 
@@ -10,6 +11,9 @@ func get_camera_limit_right():
 	
 func get_camera_limit_bottom():
 	return camera_limit_bottom
+	
+func get_player_position():
+	return player_position
 
 func setup_map(difficulty: int):
 	set_difficulty(difficulty)
