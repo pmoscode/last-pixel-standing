@@ -21,14 +21,14 @@ func _ready():
 	Global.player_items = {}
 	animation_player_fader.connect("animation_finished", self, "_on_animationPlayerFader_animation_finished")
 	countdown_timer.connect("timeout", self, "_on_CountdownTimer_timeout")
-	
+
 	var map_number = get_map_number_from_dificulty(Global.difficulty)
 	setup_map(map_number)
-	
+
 func setup_map(map: int):
 	if map > Global.map_count:
 		pass # Game won!!!
-	
+
 	current_map = map
 	var map_name = get_current_map_name()
 	var map_scene = load("res://Maps/" + map_name + ".tscn")
@@ -37,13 +37,13 @@ func setup_map(map: int):
 	map_node.setup_map(1)
 	setup_environment(map_node)
 	map_label.text = str(map)
-	
+
 	remove_existing_map_nodes()
-	
+
 	add_child(map_node)
 	map_node.pause_mode = Node.PAUSE_MODE_STOP
 	map_node.get_tree().paused = true
-	
+
 	animation_player_fader.play("fade_in")
 
 func get_map_number_from_dificulty(difficulty: int):
@@ -61,7 +61,7 @@ func remove_existing_map_nodes():
 		if node.name.begins_with("Map_"):
 			remove_child(node)
 
-func setup_environment(settings: Node2D):	
+func setup_environment(settings: Node2D):
 	camera.limit_right = settings.camera_limit_right
 	camera.limit_bottom = settings.camera_limit_bottom
 	player.position = settings.player_position
@@ -73,13 +73,13 @@ func get_current_map_node():
 	return get_node(get_current_map_name())
 
 func change_map():
-	get_current_map_node().get_tree().paused = true
 	sound_level_complete.play()
 	animation_player_fader.play("fade_out_next_level")
 
 func start_countdown():
 	get_current_map_node().get_tree().paused = true
 	current_countdown = 3
+	countdown_label.text = str(current_countdown)
 	countdown_label.visible = true
 	countdown_timer.one_shot = false
 	countdown_timer.start()
@@ -98,15 +98,15 @@ func _on_Player_player_dropped_item(item: String):
 		var check_correction = Vector2.ZERO # Vector2(-55, -30) # Why the hell I have to do this too???
 		var item_position = player.global_position + correction + (direction * Vector2(40, 40))
 		var object_check_position = item_position + check_correction
-		
-		if not is_object_on_position(object_check_position):			
+
+		if not is_object_on_position(object_check_position):
 			var item_instance = null
 			match item:
 				"dynamite":
 					item_instance = item_dynamite.instance()
 				"bear_trap":
-					item_instance = item_bear_trap.instance()		
-			
+					item_instance = item_bear_trap.instance()
+
 			item_instance.global_position = item_position
 			# item_instance.get_node("Hitbox/CollisionShape2D").disabled = true
 			get_current_map_node().get_node("Traps").add_child(item_instance)
@@ -117,9 +117,9 @@ func _on_Player_player_dropped_item(item: String):
 func is_object_on_position(position):
 	var space_state = get_world_2d().direct_space_state
 	var result = space_state.intersect_point(position)
-	
+
 	print(result)
-	
+
 	return len(result) != 0
 
 func _on_CountdownTimer_timeout():
@@ -138,6 +138,7 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 		"fade_in":
 			start_countdown()
 		"fade_out_next_level":
+			get_current_map_node().get_tree().paused = true
 			setup_map(current_map + 1)
 			start_countdown()
 		"fade_out_player_died":
