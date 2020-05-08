@@ -9,7 +9,7 @@ var difficulty_options = {
 	"n": "Nightmare"	
 }
 
-var difficulty: int = 3
+var difficulty: int = 2
 var player = null setget set_player
 var player_items = {}
 var map_count = 3
