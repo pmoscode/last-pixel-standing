@@ -7,6 +7,7 @@ export var FRICTION = 200
 onready var hurtbox = $Hurtbox
 onready var hitbox = $Hitbox
 onready var enemy_sprite = $Enemy
+onready var animated_enemy_sprite = $AnimatedEnemy
 onready var sound = $AudioStreamPlayer2D
 
 var velocity = Vector2.ZERO
@@ -25,7 +26,8 @@ func _physics_process(delta):
 	if is_dead:
 		velocity = Vector2.ZERO
 		
-	enemy_sprite.flip_h = velocity.x < 0
+	# enemy_sprite.flip_h = velocity.x < 0
+	animated_enemy_sprite.flip_h = velocity.x < 0
 	
 	velocity = move_and_slide(velocity)
 
@@ -34,6 +36,8 @@ func hurt(hit_points):
 
 func _on_Hurtbox_area_entered(area):
 	hurtbox.create_hit_effect(enemy_sprite.position, velocity.x)
+	# hurtbox.create_hit_effect(animated_enemy_sprite.position, velocity.x)
+	animated_enemy_sprite.stop()
 	sound.play()
 
 func enemy_died_animation_finished():

@@ -10,6 +10,7 @@ onready var camera = $Camera2D
 onready var countdown_timer = $CountdownTimer
 onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/Number
 onready var game_over_label = $CanvasLayer/GameOver/CenterContainer/GameOver
+onready var game_victory = $CanvasLayer/Victory/CenterContainer/Label
 onready var map_label = $CanvasLayer/HUD/HBoxContainer/MapValue
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
 onready var sound_game_over = $AudioGameOver
@@ -26,10 +27,6 @@ func _ready():
 	setup_map(map_number)
 
 func setup_map(map: int):
-	if map > Global.map_count:
-		get_tree().change_scene("res://UI/MainMenu.tscn") # Game won!!!
-		return
-
 	current_map = map
 	var map_name = get_current_map_name()
 	var map_scene = load("res://Maps/" + map_name + ".tscn")
@@ -75,7 +72,13 @@ func get_current_map_node():
 
 func change_map():
 	sound_level_complete.play()
-	animation_player_fader.play("fade_out_next_level")
+	if current_map + 1 > Global.map_count:
+		game_victory.visible = true
+		countdown_timer.wait_time = 4
+		countdown_timer.start()
+		current_map = -1
+	else:
+		animation_player_fader.play("fade_out_next_level")
 
 func start_countdown():
 	get_current_map_node().get_tree().paused = true
@@ -124,13 +127,16 @@ func is_object_on_position(position):
 	return len(result) != 0
 
 func _on_CountdownTimer_timeout():
-	if current_countdown <= 1:
-		get_current_map_node().get_tree().paused = false
-		countdown_timer.one_shot = true
-		countdown_label.visible = false
+	if current_map == -1:
+		animation_player_fader.play("fade_out_player_won")
 	else:
-		current_countdown -= 1
-		countdown_label.text = str(current_countdown)
+		if current_countdown <= 1:
+			get_current_map_node().get_tree().paused = false
+			countdown_timer.one_shot = true
+			countdown_label.visible = false
+		else:
+			current_countdown -= 1
+			countdown_label.text = str(current_countdown)
 
 func _on_animationPlayerFader_animation_finished(anim_name: String):
 	level_music.stop()
@@ -143,6 +149,8 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 			setup_map(current_map + 1)
 			start_countdown()
 		"fade_out_player_died":
+			get_tree().change_scene("res://UI/MainMenu.tscn")
+		"fade_out_player_won":
 			get_tree().change_scene("res://UI/MainMenu.tscn")
 
 func _on_Player_player_dying():

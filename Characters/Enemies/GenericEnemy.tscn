@@ -21,6 +21,8 @@ scale = Vector2( 1.5, 1.5 )
 region_enabled = true
 region_rect = Rect2( 48, 16, 16, 16 )
 
+[node name="AnimatedEnemy" type="AnimatedSprite" parent="."]
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 
 [node name="Hurtbox" parent="." instance=ExtResource( 1 )]

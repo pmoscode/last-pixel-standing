@@ -40,7 +40,7 @@ position = Vector2( 0, -0.657898 )
 text_string = "Hi there! You noticed the priest on the right side? He tries to move towards you. You don't want to know, what he will do to you when he gets you... 
 But you can escape him... 
 Move down... "
-box_dimension = Vector2( 230, 100 )
+box_dimension = Vector2( 230, 110 )
 
 [node name="TextBox" parent="First_hint" index="0"]
 margin_left = 187.259
@@ -57,7 +57,7 @@ position = Vector2( 0, -0.657898 )
 text_string = "... You can try to guide him to that explosive on the right side...
 Try it out, and when done, you're done with this first level.
 Then head upwards to the exit..."
-box_dimension = Vector2( 200, 90 )
+box_dimension = Vector2( 200, 100 )
 
 [node name="TextBox" parent="Second_hint" index="0"]
 margin_left = 55.3665
