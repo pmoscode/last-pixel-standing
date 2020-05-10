@@ -45,7 +45,7 @@ mac:
   only:
     - tags
   script:
-    - godot -v --export "mac" ./build/mac/$EXPORT_NAME.zip
+    - godot -v --export "mac" ./build/mac/$EXPORT_NAME-macosx.zip
   artifacts:
     name: $EXPORT_NAME-$CI_JOB_NAME
     paths:
