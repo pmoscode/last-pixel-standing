@@ -59,6 +59,8 @@ mac:
 release:upload:
   image: "python:latest"
   stage: release-binary-upload
+  only:
+    - tags
   dependencies:
     - linux
     - mac
