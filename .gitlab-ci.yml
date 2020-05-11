@@ -8,6 +8,7 @@ cache:
 
 stages:
   - export
+  - release
   - deploy
 
 variables:
@@ -52,29 +53,45 @@ mac:
       - build/mac
 
 # Itch.io Deploy
-itchio:linux:
-  stage: deploy
-  only:
+#itchio:linux:
+#  stage: deploy
+#  only:
+#    - tags
+#  script:
+#    - butler push ./build/linux $ITCHIO_USERNAME/$ITCHIO_GAME:linux
+#  dependencies:
+#    - linux
+#
+#itchio:windows:
+#  stage: deploy
+#  only:
+#    - tags
+#  script:
+#    - butler push ./build/windows $ITCHIO_USERNAME/$ITCHIO_GAME:windows
+#  dependencies:
+#    - windows
+#
+#itchio:macosx:
+#  stage: deploy
+#  only:
+#    - tags
+#  script:
+#    - butler push ./build/mac $ITCHIO_USERNAME/$ITCHIO_GAME:mac
+#  dependencies:
+#    - mac
+
+# Local release
+release-branch:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli
+  when: manual
+  # We recommend the use of `except: tags` to prevent these pipelines
+  # from running. See the notes section below for details.
+  except:
     - tags
-  script:
-    - butler push ./build/linux $ITCHIO_USERNAME/$ITCHIO_GAME:linux
   dependencies:
     - linux
-
-itchio:windows:
-  stage: deploy
-  only:
-    - tags
-  script:
-    - butler push ./build/windows $ITCHIO_USERNAME/$ITCHIO_GAME:windows
-  dependencies:
-    - windows
-
-itchio:macosx:
-  stage: deploy
-  only:
-    - tags
-  script:
-    - butler push ./build/mac $ITCHIO_USERNAME/$ITCHIO_GAME:mac
-  dependencies:
     - mac
+    - windows
+  script:
+    - release-cli create --name release-branch-$CI_JOB_ID --description release-branch-$CI_COMMIT_REF_NAME-$CI_JOB_ID --tag-name job-$CI_JOB_ID --ref $CI_COMMIT_SHA
