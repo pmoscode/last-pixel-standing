@@ -80,16 +80,16 @@ release:create-release:
     ASSET_NAME_LINUX: "${EXPORT_NAME}-linux"
     ASSET_URL_LINUX: "https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.x86_64"
     ASSET_NAME_WINDOWS: "${EXPORT_NAME}-windows"
-    ASSET_URL_WINDOWS: "https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.exe"
+    ASSET_URL_WINDOWS: "https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/windows/${EXPORT_NAME}.exe"
     ASSET_NAME_MACOS: "${EXPORT_NAME}-macos"
-    ASSET_URL_MACOS: "https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}-macosx.zip"
+    ASSET_URL_MACOS: "https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/mac/${EXPORT_NAME}-macosx.zip"
   only:
     - tags
   when: manual
   dependencies:
     - release:upload-artifacts
   script: >-
-    curl -X POST --header "${CONTENT_TYPE}" \
+    curl -X POST -g --header "${CONTENT_TYPE}" \
     --data "{ 'name': '${NAME}', 'tag_name': '${CI_COMMIT_TAG}', 'description': '${DESCRIPTION}', \
               'assets': { \
                 'links': [{ 'name': '${ASSET_NAME_LINUX}', 'url': '${ASSET_URL_LINUX}' },{ 'name': '${ASSET_NAME_WINDOWS}', 'url': '${ASSET_URL_WINDOWS}' }, { 'name': '${ASSET_NAME_MACOS}', 'url': '${ASSET_URL_MACOS}' }] \
