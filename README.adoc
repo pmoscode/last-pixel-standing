@@ -1,9 +1,9 @@
-## Last Pixel Standing
+== Last Pixel Standing
 
+image:https://gitlab.com/pmoscode/last-pixel-standing/badges/master/pipeline.svg[link="https://gitlab.com/pmoscode/last-pixel-standing/-/commits/master",title="pipeline status"]
 
-### TODOS
+=== TODOS
 
 - hole doesn't affect skull (=> different collision layer)
 - tile "torch" flipped for right wall
-- do some animation on enemies
-- 
+- [.line-through]#do some animation on enemies#
