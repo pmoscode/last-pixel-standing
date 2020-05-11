@@ -7,17 +7,20 @@ cache:
     - .import/
 
 stages:
-  - export
+  - build
+  - release-binary-upload
   - release
   - deploy
 
 variables:
   EXPORT_NAME: last-pixel-standing
+  AWS_DEFAULT_REGION: eu-central-1
+  BUCKET_NAME: pmoscode-gitlab-releases
 
 linux:
-  stage: export
-  only:
-    - tags
+  stage: build
+#  only:
+#    - tags
   before_script:
     - mkdir -v -p build/linux
   script:
@@ -28,9 +31,9 @@ linux:
       - build/linux
 
 windows:
-  stage: export
-  only:
-    - tags
+  stage: build
+#  only:
+#    - tags
   before_script:
     - mkdir -v -p build/windows
   script:
@@ -41,9 +44,9 @@ windows:
       - build/windows
 
 mac:
-  stage: export
-  only:
-    - tags
+  stage: build
+#  only:
+#    - tags
   before_script:
     - mkdir -v -p build/mac
   script:
@@ -52,6 +55,34 @@ mac:
     name: $EXPORT_NAME-$CI_JOB_NAME
     paths:
       - build/mac
+
+uploadBinary:
+  image: "python:latest"
+  stage: release-binary-upload
+  dependencies:
+    - linux
+    - mac
+    - windows
+  before_script:
+    - pip install awscli
+  script:
+    - aws s3 cp build s3://${BUCKET_NAME}/last-pixel-standing/${CI_COMMIT_REF_SLUG} --recursive # Replace example-bucket with your bucket
+  environment:
+    name: ${CI_COMMIT_REF_SLUG}
+    url: http://${BUCKET_NAME}.s3-website.${AWS_DEFAULT_REGION}.amazonaws.com/${CI_COMMIT_REF_SLUG}  # This is the url of the bucket we saved before
+    # on_stop: clean_s3 # When the branch is merged, we clean up after ourself
+
+clean_s3:
+  image: "python:latest"
+  stage: release-binary-upload
+  before_script:
+    - pip install awscli
+  script:
+    - aws s3 rm s3://${BUCKET_NAME}/last-pixel-standing/${CI_COMMIT_REF_SLUG} --recursive # Replace example-bucket with your bucket
+  environment:
+    name: ${CI_COMMIT_REF_SLUG}
+    action: stop
+  when: manual
 
 # Itch.io Deploy
 itchio:linux:
