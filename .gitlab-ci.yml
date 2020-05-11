@@ -90,7 +90,7 @@ release:create-release:
     - release:upload-artifacts
   script: >-
     curl -X POST -g --header "${CONTENT_TYPE}" \
-    --data "{ 'name': '${NAME}', 'tag_name': '${CI_COMMIT_TAG}', 'description': '${DESCRIPTION}', \
+    --data-urlencode "{ 'name': '${NAME}', 'tag_name': '${CI_COMMIT_TAG}', 'description': '${DESCRIPTION}', \
               'assets': { \
                 'links': [{ 'name': '${ASSET_NAME_LINUX}', 'url': '${ASSET_URL_LINUX}' },{ 'name': '${ASSET_NAME_WINDOWS}', 'url': '${ASSET_URL_WINDOWS}' }, { 'name': '${ASSET_NAME_MACOS}', 'url': '${ASSET_URL_MACOS}' }] \
               } \
