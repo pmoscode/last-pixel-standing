@@ -56,7 +56,7 @@ mac:
     paths:
       - build/mac
 
-uploadBinary:
+release:upload:
   image: "python:latest"
   stage: release-binary-upload
   dependencies:
@@ -68,19 +68,18 @@ uploadBinary:
   script:
     - aws s3 cp build s3://${BUCKET_NAME}/${EXPORT_NAME}/${CI_COMMIT_TAG} --recursive
 
-release:
+release:release:
   stage: release
   image: curlimages/curl
   only:
     - tags
   when: manual
   dependencies:
-    - release-binary-upload
+    - release:upload
   script:
     - curl --request POST data name="$EXPORT_NAME-macosx.zip" \
       data url="http://192.168.10.15:3000" \
       https://gitlab.com/api/v4/projects/24/releases/v0.1/assets/links"
-    - release-cli create --name release-branch-$CI_JOB_ID --description release-branch-$CI_COMMIT_REF_NAME-$CI_JOB_ID --tag-name job-$CI_JOB_ID --ref $CI_COMMIT_SHA
 
 # Itch.io Deploy
 #itchio:linux:
