@@ -73,21 +73,29 @@ release:upload:
 release:release:
   stage: release
   image: curlimages/curl
+  variables:
+    CONTENT-TYPE: "Content-Type: application/json"
+    NAME: "Release ${CI_COMMIT_TAG}"
+    DESCRIPTION: "${CI_COMMIT_TAG} release of Last Pixel Standing"
+    ASSET_NAME_LINUX: "${EXPORT_NAME}-linux"
+    ASSET_URL_LINUX: "https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.x86_64"
+    ASSET_NAME_WINDOWS: "${EXPORT_NAME}-windows"
+    ASSET_URL_WINDOWS: "https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.exe"
+    ASSET_NAME_MACOS: "${EXPORT_NAME}-macos"
+    ASSET_URL_MACOS: "https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}-macosx.zip"
   only:
     - tags
   when: manual
   dependencies:
     - release:upload
-  script:
-    - curl --request POST data name="$EXPORT_NAME-linux" \
-      data url="https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.x86_64" \
-      https://gitlab.com/api/v4/projects/18341880/releases/${CI_COMMIT_TAG}/assets/links"
-    - curl --request POST data name="$EXPORT_NAME-windows" \
-      data url="https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.exe" \
-      https://gitlab.com/api/v4/projects/18341880/releases/${CI_COMMIT_TAG}/assets/links"
-    - curl --request POST data name="$EXPORT_NAME-macos" \
-      data url="https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}-macosx.zip" \
-      https://gitlab.com/api/v4/projects/18341880/releases/${CI_COMMIT_TAG}/assets/links"
+  script: >-
+    curl -X POST --header "${CONTENT-TYPE}" \
+    --data "{ 'name': '', 'tag_name': '${CI_COMMIT_TAG}', 'description': '', \
+              'assets': { \
+                'links': [{ 'name': '${ASSET_NAME_LINUX}', 'url': '${ASSET_URL_LINUX}' },{ 'name': '${ASSET_NAME_WINDOWS}', 'url': '${ASSET_URL_WINDOWS}' }, { 'name': '${ASSET_NAME_MACOS}', 'url': '${ASSET_URL_MACOS}' }] \
+              } \
+    }" \
+    https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/api/v4/projects/18341880/releases
 
 # Itch.io Deploy
 #itchio:linux:
