@@ -21,8 +21,8 @@ before_script:
 
 linux:
   stage: export
-  only:
-    - tags
+#  only:
+#    - tags
   script:
     - godot -v --export "linux" ./build/linux/$EXPORT_NAME.x86_64
   artifacts:
@@ -32,8 +32,8 @@ linux:
 
 windows:
   stage: export
-  only:
-    - tags
+#  only:
+#    - tags
   script:
     - godot -v --export "windows" ./build/windows/$EXPORT_NAME.exe
   artifacts:
@@ -43,8 +43,8 @@ windows:
 
 mac:
   stage: export
-  only:
-    - tags
+#  only:
+#    - tags
   script:
     - godot -v --export "mac" ./build/mac/$EXPORT_NAME-macosx.zip
   artifacts:
