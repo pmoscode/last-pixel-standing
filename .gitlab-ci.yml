@@ -79,9 +79,15 @@ release:release:
   dependencies:
     - release:upload
   script:
-    - curl --request POST data name="$EXPORT_NAME-macosx.zip" \
-      data url="http://192.168.10.15:3000" \
-      https://gitlab.com/api/v4/projects/24/releases/v0.1/assets/links"
+    - curl --request POST data name="$EXPORT_NAME-linux" \
+      data url="https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.x86_64" \
+      https://gitlab.com/api/v4/projects/18341880/releases/${CI_COMMIT_TAG}/assets/links"
+    - curl --request POST data name="$EXPORT_NAME-windows" \
+      data url="https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.exe" \
+      https://gitlab.com/api/v4/projects/18341880/releases/${CI_COMMIT_TAG}/assets/links"
+    - curl --request POST data name="$EXPORT_NAME-macos" \
+      data url="https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}-macosx.zip" \
+      https://gitlab.com/api/v4/projects/18341880/releases/${CI_COMMIT_TAG}/assets/links"
 
 # Itch.io Deploy
 #itchio:linux:
