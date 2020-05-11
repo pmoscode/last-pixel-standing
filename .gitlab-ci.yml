@@ -14,15 +14,12 @@ stages:
 variables:
   EXPORT_NAME: last-pixel-standing
 
-before_script:
-  - mkdir -v -p build/linux
-  - mkdir -v -p build/windows
-  - mkdir -v -p build/mac
-
 linux:
   stage: export
-#  only:
-#    - tags
+  only:
+    - tags
+  before_script:
+    - mkdir -v -p build/linux
   script:
     - godot -v --export "linux" ./build/linux/$EXPORT_NAME.x86_64
   artifacts:
@@ -32,8 +29,10 @@ linux:
 
 windows:
   stage: export
-#  only:
-#    - tags
+  only:
+    - tags
+  before_script:
+    - mkdir -v -p build/windows
   script:
     - godot -v --export "windows" ./build/windows/$EXPORT_NAME.exe
   artifacts:
@@ -43,8 +42,10 @@ windows:
 
 mac:
   stage: export
-#  only:
-#    - tags
+  only:
+    - tags
+  before_script:
+    - mkdir -v -p build/mac
   script:
     - godot -v --export "mac" ./build/mac/$EXPORT_NAME-macosx.zip
   artifacts:
@@ -53,45 +54,45 @@ mac:
       - build/mac
 
 # Itch.io Deploy
-#itchio:linux:
-#  stage: deploy
-#  only:
-#    - tags
-#  script:
-#    - butler push ./build/linux $ITCHIO_USERNAME/$ITCHIO_GAME:linux
-#  dependencies:
-#    - linux
-#
-#itchio:windows:
-#  stage: deploy
-#  only:
-#    - tags
-#  script:
-#    - butler push ./build/windows $ITCHIO_USERNAME/$ITCHIO_GAME:windows
-#  dependencies:
-#    - windows
-#
-#itchio:macosx:
-#  stage: deploy
-#  only:
-#    - tags
-#  script:
-#    - butler push ./build/mac $ITCHIO_USERNAME/$ITCHIO_GAME:mac
-#  dependencies:
-#    - mac
-
-# Local release
-release-branch:
-  stage: release
-  image: registry.gitlab.com/gitlab-org/release-cli
-  when: manual
-  # We recommend the use of `except: tags` to prevent these pipelines
-  # from running. See the notes section below for details.
-  except:
+itchio:linux:
+  stage: deploy
+  only:
     - tags
+  script:
+    - butler push ./build/linux $ITCHIO_USERNAME/$ITCHIO_GAME:linux
   dependencies:
     - linux
-    - mac
-    - windows
+
+itchio:windows:
+  stage: deploy
+  only:
+    - tags
   script:
-    - release-cli create --name release-branch-$CI_JOB_ID --description release-branch-$CI_COMMIT_REF_NAME-$CI_JOB_ID --tag-name job-$CI_JOB_ID --ref $CI_COMMIT_SHA
+    - butler push ./build/windows $ITCHIO_USERNAME/$ITCHIO_GAME:windows
+  dependencies:
+    - windows
+
+itchio:macosx:
+  stage: deploy
+  only:
+    - tags
+  script:
+    - butler push ./build/mac $ITCHIO_USERNAME/$ITCHIO_GAME:mac
+  dependencies:
+    - mac
+
+# Local release
+#release-branch:
+#  stage: release
+#  image: registry.gitlab.com/gitlab-org/release-cli
+#  when: manual
+#  # We recommend the use of `except: tags` to prevent these pipelines
+#  # from running. See the notes section below for details.
+#  except:
+#    - tags
+#  dependencies:
+#    - linux
+#    - mac
+#    - windows
+#  script:
+#    - release-cli create --name release-branch-$CI_JOB_ID --description release-branch-$CI_COMMIT_REF_NAME-$CI_JOB_ID --tag-name job-$CI_JOB_ID --ref $CI_COMMIT_SHA
