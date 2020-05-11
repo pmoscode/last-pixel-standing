@@ -87,7 +87,7 @@ release:create-release:
     - tags
   when: manual
   dependencies:
-    - release:upload
+    - release:upload-artifacts
   script: >-
     curl -X POST --header "${CONTENT_TYPE}" \
     --data "{ 'name': '${NAME}', 'tag_name': '${CI_COMMIT_TAG}', 'description': '${DESCRIPTION}', \
