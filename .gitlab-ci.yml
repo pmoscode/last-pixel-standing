@@ -98,7 +98,7 @@ release:create-release:
                   { "name": "${ASSET_NAME_MACOS}", "url": "${ASSET_URL_MACOS}" }
                 ]
               }
-    }' https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/api/v4/projects/18341880/releases
+    }' https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/api/v4/projects/${EXPORT_NAME}/releases
 
 # Itch.io Deploy
 #itchio:linux:
