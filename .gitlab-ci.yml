@@ -89,7 +89,7 @@ release:create-release:
   dependencies:
     - release:upload-artifacts
   script:
-    - curl --trace-ascii - --header $CONTENT_TYPE --header $ACCESS_TOKEN --data "{ name:$NAME, tag_name:$TAG_NAME, description:$DESCRIPTION, ref:$TAG_NAME, assets:{ links:[{ name:$ASSET_NAME_LINUX, url:$ASSET_URL_LINUX },{ name:$ASSET_NAME_WINDOWS, url:$ASSET_URL_WINDOWS },{ name:$ASSET_NAME_MACOS, url:$ASSET_URL_MACOS }]}}" $CI_API_V4_URL/projects/18341880/releases
+    - curl --trace-ascii - --header $CONTENT_TYPE --header $ACCESS_TOKEN --data "{ \"name\":$NAME, \"tag_name\":$TAG_NAME, \"description\":$DESCRIPTION, \"ref\":$TAG_NAME, \"assets\":{ \"links\":[{ \"name\":$ASSET_NAME_LINUX, \"url\":$ASSET_URL_LINUX },{ \"name\":$ASSET_NAME_WINDOWS, \"url\":$ASSET_URL_WINDOWS },{ \"name\":$ASSET_NAME_MACOS, \"url\":$ASSET_URL_MACOS }]}}" $CI_API_V4_URL/projects/18341880/releases
 
 # Itch.io Deploy
 #itchio:linux:
