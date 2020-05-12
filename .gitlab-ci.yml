@@ -89,7 +89,7 @@ release:create-release:
   dependencies:
     - release:upload-artifacts
   script: >-
-    curl --trace - -o - --header "${CONTENT_TYPE}" --header "PRIVATE-TOKEN: ${API_ACCESS_TOKEN}"
+    curl -I -o - --header "${CONTENT_TYPE}" --header "PRIVATE-TOKEN: ${API_ACCESS_TOKEN}"
     --data '{ "name": "${NAME}", "tag_name": "${CI_COMMIT_TAG}", "description": "${DESCRIPTION}", "ref": "${CI_COMMIT_TAG}"
               "assets": {
                 "links": [
