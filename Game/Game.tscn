@@ -99,7 +99,7 @@ limit_bottom = 700
 limit_smoothed = true
 
 [node name="Player" parent="." instance=ExtResource( 10 )]
-pause_mode = 1
+pause_mode = 2
 position = Vector2( 200, 150 )
 z_index = 1
 
