@@ -43,6 +43,7 @@ func setup_map(map: int):
 	map_node.get_tree().paused = true
 
 	animation_player_fader.play("fade_in")
+	player.set_state_static()
 
 func get_map_number_from_dificulty(difficulty: int):
 	match difficulty:
@@ -72,6 +73,7 @@ func get_current_map_node():
 
 func change_map():
 	sound_level_complete.play()
+	player.set_state_static()
 	if current_map + 1 > Global.map_count:
 		game_victory.visible = true
 		countdown_timer.wait_time = 4
@@ -92,6 +94,7 @@ func start_countdown():
 func _on_Player_player_died():
 	Global.player = null
 	get_current_map_node().get_tree().paused = true
+	player.set_state_static()
 	sound_game_over.play()
 	animation_player_fader.play("fade_out_player_died")
 
@@ -132,6 +135,7 @@ func _on_CountdownTimer_timeout():
 	else:
 		if current_countdown <= 1:
 			get_current_map_node().get_tree().paused = false
+			player.set_state_dynamic()
 			countdown_timer.one_shot = true
 			countdown_label.visible = false
 		else:
@@ -146,6 +150,7 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 			start_countdown()
 		"fade_out_next_level":
 			get_current_map_node().get_tree().paused = true
+			player.set_state_static()
 			setup_map(current_map + 1)
 			start_countdown()
 		"fade_out_player_died":

@@ -19,6 +19,12 @@ onready var sound = $AudioStreamPlayer2D
 var walk_direction = 0
 var velocity = Vector2.ZERO
 var is_dead = false
+var state = STATE.DYNAMIC
+
+enum STATE {
+	DYNAMIC,
+	STATIC
+}
 
 func _ready():
 	hurtbox.get_node("CollisionShape2D").disabled = false
@@ -28,10 +34,15 @@ func _ready():
 func _physics_process(delta):
 	
 	if is_dead:
-		velocity = Vector2.ZERO
-		animationState.travel("Idle")
-		return
+		set_state_static()
 	
+	match state:
+		STATE.DYNAMIC:
+			dynamic_state(delta)
+		STATE.STATIC:
+			static_state()
+
+func dynamic_state(delta):
 	var input_vector = Vector2.ZERO
 	input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	input_vector.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
@@ -52,6 +63,16 @@ func _physics_process(delta):
 	
 	velocity = move_and_slide(velocity)
 
+func static_state():
+	velocity = Vector2.ZERO
+	animationState.travel("Idle")
+
+func set_state_dynamic():
+	state = STATE.DYNAMIC
+
+func set_state_static():
+	state = STATE.STATIC
+	
 func add_item(item: String):
 	Global.add_item_to_player(item)
 
