@@ -8,9 +8,7 @@
 [ext_resource path="res://Characters/Enemies/Flying Skull.tscn" type="PackedScene" id=6]
 
 [node name="Map_3" instance=ExtResource( 1 )]
-camera_limit_right = 625
-camera_limit_bottom = 625
-player_position = Vector2( 525, 300 )
+position = Vector2( -32, -16 )
 
 [node name="Floor" parent="." index="0"]
 position = Vector2( -52.757, -30.1469 )
@@ -43,3 +41,9 @@ position = Vector2( 97.8096, 211.651 )
 
 [node name="Priest" parent="Enemies" index="1" instance=ExtResource( 5 )]
 position = Vector2( 495.183, 521.316 )
+
+[node name="PlayerMarker" parent="." index="6"]
+position = Vector2( 528.392, 278.042 )
+
+[node name="CameraLimit" parent="." index="7"]
+position = Vector2( 624, 624 )

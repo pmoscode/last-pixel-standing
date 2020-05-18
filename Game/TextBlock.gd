@@ -10,8 +10,8 @@ func _ready():
 	text_content.text = text_string
 	text_box.rect_size = box_dimension
 
-func _on_ContactArea_body_entered(body):
+func _on_ContactArea_body_entered(_body):
 	text_box.visible = true
 
-func _on_ContactArea_body_exited(body):
+func _on_ContactArea_body_exited(_body):
 	text_box.visible = false

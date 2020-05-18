@@ -34,7 +34,7 @@ func _physics_process(delta):
 func hurt(hit_points):
 	_on_Hurtbox_area_entered(null)
 
-func _on_Hurtbox_area_entered(area):
+func _on_Hurtbox_area_entered(_area):
 	hurtbox.create_hit_effect(enemy_sprite.position, velocity.x)
 	# hurtbox.create_hit_effect(animated_enemy_sprite.position, velocity.x)
 	animated_enemy_sprite.stop()

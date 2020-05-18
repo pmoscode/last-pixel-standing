@@ -4,10 +4,11 @@ onready var sprite = $Dynamite
 onready var animatedSprite = $Explosion
 onready var sound = $AudioStreamPlayer2D
 
-func _on_Hitbox_body_entered(body):
+func _on_Hitbox_body_entered(_body):
 	animatedSprite.visible = true
-	animatedSprite.play("explode")
-	sound.play()
+	if not animatedSprite.is_playing():
+		animatedSprite.play("explode")
+		sound.play()
 
 func _on_Explosion_animation_finished():
 	queue_free()

@@ -5,12 +5,12 @@ onready var difficulty_label = $MarginContainer/VBoxContainer/VBoxContainer/Diff
 
 func _ready():
 	var difficulty_settings = $DifficultyDialog/ItemList
-	difficulty_settings.add_item(Global.difficulty_options.ewt)
-	difficulty_settings.add_item(Global.difficulty_options.ewot)
+	#difficulty_settings.add_item(Global.difficulty_options.ewt)
+	#difficulty_settings.add_item(Global.difficulty_options.ewot)
 	difficulty_settings.add_item(Global.difficulty_options.nwt)
 	difficulty_settings.add_item(Global.difficulty_options.nwot)
-	difficulty_settings.add_item(Global.difficulty_options.h)
-	difficulty_settings.add_item(Global.difficulty_options.n)
+	#difficulty_settings.add_item(Global.difficulty_options.h)
+	#difficulty_settings.add_item(Global.difficulty_options.n)
 	
 	change_difficulty_button_text()
 	

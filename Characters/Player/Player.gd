@@ -87,7 +87,7 @@ func die():
 	hurtbox.create_hit_effect(sprite.position, walk_direction)
 	sound.play()
 
-func _on_Hurtbox_area_entered(area):
+func _on_Hurtbox_area_entered(_area):
 	die()
 
 func player_died_animation_finished():

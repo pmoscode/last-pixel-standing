@@ -61,9 +61,9 @@ func remove_existing_map_nodes():
 			remove_child(node)
 
 func setup_environment(settings: Node2D):
-	camera.limit_right = settings.camera_limit_right
-	camera.limit_bottom = settings.camera_limit_bottom
-	player.position = settings.player_position
+	camera.limit_right = settings.get_camera_limit_right()
+	camera.limit_bottom = settings.get_camera_limit_bottom()
+	player.position = settings.get_player_position()
 
 func get_current_map_name():
 	return "Map_" + str(current_map)

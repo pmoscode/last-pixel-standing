@@ -12,9 +12,7 @@ extents = Vector2( 188.257, 28.7593 )
 extents = Vector2( 188.257, 19.8341 )
 
 [node name="Map_1" instance=ExtResource( 1 )]
-camera_limit_right = 650
-camera_limit_bottom = 500
-player_position = Vector2( 92, 110 )
+position = Vector2( 0, 16 )
 
 [node name="Floor" parent="." index="0"]
 position = Vector2( -53.5706, -48.7007 )
@@ -68,6 +66,12 @@ margin_bottom = 425.584
 [node name="CollisionShape2D" parent="Second_hint/ContactArea" index="0"]
 position = Vector2( 223.126, 309.401 )
 shape = SubResource( 2 )
+
+[node name="PlayerMarker" parent="." index="8"]
+position = Vector2( 96, 96 )
+
+[node name="CameraLimit" parent="." index="9"]
+position = Vector2( 648, 504 )
 
 [editable path="First_hint"]
 

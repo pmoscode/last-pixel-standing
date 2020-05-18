@@ -1,19 +1,22 @@
 extends Node2D
 
-export(int) var camera_limit_right = 500 setget ,get_camera_limit_right 
-export(int) var camera_limit_bottom = 300 setget ,get_camera_limit_bottom
-export(Vector2) var player_position = Vector2(200, 150) setget ,get_player_position
-
 signal map_finished
 
+var counter = 0
+
+func _process(delta):
+	if counter % 100 == 0:
+		enemy_died()
+		counter += 1
+
 func get_camera_limit_right():
-	return camera_limit_right
+	return get_node("CameraLimit").position.x
 	
 func get_camera_limit_bottom():
-	return camera_limit_bottom
+	return get_node("CameraLimit").position.y
 
 func get_player_position():
-	return player_position
+	return get_node("PlayerMarker").position
 
 func setup_map(difficulty: int):
 	set_difficulty(difficulty)
@@ -30,7 +33,7 @@ func connect_enemies():
 
 func enemy_died():
 	var enemies_count = get_enemy_count()
-	if enemies_count == 0:
+	if enemies_count <= 0:
 		exit_visible(true)
 	
 func get_enemy_count():

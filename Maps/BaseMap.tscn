@@ -477,4 +477,10 @@ format = 1
 position = Vector2( 342.931, 101.596 )
 
 [node name="Enemies" type="Node2D" parent="."]
+
+[node name="PlayerMarker" type="Position2D" parent="."]
+position = Vector2( 320, 190 )
+
+[node name="CameraLimit" type="Position2D" parent="."]
+position = Vector2( 592.926, 444.221 )
 [connection signal="player_exited" from="Items/Exit" to="." method="_on_Exit_player_exited"]
