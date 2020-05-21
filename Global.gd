@@ -41,7 +41,6 @@ func has_player_item(item):
 	return player_items.has(item) and player_items[item] > 0
 	
 func reset_player_items():
-	var nodes = get_tree().get_nodes_in_group("item_count")
-	for node in nodes:
-		node.text = "0"
+	emit_signal("player_item_changed", "dynamite", 0)
+	emit_signal("player_item_changed", "bear_trap", 0)
 	player_items = {}

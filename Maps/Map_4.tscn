@@ -7,6 +7,7 @@
 
 [node name="Map_4" instance=ExtResource( 1 )]
 position = Vector2( -16, -16 )
+map_name = "An easy one"
 
 [node name="Floor" parent="." index="0"]
 position = Vector2( -52.5587, -32.7252 )

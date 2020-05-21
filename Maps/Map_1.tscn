@@ -13,6 +13,7 @@ extents = Vector2( 188.257, 19.8341 )
 
 [node name="Map_1" instance=ExtResource( 1 )]
 position = Vector2( 0, 16 )
+map_name = "Tutorial 1"
 
 [node name="Floor" parent="." index="0"]
 position = Vector2( -53.5706, -48.7007 )

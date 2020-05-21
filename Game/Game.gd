@@ -11,7 +11,7 @@ onready var countdown_timer = $CountdownTimer
 onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/Number
 onready var game_over_label = $CanvasLayer/GameOver/CenterContainer/GameOver
 onready var game_victory = $CanvasLayer/Victory/CenterContainer/Label
-onready var map_label = $CanvasLayer/HUD/HBoxContainer/MapValue
+onready var map_label = $CanvasLayer/HUD/TextureRect/HBoxContainer/MapValue
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
 onready var sound_game_over = $AudioGameOver
 onready var sound_level_complete = $AudioLevelComplete
@@ -34,7 +34,6 @@ func setup_map(map: int):
 	map_node.connect("map_finished", self, "change_map")
 	map_node.setup_map(1)
 	setup_environment(map_node)
-	map_label.text = str(map)
 
 	remove_existing_map_nodes()
 
@@ -64,6 +63,7 @@ func setup_environment(settings: Node2D):
 	camera.limit_right = settings.get_camera_limit_right()
 	camera.limit_bottom = settings.get_camera_limit_bottom()
 	player.position = settings.get_player_position()
+	map_label.text = str(settings.map_name)
 
 func get_current_map_name():
 	return "Map_" + str(current_map)

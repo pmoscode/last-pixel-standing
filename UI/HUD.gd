@@ -1,7 +1,7 @@
 extends Control
 
-onready var dynamite_count = $HBoxContainer/DynamiteCount
-onready var beartrap_count = $HBoxContainer/BaerTrapCount
+onready var dynamite_count = $TextureRect/HBoxContainer/DynamiteCount
+onready var beartrap_count = $TextureRect/HBoxContainer/BaerTrapCount
 
 func _ready():
 	Global.connect("player_item_changed", self, "set_ui_items")

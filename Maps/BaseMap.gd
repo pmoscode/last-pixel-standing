@@ -2,6 +2,8 @@ extends Node2D
 
 signal map_finished
 
+export(String) var map_name = "Map"
+
 var counter = 1
 
 func _process(delta):
