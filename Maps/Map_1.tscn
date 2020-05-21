@@ -25,7 +25,7 @@ tile_data = PoolIntArray( -1, 13, 0, -65536, 13, 0, -65535, 13, 0, -65534, 13, 0
 tile_data = PoolIntArray( 2, 17, 0, 5, 16, 0, 7, 18, 0, 11, 17, 0, 17, 17, 0, 65552, 15, 0, 131073, 19, 0, 131077, 14, 0, 196623, 19, 0, 262145, 15, 0, 262161, 14, 0, 458753, 19, 0, 524294, 15, 0, 524305, 15, 0, 655378, 14, 0, 786433, 19, 0, 786440, 14, 0, 851977, 15, 0, 851984, 15, 0 )
 
 [node name="Exit" parent="Items" index="0"]
-position = Vector2( 305.315, 31.9114 )
+position = Vector2( 304, 32 )
 
 [node name="Dynamite" parent="Items" index="1" instance=ExtResource( 11 )]
 position = Vector2( 493.801, 364.074 )

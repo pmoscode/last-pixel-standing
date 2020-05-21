@@ -84,9 +84,9 @@ func change_map():
 
 func start_countdown():
 	get_current_map_node().get_tree().paused = true
+	countdown_label.visible = true
 	current_countdown = 3
 	countdown_label.text = str(current_countdown)
-	countdown_label.visible = true
 	countdown_timer.one_shot = false
 	countdown_timer.start()
 	level_music.play()
@@ -125,8 +125,6 @@ func is_object_on_position(position):
 	var space_state = get_world_2d().direct_space_state
 	var result = space_state.intersect_point(position)
 
-	print(result)
-
 	return len(result) != 0
 
 func _on_CountdownTimer_timeout():
@@ -144,7 +142,6 @@ func _on_CountdownTimer_timeout():
 
 func _on_animationPlayerFader_animation_finished(anim_name: String):
 	level_music.stop()
-	game_over_label.visible = false
 	match anim_name:
 		"fade_in":
 			start_countdown()
@@ -152,7 +149,8 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 			get_current_map_node().get_tree().paused = true
 			player.set_state_static()
 			setup_map(current_map + 1)
-			start_countdown()
+			Global.reset_player_items()
+		#	start_countdown()
 		"fade_out_player_died":
 			get_tree().change_scene("res://UI/MainMenu.tscn")
 		"fade_out_player_won":

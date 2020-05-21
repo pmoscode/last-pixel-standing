@@ -2,15 +2,15 @@ extends Control
 
 onready var difficulty_dialog = $DifficultyDialog
 onready var difficulty_label = $MarginContainer/VBoxContainer/VBoxContainer/Difficulty
+onready var difficulty_settings = $DifficultyDialog/ItemList
 
 func _ready():
-	var difficulty_settings = $DifficultyDialog/ItemList
-	#difficulty_settings.add_item(Global.difficulty_options.ewt)
-	#difficulty_settings.add_item(Global.difficulty_options.ewot)
+	difficulty_settings.add_item(Global.difficulty_options.ewt, null, false)
+	difficulty_settings.add_item(Global.difficulty_options.ewot, null, false)
 	difficulty_settings.add_item(Global.difficulty_options.nwt)
 	difficulty_settings.add_item(Global.difficulty_options.nwot)
-	#difficulty_settings.add_item(Global.difficulty_options.h)
-	#difficulty_settings.add_item(Global.difficulty_options.n)
+	difficulty_settings.add_item(Global.difficulty_options.h, null, false)
+	difficulty_settings.add_item(Global.difficulty_options.n, null, false)
 	
 	change_difficulty_button_text()
 	
@@ -31,6 +31,7 @@ func _on_Exit_pressed():
 	get_tree().quit()
 
 func _on_ItemList_item_selected(index):
-	Global.difficulty = index
-	difficulty_dialog.hide()
-	change_difficulty_button_text()
+	if difficulty_settings.is_item_selectable(index):
+		Global.difficulty = index
+		difficulty_dialog.hide()
+		change_difficulty_button_text()

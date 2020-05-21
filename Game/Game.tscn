@@ -130,7 +130,11 @@ margin_bottom = 37.0
 size_flags_vertical = 4
 texture = ExtResource( 5 )
 
-[node name="DynamiteCount" type="Label" parent="CanvasLayer/HUD/HBoxContainer"]
+[node name="DynamiteCount" type="Label" parent="CanvasLayer/HUD/HBoxContainer" groups=[
+"item_count",
+]]
+anchor_top = -0.0465116
+anchor_bottom = -0.0465116
 margin_left = 36.0
 margin_top = 14.0
 margin_right = 44.0
@@ -153,7 +157,9 @@ margin_bottom = 35.0
 size_flags_vertical = 4
 texture = ExtResource( 4 )
 
-[node name="BaerTrapCount" type="Label" parent="CanvasLayer/HUD/HBoxContainer"]
+[node name="BaerTrapCount" type="Label" parent="CanvasLayer/HUD/HBoxContainer" groups=[
+"item_count",
+]]
 margin_left = 92.0
 margin_top = 14.0
 margin_right = 100.0
@@ -205,6 +211,7 @@ __meta__ = {
 }
 
 [node name="Number" type="Label" parent="CanvasLayer/Countdown/CenterContainer"]
+visible = false
 margin_left = 310.0
 margin_top = 219.0
 margin_right = 330.0

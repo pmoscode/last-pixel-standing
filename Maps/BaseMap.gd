@@ -2,7 +2,7 @@ extends Node2D
 
 signal map_finished
 
-var counter = 0
+var counter = 1
 
 func _process(delta):
 	if counter % 100 == 0:

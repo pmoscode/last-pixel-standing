@@ -10,6 +10,7 @@
 extents = Vector2( 9.37213, 7.84115 )
 
 [node name="BaerTrap" type="Area2D"]
+collision_mask = 0
 script = ExtResource( 4 )
 
 [node name="Open" type="Sprite" parent="."]

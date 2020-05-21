@@ -103,6 +103,7 @@ __meta__ = {
 [node name="ItemList" type="ItemList" parent="DifficultyDialog"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+allow_reselect = true
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/StartGame" to="." method="_on_StartGame_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Difficulty" to="." method="_on_Difficulty_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Exit" to="." method="_on_Exit_pressed"]

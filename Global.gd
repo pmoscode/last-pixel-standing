@@ -12,7 +12,7 @@ var difficulty_options = {
 var difficulty: int = 2
 var player = null setget set_player
 var player_items = {}
-var map_count = 5
+var map_count = 7
 
 signal player_item_changed(item, new_value)
 
@@ -39,3 +39,9 @@ func remove_item_from_player(item):
 
 func has_player_item(item):
 	return player_items.has(item) and player_items[item] > 0
+	
+func reset_player_items():
+	var nodes = get_tree().get_nodes_in_group("item_count")
+	for node in nodes:
+		node.text = "0"
+	player_items = {}
