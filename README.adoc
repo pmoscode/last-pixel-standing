@@ -4,6 +4,6 @@ image:https://gitlab.com/pmoscode/last-pixel-standing/badges/master/pipeline.svg
 
 === TODOS
 
-- hole doesn't affect skull (=> different collision layer)
+- [.line-through]#hole doesn't affect skull (=> different collision layer)
 - tile "torch" flipped for right wall
 - [.line-through]#do some animation on enemies#

@@ -9,6 +9,7 @@ onready var hitbox = $Hitbox
 onready var enemy_sprite = $Enemy
 onready var animated_enemy_sprite = $AnimatedEnemy
 onready var sound = $AudioStreamPlayer2D
+onready var soft_collision = $SoftCollision
 
 var velocity = Vector2.ZERO
 var is_dead = false
@@ -28,6 +29,9 @@ func _physics_process(delta):
 		
 	# enemy_sprite.flip_h = velocity.x < 0
 	animated_enemy_sprite.flip_h = velocity.x < 0
+	
+	if soft_collision.is_colliding():
+		velocity += soft_collision.get_push_vector() * delta * 500
 	
 	velocity = move_and_slide(velocity)
 

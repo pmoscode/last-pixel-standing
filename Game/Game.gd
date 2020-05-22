@@ -8,10 +8,11 @@ var current_countdown = 3
 onready var player = $Player
 onready var camera = $Camera2D
 onready var countdown_timer = $CountdownTimer
-onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/Number
+onready var countdown_ui = $CanvasLayer/Countdown
+onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/VBoxContainer/Number
 onready var game_over_label = $CanvasLayer/GameOver/CenterContainer/GameOver
 onready var game_victory = $CanvasLayer/Victory/CenterContainer/Label
-onready var map_label = $CanvasLayer/HUD/TextureRect/HBoxContainer/MapValue
+onready var map_label = $CanvasLayer/Countdown/CenterContainer/VBoxContainer/MapName
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
 onready var sound_game_over = $AudioGameOver
 onready var sound_level_complete = $AudioLevelComplete
@@ -84,7 +85,7 @@ func change_map():
 
 func start_countdown():
 	get_current_map_node().get_tree().paused = true
-	countdown_label.visible = true
+	countdown_ui.visible = true
 	current_countdown = 3
 	countdown_label.text = str(current_countdown)
 	countdown_timer.one_shot = false
@@ -135,7 +136,7 @@ func _on_CountdownTimer_timeout():
 			get_current_map_node().get_tree().paused = false
 			player.set_state_dynamic()
 			countdown_timer.one_shot = true
-			countdown_label.visible = false
+			countdown_ui.visible = false
 		else:
 			current_countdown -= 1
 			countdown_label.text = str(current_countdown)

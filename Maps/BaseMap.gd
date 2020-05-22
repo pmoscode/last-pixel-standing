@@ -9,7 +9,7 @@ var counter = 1
 func _process(delta):
 	if counter % 100 == 0:
 		enemy_died()
-		counter += 1
+	counter += 1
 
 func get_camera_limit_right():
 	return get_node("CameraLimit").position.x
@@ -39,7 +39,7 @@ func enemy_died():
 		exit_visible(true)
 	
 func get_enemy_count():
-	return get_node("Enemies").get_child_count() - 1
+	return get_node("Enemies").get_child_count()
 
 func exit_visible(visible: bool):
 	var exit_node = get_node("Items/Exit")

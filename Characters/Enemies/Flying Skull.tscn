@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://Characters/Enemies/GenericEnemy.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Characters/Enemies/Dungeon_Character_2.png" type="Texture" id=2]
@@ -27,6 +27,10 @@ height = 8.57086
 [sub_resource type="CapsuleShape2D" id=4]
 radius = 6.19034
 height = 9.86686
+
+[sub_resource type="CapsuleShape2D" id=5]
+radius = 4.70412
+height = 8.38554
 
 [node name="Flying Skull" groups=[
 "enemy_air",
@@ -65,6 +69,12 @@ shape = SubResource( 3 )
 position = Vector2( 0.830421, -9.63284 )
 shape = SubResource( 4 )
 
+[node name="CollisionShape2D" parent="SoftCollision" index="0"]
+rotation = 1.5708
+shape = SubResource( 5 )
+
 [editable path="Hurtbox"]
 
 [editable path="Hitbox"]
+
+[editable path="SoftCollision"]

@@ -474,7 +474,7 @@ format = 1
 [node name="Items" type="Node2D" parent="."]
 
 [node name="Exit" parent="Items" instance=ExtResource( 5 )]
-position = Vector2( 342.931, 101.596 )
+position = Vector2( 432, -32 )
 
 [node name="Enemies" type="Node2D" parent="."]
 
