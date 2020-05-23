@@ -11,6 +11,7 @@ onready var countdown_timer = $CountdownTimer
 onready var countdown_ui = $CanvasLayer/Countdown
 onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/VBoxContainer/Number
 onready var game_over_label = $CanvasLayer/GameOver/CenterContainer/GameOver
+onready var battle_lost_label = $CanvasLayer/GameOver/CenterContainer/BattleLost
 onready var game_victory = $CanvasLayer/Victory/CenterContainer/Label
 onready var map_label = $CanvasLayer/Countdown/CenterContainer/VBoxContainer/MapName
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
@@ -33,7 +34,7 @@ func setup_map(map: int):
 	var map_scene = load("res://Maps/" + map_name + ".tscn")
 	var map_node: Node2D = map_scene.instance()
 	map_node.connect("map_finished", self, "change_map")
-	map_node.setup_map(1)
+	map_node.setup_map(Global.difficulty)
 	setup_environment(map_node)
 
 	remove_existing_map_nodes()
@@ -93,7 +94,11 @@ func start_countdown():
 	level_music.play()
 
 func _on_Player_player_died():
-	Global.player = null
+	Global.player_current_lifes = Global.player_current_lifes - 1
+	
+	if Global.player_current_lifes == 0:
+		Global.player = null
+	
 	get_current_map_node().get_tree().paused = true
 	player.set_state_static()
 	sound_game_over.play()
@@ -153,9 +158,18 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 			Global.reset_player_items()
 		#	start_countdown()
 		"fade_out_player_died":
-			get_tree().change_scene("res://UI/MainMenu.tscn")
+			if Global.player_current_lifes == 0:
+				get_tree().change_scene("res://UI/MainMenu.tscn")
+			else:
+				setup_map(current_map)
+				battle_lost_label.visible = false
+				Global.reset_player_items()
+				player.is_dead = false
 		"fade_out_player_won":
 			get_tree().change_scene("res://UI/MainMenu.tscn")
 
 func _on_Player_player_dying():
-	game_over_label.visible = true
+	if Global.player_current_lifes <= 1:  # Players life is updated after sound ends...
+		game_over_label.visible = true
+	else:
+		battle_lost_label.visible = true

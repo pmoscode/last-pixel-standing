@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://UI/Interface background dungeon.png" type="Texture" id=1]
 [ext_resource path="res://Game/Game.gd" type="Script" id=2]
@@ -10,8 +10,11 @@
 [ext_resource path="res://Sounds/Level/level-complete.wav" type="AudioStream" id=8]
 [ext_resource path="res://Sounds/Music/level-music.ogg" type="AudioStream" id=9]
 [ext_resource path="res://Characters/Player/Player.tscn" type="PackedScene" id=10]
+[ext_resource path="res://UI/HeartUIFull.png" type="Texture" id=11]
+[ext_resource path="res://UI/HeartUIEmpty.png" type="Texture" id=12]
+[ext_resource path="res://UI/LifesUI.gd" type="Script" id=13]
 
-[sub_resource type="Animation" id=6]
+[sub_resource type="Animation" id=1]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -26,7 +29,7 @@ tracks/0/keys = {
 "values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
 }
 
-[sub_resource type="Animation" id=7]
+[sub_resource type="Animation" id=2]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -41,7 +44,7 @@ tracks/0/keys = {
 "values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
 }
 
-[sub_resource type="Animation" id=8]
+[sub_resource type="Animation" id=3]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -56,7 +59,7 @@ tracks/0/keys = {
 "values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
 }
 
-[sub_resource type="Animation" id=9]
+[sub_resource type="Animation" id=4]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -114,12 +117,10 @@ __meta__ = {
 }
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/HUD/TextureRect"]
-anchor_right = 1.0
-anchor_bottom = 1.0
-margin_left = 5.97264
-margin_top = -0.459427
-margin_right = 6.97264
-margin_bottom = -0.459427
+margin_left = 9.0
+margin_right = 121.0
+margin_bottom = 43.0
+custom_constants/separation = 3
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -132,9 +133,9 @@ size_flags_vertical = 4
 texture = ExtResource( 5 )
 
 [node name="DynamiteCount" type="Label" parent="CanvasLayer/HUD/TextureRect/HBoxContainer"]
-margin_left = 36.0
+margin_left = 35.0
 margin_top = 14.0
-margin_right = 44.0
+margin_right = 43.0
 margin_bottom = 28.0
 size_flags_horizontal = 4
 custom_colors/font_color = Color( 0, 0, 0, 1 )
@@ -143,29 +144,70 @@ align = 1
 valign = 1
 
 [node name="VSeparator" type="VSeparator" parent="CanvasLayer/HUD/TextureRect/HBoxContainer"]
-margin_left = 48.0
-margin_right = 51.0
+margin_left = 46.0
+margin_right = 49.0
 margin_bottom = 43.0
 custom_constants/separation = 3
 
 [node name="BearTrap" type="TextureRect" parent="CanvasLayer/HUD/TextureRect/HBoxContainer"]
-margin_left = 55.0
+margin_left = 52.0
 margin_top = 8.0
-margin_right = 87.0
+margin_right = 84.0
 margin_bottom = 35.0
 size_flags_vertical = 4
 texture = ExtResource( 4 )
 
 [node name="BaerTrapCount" type="Label" parent="CanvasLayer/HUD/TextureRect/HBoxContainer"]
-margin_left = 91.0
+margin_left = 87.0
 margin_top = 14.0
-margin_right = 99.0
+margin_right = 95.0
 margin_bottom = 28.0
 size_flags_horizontal = 4
 custom_colors/font_color = Color( 0, 0, 0, 1 )
 text = "0"
 align = 1
 valign = 1
+
+[node name="LifesUI" type="TextureRect" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -109.0
+margin_bottom = 35.0
+texture = ExtResource( 1 )
+expand = true
+stretch_mode = 1
+script = ExtResource( 13 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="LifesEmpty" type="TextureRect" parent="CanvasLayer/LifesUI"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 12.3742
+margin_top = 9.0063
+margin_right = -35.6258
+margin_bottom = -18.9937
+rect_scale = Vector2( 1.5, 1.5 )
+texture = ExtResource( 12 )
+stretch_mode = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="LifesFull" type="TextureRect" parent="CanvasLayer/LifesUI"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 12.3742
+margin_top = 9.0063
+margin_right = -37.6258
+margin_bottom = -18.9937
+rect_scale = Vector2( 1.5, 1.5 )
+texture = ExtResource( 11 )
+stretch_mode = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [node name="Countdown" type="Control" parent="CanvasLayer"]
 visible = false
@@ -238,6 +280,19 @@ custom_constants/shadow_offset_x = 2
 custom_constants/shadow_offset_y = 2
 text = "Game Over"
 
+[node name="BattleLost" type="Label" parent="CanvasLayer/GameOver/CenterContainer"]
+visible = false
+margin_left = 229.0
+margin_top = 219.0
+margin_right = 410.0
+margin_bottom = 261.0
+custom_fonts/font = ExtResource( 6 )
+custom_colors/font_color = Color( 0.964706, 0.619608, 0.619608, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 2
+custom_constants/shadow_offset_y = 2
+text = "Battle lost"
+
 [node name="Victory" type="Control" parent="CanvasLayer"]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -276,16 +331,18 @@ __meta__ = {
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/Fader"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+margin_top = -0.535858
+margin_bottom = -0.535858
 color = Color( 0, 0, 0, 0 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="AnimationPlayerFader" type="AnimationPlayer" parent="CanvasLayer"]
-anims/fade_in = SubResource( 6 )
-anims/fade_out_next_level = SubResource( 7 )
-anims/fade_out_player_died = SubResource( 8 )
-anims/fade_out_player_won = SubResource( 9 )
+anims/fade_in = SubResource( 1 )
+anims/fade_out_next_level = SubResource( 2 )
+anims/fade_out_player_died = SubResource( 3 )
+anims/fade_out_player_won = SubResource( 4 )
 
 [node name="CountdownTimer" type="Timer" parent="."]
 

@@ -9,20 +9,31 @@ var difficulty_options = {
 	"n": "Nightmare"	
 }
 
-var difficulty: int = 2
+var difficulty: int = 2 setget set_difficulty, get_difficulty
 var player = null setget set_player
 var player_items = {}
+var player_current_lifes = 3 setget set_player_current_lifes, get_player_current_lifes
 var map_count = 13
 
 signal player_item_changed(item, new_value)
-
-func get_difficulty_of_menu_index(index: int):
-	var keys = difficulty_options.keys()
-	
-	return keys[index]
+signal player_lifes_changed
 
 func set_player(value):
 	player = value
+
+func set_difficulty(value):
+	difficulty = value
+	player_current_lifes = get_player_initial_lifes(value)
+	
+func get_difficulty():
+	return difficulty
+
+func get_player_current_lifes():
+	return player_current_lifes
+	
+func set_player_current_lifes(value):
+	player_current_lifes = value
+	emit_signal("player_lifes_changed")
 
 func add_item_to_player(item):
 	if not player_items.has(item):
@@ -44,3 +55,18 @@ func reset_player_items():
 	emit_signal("player_item_changed", "dynamite", 0)
 	emit_signal("player_item_changed", "bear_trap", 0)
 	player_items = {}
+
+func get_difficulty_of_menu_index(index: int):
+	var keys = difficulty_options.keys()
+	difficulty = index
+	
+	return keys[index]
+
+func get_player_initial_lifes(difficulty):
+	match difficulty:
+		0: continue
+		1: return 4
+		2: continue
+		3: return 3
+		4: return 2
+		5: return 1

@@ -1,16 +1,17 @@
 extends Control
 
 onready var difficulty_dialog = $DifficultyDialog
+onready var how_to_play_dialog = $HowToPlayDialog
 onready var difficulty_label = $MarginContainer/VBoxContainer/VBoxContainer/Difficulty
 onready var difficulty_settings = $DifficultyDialog/ItemList
 
 func _ready():
-	difficulty_settings.add_item(Global.difficulty_options.ewt, null, false)
-	difficulty_settings.add_item(Global.difficulty_options.ewot, null, false)
+	difficulty_settings.add_item(Global.difficulty_options.ewt)
+	difficulty_settings.add_item(Global.difficulty_options.ewot)
 	difficulty_settings.add_item(Global.difficulty_options.nwt)
 	difficulty_settings.add_item(Global.difficulty_options.nwot)
-	difficulty_settings.add_item(Global.difficulty_options.h, null, false)
-	difficulty_settings.add_item(Global.difficulty_options.n, null, false)
+	difficulty_settings.add_item(Global.difficulty_options.h)
+	difficulty_settings.add_item(Global.difficulty_options.n)
 	
 	change_difficulty_button_text()
 	
@@ -35,3 +36,6 @@ func _on_ItemList_item_selected(index):
 		Global.difficulty = index
 		difficulty_dialog.hide()
 		change_difficulty_button_text()
+
+func _on_HowToPlay_pressed():
+	how_to_play_dialog.popup()

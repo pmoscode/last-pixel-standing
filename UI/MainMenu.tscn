@@ -70,33 +70,39 @@ custom_constants/separation = 16
 alignment = 1
 
 [node name="StartGame" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
-margin_top = 136.0
+margin_top = 113.0
 margin_right = 316.0
-margin_bottom = 166.0
+margin_bottom = 143.0
 custom_fonts/font = SubResource( 2 )
 text = "Start Game"
 
 [node name="Difficulty" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
-margin_top = 182.0
+margin_top = 159.0
 margin_right = 316.0
-margin_bottom = 212.0
+margin_bottom = 189.0
 custom_fonts/font = SubResource( 2 )
 text = "Difficulty"
 
-[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
-margin_top = 228.0
+[node name="HowToPlay" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+margin_top = 205.0
 margin_right = 316.0
-margin_bottom = 258.0
+margin_bottom = 235.0
+custom_fonts/font = SubResource( 2 )
+text = "How to play"
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+margin_top = 251.0
+margin_right = 316.0
+margin_bottom = 281.0
 custom_fonts/font = SubResource( 2 )
 text = "Exit"
 
 [node name="DifficultyDialog" type="PopupDialog" parent="."]
 margin_left = 162.0
-margin_top = 299.0
+margin_top = 276.0
 margin_right = 478.0
-margin_bottom = 417.0
+margin_bottom = 394.0
 __meta__ = {
-"_edit_group_": true,
 "_edit_use_anchors_": false
 }
 
@@ -104,7 +110,29 @@ __meta__ = {
 anchor_right = 1.0
 anchor_bottom = 1.0
 allow_reselect = true
+
+[node name="HowToPlayDialog" type="PopupDialog" parent="."]
+visible = true
+margin_left = 159.0
+margin_top = 318.0
+margin_right = 480.0
+margin_bottom = 454.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HowToPlayDialog"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 7.0
+margin_top = 6.0
+margin_right = -6.0
+margin_bottom = -6.0
+text = "To move around use the arrow keys.
+
+When you picked up an item, you can use it by pressing the numbers \"1\" and \"2\" on the keyboard.
+
+		\"1\" for dynamite
+		\"2\" for bear trap"
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/StartGame" to="." method="_on_StartGame_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Difficulty" to="." method="_on_Difficulty_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HowToPlay" to="." method="_on_HowToPlay_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Exit" to="." method="_on_Exit_pressed"]
 [connection signal="item_selected" from="DifficultyDialog/ItemList" to="." method="_on_ItemList_item_selected"]

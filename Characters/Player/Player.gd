@@ -18,7 +18,7 @@ onready var sound = $AudioStreamPlayer2D
 
 var walk_direction = 0
 var velocity = Vector2.ZERO
-var is_dead = false
+var is_dead = false setget set_is_dead, get_is_dead
 var state = STATE.DYNAMIC
 
 enum STATE {
@@ -72,7 +72,14 @@ func set_state_dynamic():
 
 func set_state_static():
 	state = STATE.STATIC
+
+func set_is_dead(value: bool):
+	is_dead = value
+	hurtbox.get_node("CollisionShape2D").disabled = value
 	
+func get_is_dead():
+	return is_dead
+
 func add_item(item: String):
 	Global.add_item_to_player(item)
 
@@ -91,8 +98,7 @@ func _on_Hurtbox_area_entered(_area):
 	die()
 
 func player_died_animation_finished():
-	hurtbox.get_node("CollisionShape2D").disabled = true
-	is_dead = true
+	self.is_dead = true
 	emit_signal("player_dying")
 
 func _on_AudioStreamPlayer2D_finished():
