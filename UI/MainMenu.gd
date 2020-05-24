@@ -23,6 +23,9 @@ func change_difficulty_button_text():
 	difficulty_label.text = text
 
 func _on_StartGame_pressed():
+	if Input.is_action_pressed("ui_strg"):
+		Global.debug_hints.test_map = true
+	
 	get_tree().change_scene("res://Game/Game.tscn")
 
 func _on_Difficulty_pressed():

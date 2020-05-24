@@ -9,6 +9,10 @@ var difficulty_options = {
 	"n": "Nightmare"	
 }
 
+var debug_hints = {
+	"test_map": false
+}
+
 var difficulty: int = 2 setget set_difficulty, get_difficulty
 var player = null setget set_player
 var player_items = {}

@@ -107,7 +107,7 @@ __meta__ = {
 }
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/HUD"]
-margin_right = 118.0
+margin_right = 125.0
 margin_bottom = 43.0
 texture = ExtResource( 1 )
 expand = true

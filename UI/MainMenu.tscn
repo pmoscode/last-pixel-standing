@@ -112,7 +112,6 @@ anchor_bottom = 1.0
 allow_reselect = true
 
 [node name="HowToPlayDialog" type="PopupDialog" parent="."]
-visible = true
 margin_left = 159.0
 margin_top = 318.0
 margin_right = 480.0

@@ -26,6 +26,8 @@ func _ready():
 	countdown_timer.connect("timeout", self, "_on_CountdownTimer_timeout")
 
 	var map_number = get_map_number_from_dificulty(Global.difficulty)
+	if Global.debug_hints.test_map:
+		map_number = 90
 	setup_map(map_number)
 
 func setup_map(map: int):
@@ -107,9 +109,9 @@ func _on_Player_player_died():
 func _on_Player_player_dropped_item(item: String):
 	if Global.has_player_item(item): # or true:
 		var direction = player.velocity.normalized() * Vector2(-1, -1)
-		var correction = Vector2(-10, -10)
+		var correction = Vector2(-20, -25)
 		var check_correction = Vector2.ZERO # Vector2(-55, -30) # Why the hell I have to do this too???
-		var item_position = player.global_position + correction + (direction * Vector2(40, 40))
+		var item_position = player.global_position + correction + (direction * Vector2(45, 45))
 		var object_check_position = item_position + check_correction
 
 		if not is_object_on_position(object_check_position):
