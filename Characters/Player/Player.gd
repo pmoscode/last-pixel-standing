@@ -36,6 +36,10 @@ func _process(delta):
 	if Input.is_action_pressed("ui_cheat_god"):
 		Global.debug_hints.god_mode = !Global.debug_hints.god_mode
 		change_god_mode()
+	
+	if Input.is_action_just_pressed("ui_cheat_more_ammo"):
+		self.add_item("bear_trap")
+		self.add_item("dynamite")
 
 func _physics_process(delta):
 

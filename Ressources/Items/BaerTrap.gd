@@ -12,7 +12,7 @@ func _on_Hitbox_area_entered(area):
 		if not area.get_parent().is_in_group("enemy_air"):
 			area.get_parent().hurt(hit_points)
 			destroy()
-	else:
+	elif area.get_parent().name == "Player":
 		area.get_parent().die()
 		destroy()
 		
