@@ -9,6 +9,7 @@
 [ext_resource path="res://Characters/Enemies/Flying Skull.tscn" type="PackedScene" id=7]
 
 [node name="Map_90" instance=ExtResource( 1 )]
+map_name = "Testing Map"
 
 [node name="Floor" parent="." index="0"]
 scale = Vector2( 0.806486, 1.31624 )

@@ -13,6 +13,7 @@ onready var animationPlayer = $AnimationPlayer
 onready var animationTree = $AnimationTree
 onready var animationState = animationTree.get("parameters/playback")
 onready var hurtbox = $Hurtbox
+onready var hurtbox_collision_shape = $Hurtbox/CollisionShape2D
 onready var sprite = $Player
 onready var sound = $AudioStreamPlayer2D
 
@@ -31,11 +32,16 @@ func _ready():
 	animationTree.active = true
 	hurtbox.connect("hurtanimation_finished", self, "player_died_animation_finished")
 
+func _process(delta):
+	if Input.is_action_pressed("ui_cheat_god"):
+		Global.debug_hints.god_mode = !Global.debug_hints.god_mode
+		change_god_mode()
+
 func _physics_process(delta):
-	
+
 	if is_dead:
 		set_state_static()
-	
+
 	match state:
 		STATE.DYNAMIC:
 			dynamic_state(delta)
@@ -47,9 +53,9 @@ func dynamic_state(delta):
 	input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	input_vector.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
 	input_vector = input_vector.normalized()
-	
+
 	check_item_drop()
-	
+
 	if input_vector != Vector2.ZERO:
 		animationTree.set("parameters/Idle/blend_position", input_vector)
 		animationTree.set("parameters/Run/blend_position", input_vector)
@@ -60,7 +66,7 @@ func dynamic_state(delta):
 	else:
 		animationState.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
-	
+
 	velocity = move_and_slide(velocity)
 
 func static_state():
@@ -76,7 +82,7 @@ func set_state_static():
 func set_is_dead(value: bool):
 	is_dead = value
 	hurtbox.get_node("CollisionShape2D").disabled = value
-	
+
 func get_is_dead():
 	return is_dead
 
@@ -103,3 +109,9 @@ func player_died_animation_finished():
 
 func _on_AudioStreamPlayer2D_finished():
 	emit_signal("player_died")
+
+func change_god_mode():
+	if Global.debug_hints.god_mode:
+		hurtbox_collision_shape.disabled = true
+	else:
+		hurtbox_collision_shape.disabled = false

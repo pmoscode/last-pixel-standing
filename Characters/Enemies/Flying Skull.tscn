@@ -35,7 +35,7 @@ height = 8.38554
 [node name="Flying Skull" groups=[
 "enemy_air",
 ] instance=ExtResource( 1 )]
-MAX_SPEED = 90
+MAX_SPEED = 80
 FRICTION = 400
 
 [node name="Shadow" parent="." index="0"]
@@ -51,7 +51,7 @@ region_rect = Rect2( 16, 16, 16, 16 )
 position = Vector2( -0.0724907, -11.9607 )
 scale = Vector2( 1.5, 1.5 )
 frames = SubResource( 1 )
-frame = 2
+frame = 1
 playing = true
 
 [node name="CollisionShape2D" parent="." index="3"]

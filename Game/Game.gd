@@ -17,6 +17,7 @@ onready var map_label = $CanvasLayer/Countdown/CenterContainer/VBoxContainer/Map
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
 onready var sound_game_over = $AudioGameOver
 onready var sound_level_complete = $AudioLevelComplete
+onready var sound_exit_visible = $AudioExitVisible
 onready var level_music = $AudioLevelMusic
 
 func _ready():
@@ -28,6 +29,7 @@ func _ready():
 	var map_number = get_map_number_from_dificulty(Global.difficulty)
 	if Global.debug_hints.test_map:
 		map_number = 90
+
 	setup_map(map_number)
 
 func setup_map(map: int):
@@ -36,6 +38,7 @@ func setup_map(map: int):
 	var map_scene = load("res://Maps/" + map_name + ".tscn")
 	var map_node: Node2D = map_scene.instance()
 	map_node.connect("map_finished", self, "change_map")
+	map_node.connect("exit_is_visible", self, "exit_visible")
 	map_node.setup_map(Global.difficulty)
 	setup_environment(map_node)
 
@@ -51,7 +54,7 @@ func setup_map(map: int):
 func get_map_number_from_dificulty(difficulty: int):
 	match difficulty:
 		0:
-			continue
+			return 1
 		2:
 			return 1
 		_:
@@ -97,10 +100,10 @@ func start_countdown():
 
 func _on_Player_player_died():
 	Global.player_current_lifes = Global.player_current_lifes - 1
-	
+
 	if Global.player_current_lifes == 0:
 		Global.player = null
-	
+
 	get_current_map_node().get_tree().paused = true
 	player.set_state_static()
 	sound_game_over.play()
@@ -175,3 +178,6 @@ func _on_Player_player_dying():
 		game_over_label.visible = true
 	else:
 		battle_lost_label.visible = true
+
+func exit_visible():
+	sound_exit_visible.play()

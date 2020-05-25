@@ -33,7 +33,7 @@ height = 6.79078
 
 [node name="Skeleton" instance=ExtResource( 1 )]
 ACCELERATION = 500
-MAX_SPEED = 70
+MAX_SPEED = 65
 
 [node name="Enemy" parent="." index="1"]
 visible = false
@@ -45,7 +45,7 @@ region_rect = Rect2( 64, 16, 16, 16 )
 position = Vector2( 0.144985, -12.1782 )
 scale = Vector2( 1.5, 1.5 )
 frames = SubResource( 1 )
-frame = 3
+frame = 2
 playing = true
 
 [node name="CollisionShape2D" parent="." index="3"]

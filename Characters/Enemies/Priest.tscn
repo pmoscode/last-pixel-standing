@@ -32,6 +32,7 @@ radius = 7.61974
 height = 9.06553
 
 [node name="Priest" instance=ExtResource( 1 )]
+MAX_SPEED = 55
 
 [node name="Enemy" parent="." index="1"]
 visible = false

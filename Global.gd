@@ -10,7 +10,8 @@ var difficulty_options = {
 }
 
 var debug_hints = {
-	"test_map": false
+	"test_map": false,
+	"god_mode": false
 }
 
 var difficulty: int = 2 setget set_difficulty, get_difficulty
@@ -68,9 +69,9 @@ func get_difficulty_of_menu_index(index: int):
 
 func get_player_initial_lifes(difficulty):
 	match difficulty:
-		0: continue
+		0: return 4
 		1: return 4
-		2: continue
+		2: return 3
 		3: return 3
 		4: return 2
 		5: return 1

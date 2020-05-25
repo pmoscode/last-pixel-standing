@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=2]
+[gd_scene load_steps=19 format=2]
 
 [ext_resource path="res://UI/Interface background dungeon.png" type="Texture" id=1]
 [ext_resource path="res://Game/Game.gd" type="Script" id=2]
@@ -13,6 +13,7 @@
 [ext_resource path="res://UI/HeartUIFull.png" type="Texture" id=11]
 [ext_resource path="res://UI/HeartUIEmpty.png" type="Texture" id=12]
 [ext_resource path="res://UI/LifesUI.gd" type="Script" id=13]
+[ext_resource path="res://Sounds/Level/exit_visible.wav" type="AudioStream" id=14]
 
 [sub_resource type="Animation" id=1]
 length = 2.0
@@ -346,15 +347,17 @@ anims/fade_out_player_won = SubResource( 4 )
 
 [node name="CountdownTimer" type="Timer" parent="."]
 
-[node name="AudioGameOver" type="AudioStreamPlayer2D" parent="."]
-position = Vector2( 450, 325 )
+[node name="AudioGameOver" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 7 )
 
-[node name="AudioLevelComplete" type="AudioStreamPlayer2D" parent="."]
-position = Vector2( 450, 325 )
+[node name="AudioExitVisible" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 14 )
+volume_db = -3.0
+
+[node name="AudioLevelComplete" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 8 )
 
-[node name="AudioLevelMusic" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioLevelMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 9 )
 [connection signal="player_died" from="Player" to="." method="_on_Player_player_died"]
 [connection signal="player_dropped_item" from="Player" to="." method="_on_Player_player_dropped_item"]
