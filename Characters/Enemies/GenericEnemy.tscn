@@ -24,7 +24,7 @@ region_rect = Rect2( 48, 16, 16, 16 )
 
 [node name="AnimatedEnemy" type="AnimatedSprite" parent="."]
 position = Vector2( 0, -10 )
-scale = Vector2( 2.7, 2.7 )
+scale = Vector2( 2.5, 2.5 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 

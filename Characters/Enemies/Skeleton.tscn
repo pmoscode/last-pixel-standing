@@ -17,19 +17,19 @@ animations = [ {
 
 [sub_resource type="CapsuleShape2D" id=2]
 radius = 6.02078
-height = 26.2664
+height = 19.5588
 
 [sub_resource type="CapsuleShape2D" id=3]
 radius = 4.92521
 height = 8.75501
 
 [sub_resource type="CapsuleShape2D" id=4]
-radius = 10.2362
+radius = 9.4313
 height = 18.8977
 
 [sub_resource type="CapsuleShape2D" id=5]
 radius = 7.38372
-height = 18.094
+height = 15.7575
 
 [node name="Skeleton" instance=ExtResource( 1 )]
 ACCELERATION = 500
@@ -44,6 +44,7 @@ region_rect = Rect2( 64, 16, 16, 16 )
 [node name="AnimatedEnemy" parent="." index="2"]
 position = Vector2( 0, -19.3905 )
 frames = SubResource( 1 )
+frame = 2
 playing = true
 
 [node name="CollisionShape2D" parent="." index="3"]

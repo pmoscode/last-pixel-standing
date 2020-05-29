@@ -159,9 +159,9 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 		"fade_out_next_level":
 			get_current_map_node().get_tree().paused = true
 			player.set_state_static()
+			if Global.difficulty >= 4 or current_map <=3:
+				Global.reset_player_items()
 			setup_map(current_map + 1)
-			Global.reset_player_items()
-		#	start_countdown()
 		"fade_out_player_died":
 			if Global.player_current_lifes == 0:
 				get_tree().change_scene("res://UI/MainMenu.tscn")
