@@ -50,6 +50,8 @@ func setup_map(map: int):
 
 	animation_player_fader.play("fade_in")
 	player.set_state_static()
+	Global.game_data.max_map = map
+	Global.save_game_data()
 
 func get_map_number_from_dificulty(difficulty: int):
 	match difficulty:

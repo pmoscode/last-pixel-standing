@@ -1,5 +1,8 @@
 extends Node
 
+#const game_data_path = "res://last-pixel-standing.save"
+const game_data_path = "user://last-pixel-standing.save"
+
 var difficulty_options = {
 	"ewt": "Easy (with tutorial)",
 	"ewot": "Easy (without tutorial)",
@@ -19,6 +22,9 @@ var player = null setget set_player
 var player_items = {}
 var player_current_lifes = 3 setget set_player_current_lifes, get_player_current_lifes
 var map_count = 13
+var game_data = {
+	"max_map": 1
+}
 
 signal player_item_changed(item, new_value)
 signal player_lifes_changed
@@ -75,3 +81,22 @@ func get_player_initial_lifes(difficulty):
 		3: return 3
 		4: return 2
 		5: return 1
+
+func save_game_data():
+	var save_game_data_file = File.new()
+	save_game_data_file.open_encrypted_with_pass(game_data_path, File.WRITE, "pmoscodeLPS")
+	save_game_data_file.store_line(to_json(game_data))
+	save_game_data_file.close()
+	
+	print("Savegame saved: ", game_data, " to ", save_game_data_file.get_path_absolute())	
+	
+func load_game_data():
+	var save_game_data_file = File.new()
+	if not save_game_data_file.file_exists(game_data_path):
+		print("Savegame doesn't exist. Saving now...")
+		save_game_data()
+		
+	save_game_data_file.open_encrypted_with_pass(game_data_path, File.READ, "pmoscodeLPS")
+	game_data = parse_json(save_game_data_file.get_line())
+	print("Savegame loded: ", game_data, " from ", save_game_data_file.get_path_absolute())
+	save_game_data_file.close()

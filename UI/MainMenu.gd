@@ -14,6 +14,7 @@ func _ready():
 	difficulty_settings.add_item(Global.difficulty_options.n)
 	
 	change_difficulty_button_text()
+	Global.load_game_data()
 	
 func change_difficulty_button_text():
 	var difficulty = Global.difficulty
