@@ -16,20 +16,20 @@ animations = [ {
 } ]
 
 [sub_resource type="CapsuleShape2D" id=2]
-radius = 3.7079
-height = 10.2796
+radius = 6.02078
+height = 26.2664
 
 [sub_resource type="CapsuleShape2D" id=3]
-radius = 3.13629
-height = 5.30287
+radius = 4.92521
+height = 8.75501
 
 [sub_resource type="CapsuleShape2D" id=4]
-radius = 6.68859
-height = 9.76635
+radius = 10.2362
+height = 18.8977
 
 [sub_resource type="CapsuleShape2D" id=5]
-radius = 6.08141
-height = 6.79078
+radius = 7.38372
+height = 18.094
 
 [node name="Skeleton" instance=ExtResource( 1 )]
 ACCELERATION = 500
@@ -42,28 +42,26 @@ texture = ExtResource( 2 )
 region_rect = Rect2( 64, 16, 16, 16 )
 
 [node name="AnimatedEnemy" parent="." index="2"]
-position = Vector2( 0.144985, -12.1782 )
-scale = Vector2( 1.5, 1.5 )
+position = Vector2( 0, -19.3905 )
 frames = SubResource( 1 )
-frame = 2
 playing = true
 
 [node name="CollisionShape2D" parent="." index="3"]
-position = Vector2( -0.664337, -3.65384 )
+position = Vector2( -1.06679, -4.32459 )
 rotation = 1.5708
 shape = SubResource( 2 )
 
 [node name="CollisionShape2D" parent="Hurtbox" index="0"]
-position = Vector2( -0.553609, -2.76806 )
+position = Vector2( -0.911341, -3.48352 )
 rotation = 1.5708
 shape = SubResource( 3 )
 
 [node name="CollisionShape2D" parent="Hitbox" index="0"]
-position = Vector2( -0.332169, -12.2902 )
+position = Vector2( -1.00291, -16.7171 )
 shape = SubResource( 4 )
 
 [node name="CollisionShape2D" parent="SoftCollision" index="0"]
-position = Vector2( -0.797382, -3.40698 )
+position = Vector2( -1.73643, -5.15092 )
 rotation = 1.5708
 shape = SubResource( 5 )
 

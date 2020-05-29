@@ -16,52 +16,57 @@ animations = [ {
 } ]
 
 [sub_resource type="CapsuleShape2D" id=2]
-radius = 5.36874
-height = 12.6047
+radius = 5.96755
+height = 30.1332
 
 [sub_resource type="CapsuleShape2D" id=3]
-radius = 5.23412
-height = 9.83252
+radius = 6.52932
+height = 12.3649
 
 [sub_resource type="CapsuleShape2D" id=4]
-radius = 9.17985
-height = 12.7558
+radius = 11.9134
+height = 13.4007
 
 [sub_resource type="CapsuleShape2D" id=5]
 radius = 7.61974
-height = 9.06553
+height = 25.4492
 
 [node name="Priest" instance=ExtResource( 1 )]
 MAX_SPEED = 55
 
+[node name="Shadow" parent="." index="0"]
+position = Vector2( -1.35646, -1.35647 )
+scale = Vector2( 2.30331, 2.38063 )
+
 [node name="Enemy" parent="." index="1"]
 visible = false
 position = Vector2( 0.332169, -14.2832 )
-scale = Vector2( 2, 2 )
 texture = ExtResource( 2 )
 
 [node name="AnimatedEnemy" parent="." index="2"]
-position = Vector2( 1.01484, -12.9031 )
-scale = Vector2( 1.8, 1.8 )
+position = Vector2( 0.255212, -18.9801 )
 frames = SubResource( 1 )
-frame = 1
 playing = true
 
 [node name="CollisionShape2D" parent="." index="3"]
-position = Vector2( 0.33217, -3.48775 )
+visible = false
+position = Vector2( -1.07856, -5.87514 )
 rotation = 1.5708
 shape = SubResource( 2 )
 
 [node name="CollisionShape2D" parent="Hurtbox" index="0"]
-position = Vector2( 0.442881, -8.63634 )
+visible = false
+position = Vector2( -1.07637, -12.1089 )
 shape = SubResource( 3 )
 
 [node name="CollisionShape2D" parent="Hitbox" index="0"]
-position = Vector2( 0.498237, -14.2832 )
+visible = false
+position = Vector2( -2.54026, -18.4069 )
 shape = SubResource( 4 )
 
 [node name="CollisionShape2D" parent="SoftCollision" index="0"]
-position = Vector2( -0.444988, -1.51296 )
+visible = false
+position = Vector2( -0.33646, -4.2259 )
 rotation = 1.5708
 shape = SubResource( 5 )
 
