@@ -22,6 +22,7 @@ var player = null setget set_player
 var player_items = {}
 var player_current_lifes = 3 setget set_player_current_lifes, get_player_current_lifes
 var map_count = 13
+var preselected_map = -1
 var game_data = {
 	"max_map": 1
 }
@@ -32,9 +33,11 @@ signal player_lifes_changed
 func set_player(value):
 	player = value
 
+func init_player_current_lifes():
+	player_current_lifes = get_player_initial_lifes(get_difficulty())
+
 func set_difficulty(value):
 	difficulty = value
-	player_current_lifes = get_player_initial_lifes(value)
 	
 func get_difficulty():
 	return difficulty
@@ -81,14 +84,16 @@ func get_player_initial_lifes(difficulty):
 		3: return 3
 		4: return 2
 		5: return 1
+		
+func is_preselected_map():
+	return preselected_map > -1
 
 func save_game_data():
 	var save_game_data_file = File.new()
 	save_game_data_file.open_encrypted_with_pass(game_data_path, File.WRITE, "pmoscodeLPS")
 	save_game_data_file.store_line(to_json(game_data))
-	save_game_data_file.close()
-	
 	print("Savegame saved: ", game_data, " to ", save_game_data_file.get_path_absolute())	
+	save_game_data_file.close()
 	
 func load_game_data():
 	var save_game_data_file = File.new()

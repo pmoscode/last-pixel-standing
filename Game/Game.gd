@@ -27,6 +27,9 @@ func _ready():
 	countdown_timer.connect("timeout", self, "_on_CountdownTimer_timeout")
 
 	var map_number = get_map_number_from_dificulty(Global.difficulty)
+	if Global.is_preselected_map():
+		map_number = Global.preselected_map
+		
 	if Global.debug_hints.test_map:
 		map_number = 90
 
@@ -50,8 +53,9 @@ func setup_map(map: int):
 
 	animation_player_fader.play("fade_in")
 	player.set_state_static()
-	Global.game_data.max_map = map
-	Global.save_game_data()
+	if Global.game_data.max_map < map:
+		Global.game_data.max_map = map
+		Global.save_game_data()
 
 func get_map_number_from_dificulty(difficulty: int):
 	match difficulty:
@@ -83,11 +87,12 @@ func get_current_map_node():
 func change_map():
 	sound_level_complete.play()
 	player.set_state_static()
-	if current_map + 1 > Global.map_count:
+	if current_map + 1 > Global.map_count or Global.is_preselected_map():
 		game_victory.visible = true
 		countdown_timer.wait_time = 4
 		countdown_timer.start()
 		current_map = -1
+		Global.preselected_map = -1
 	else:
 		animation_player_fader.play("fade_out_next_level")
 
