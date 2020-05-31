@@ -11,7 +11,9 @@ func _ready():
 	text_box.rect_size = box_dimension
 
 func _on_ContactArea_body_entered(_body):
+	print(_body.name)
 	text_box.visible = true
 
 func _on_ContactArea_body_exited(_body):
+	print(_body.name)
 	text_box.visible = false

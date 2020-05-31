@@ -83,6 +83,7 @@ collision_mask = 0
 script = ExtResource( 4 )
 
 [node name="Dynamite" type="Sprite" parent="."]
+position = Vector2( -5.07286, -9.30023 )
 texture = ExtResource( 2 )
 centered = false
 region_enabled = true
@@ -96,6 +97,7 @@ animation = "explode"
 centered = false
 
 [node name="Hitbox" parent="." instance=ExtResource( 1 )]
+position = Vector2( -5.07286, -9.30023 )
 collision_mask = 44
 
 [node name="CollisionShape2D" parent="Hitbox" index="0"]

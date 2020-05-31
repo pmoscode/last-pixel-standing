@@ -39,7 +39,7 @@ position = Vector2( 0, -0.657898 )
 text_string = "Hi there! You noticed the priest on the right side? He tries to move towards you. You don't want to know, what he will do to you when he gets you... 
 But you can escape him... 
 Move down... "
-box_dimension = Vector2( 230, 110 )
+box_dimension = Vector2( 230, 120 )
 
 [node name="TextBox" parent="First_hint" index="0"]
 margin_left = 187.259

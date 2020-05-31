@@ -53,7 +53,7 @@ func setup_map(map: int):
 
 	animation_player_fader.play("fade_in")
 	player.set_state_static()
-	if Global.game_data.max_map < map:
+	if map < 20 and Global.game_data.max_map < map:
 		Global.game_data.max_map = map
 		Global.save_game_data()
 
@@ -119,8 +119,8 @@ func _on_Player_player_died():
 func _on_Player_player_dropped_item(item: String):
 	if Global.has_player_item(item): # or true:
 		var direction = player.velocity.normalized() * Vector2(-1, -1)
-		var correction = Vector2(-20, -25)
-		var check_correction = Vector2.ZERO # Vector2(-55, -30) # Why the hell I have to do this too???
+		var correction = Vector2(-12, -15)
+		var check_correction = Vector2(5, 5) # Why the hell I have to do this too???
 		var item_position = player.global_position + correction + (direction * Vector2(45, 45))
 		var object_check_position = item_position + check_correction
 
@@ -142,7 +142,13 @@ func _on_Player_player_dropped_item(item: String):
 func is_object_on_position(position):
 	var space_state = get_world_2d().direct_space_state
 	var result = space_state.intersect_point(position)
-
+	if len(result) == 1:
+		var collider_name = result[0].collider.name
+		if collider_name == "Player":
+			return 0
+	
+	print(result)
+	
 	return len(result) != 0
 
 func _on_CountdownTimer_timeout():
