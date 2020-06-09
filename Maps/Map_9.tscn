@@ -23,7 +23,6 @@ position = Vector2( 408, 64 )
 
 [node name="Item chest" parent="Items" index="1" instance=ExtResource( 5 )]
 position = Vector2( 144, 264 )
-weapon_type = "bear_trap"
 
 [node name="Item chest2" parent="Items" index="2" instance=ExtResource( 5 )]
 position = Vector2( 352, 384 )

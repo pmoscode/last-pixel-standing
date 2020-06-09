@@ -37,29 +37,33 @@ height = 12.3622
 ] instance=ExtResource( 1 )]
 MAX_SPEED = 80
 FRICTION = 400
+max_health = 2
 
-[node name="Shadow" parent="." index="0"]
+[node name="HealthIndicator" parent="TopLevelPosition" index="0"]
+margin_top = -55.1169
+margin_bottom = -49.1169
+
+[node name="Shadow" parent="." index="1"]
 scale = Vector2( 2.7, 2.7 )
 texture = ExtResource( 3 )
 
-[node name="Enemy" parent="." index="1"]
+[node name="Enemy" parent="." index="2"]
 visible = false
 position = Vector2( 0, -12.4563 )
 texture = ExtResource( 2 )
 region_rect = Rect2( 16, 16, 16, 16 )
 
-[node name="AnimatedEnemy" parent="." index="2"]
+[node name="AnimatedEnemy" parent="." index="3"]
 position = Vector2( -0.0724907, -21.7371 )
 frames = SubResource( 1 )
-frame = 2
 playing = true
 
-[node name="CollisionShape2D" parent="." index="3"]
+[node name="CollisionShape2D" parent="." index="4"]
 position = Vector2( 0.115013, -1.72525 )
 rotation = 1.5708
 shape = SubResource( 2 )
 
-[node name="Hurtbox" parent="." index="4"]
+[node name="Hurtbox" parent="." index="5"]
 collision_layer = 32
 
 [node name="CollisionShape2D" parent="Hurtbox" index="0"]

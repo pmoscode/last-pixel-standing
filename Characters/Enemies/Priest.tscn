@@ -34,21 +34,26 @@ height = 23.0617
 [node name="Priest" instance=ExtResource( 1 )]
 MAX_SPEED = 55
 
-[node name="Shadow" parent="." index="0"]
+[node name="HealthIndicator" parent="TopLevelPosition" index="0"]
+margin_top = -49.7022
+margin_bottom = -43.7022
+
+[node name="Shadow" parent="." index="1"]
 position = Vector2( -1.35646, -1.35647 )
 scale = Vector2( 2.30331, 2.38063 )
 
-[node name="Enemy" parent="." index="1"]
+[node name="Enemy" parent="." index="2"]
 visible = false
 position = Vector2( 0.332169, -14.2832 )
 texture = ExtResource( 2 )
 
-[node name="AnimatedEnemy" parent="." index="2"]
+[node name="AnimatedEnemy" parent="." index="3"]
 position = Vector2( 0.255212, -18.9801 )
 frames = SubResource( 1 )
+frame = 2
 playing = true
 
-[node name="CollisionShape2D" parent="." index="3"]
+[node name="CollisionShape2D" parent="." index="4"]
 position = Vector2( -1.07856, -5.87514 )
 rotation = 1.5708
 shape = SubResource( 2 )

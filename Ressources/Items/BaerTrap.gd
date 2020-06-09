@@ -8,14 +8,11 @@ onready var hitbox = $Hitbox
 onready var sound = $AudioStreamPlayer2D
 
 func _on_Hitbox_area_entered(area):	
-	if area.get_parent().is_in_group("enemy"):
-		if not area.get_parent().is_in_group("enemy_air"):
+	if not area.get_parent().is_in_group("enemy_air"):
+		if area.get_parent().has_method("hurt"):
 			area.get_parent().hurt(hit_points)
 			destroy()
-	elif area.get_parent().name == "Player":
-		area.get_parent().die()
-		destroy()
-		
+
 func destroy():
 	open_sprite.visible = false
 	close_sprite.visible = true

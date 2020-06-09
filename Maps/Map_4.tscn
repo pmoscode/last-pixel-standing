@@ -19,7 +19,7 @@ tile_data = PoolIntArray( -1, 13, 0, -65536, 13, 0, -65535, 13, 0, -65534, 13, 0
 tile_data = PoolIntArray( 65540, 16, 0, 65546, 16, 0, 65551, 17, 0, 131080, 15, 0, 262146, 19, 0, 655362, 19, 0, 655365, 14, 0 )
 
 [node name="Peaks" parent="Traps" index="0" instance=ExtResource( 3 )]
-position = Vector2( 136, 144 )
+position = Vector2( 184, 168 )
 
 [node name="Exit" parent="Items" index="0"]
 position = Vector2( 432, 64 )
@@ -28,7 +28,7 @@ position = Vector2( 432, 64 )
 position = Vector2( 392, 392 )
 
 [node name="Priest" parent="Enemies" index="1" instance=ExtResource( 4 )]
-position = Vector2( 392, 144 )
+position = Vector2( 368, 168 )
 
 [node name="PlayerMarker" parent="." index="6"]
 position = Vector2( 256, 256 )

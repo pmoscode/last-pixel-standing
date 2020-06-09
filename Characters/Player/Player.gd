@@ -100,12 +100,9 @@ func check_item_drop():
 	if Input.is_action_just_pressed("ui_item_2"):
 		emit_signal("player_dropped_item", "bear_trap")
 
-func die():
+func hurt(_hit_ponts):
 	hurtbox.create_hit_effect(sprite.position, walk_direction)
 	sound.play()
-
-func _on_Hurtbox_area_entered(_area):
-	die()
 
 func player_died_animation_finished():
 	self.is_dead = true

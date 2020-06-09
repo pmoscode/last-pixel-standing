@@ -40,11 +40,11 @@ func setup_map(map: int):
 	var map_name = get_current_map_name()
 	var map_scene = load("res://Maps/" + map_name + ".tscn")
 	var map_node: Node2D = map_scene.instance()
+	setup_environment(map_node)
 	map_node.connect("map_finished", self, "change_map")
 	map_node.connect("exit_is_visible", self, "exit_visible")
 	map_node.setup_map(Global.difficulty)
-	setup_environment(map_node)
-
+	
 	remove_existing_map_nodes()
 
 	add_child(map_node)
@@ -143,8 +143,9 @@ func is_object_on_position(position):
 	var space_state = get_world_2d().direct_space_state
 	var result = space_state.intersect_point(position)
 	if len(result) == 1:
-		var collider_name = result[0].collider.name
-		if collider_name == "Player":
+		var is_enemy = result[0].collider.is_in_group("enemy")
+		var is_player = result[0].collider.name == "Player"
+		if is_player or is_enemy:
 			return 0
 	
 	print(result)

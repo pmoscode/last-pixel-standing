@@ -21,10 +21,10 @@ tile_data = PoolIntArray( 0, 13, 0, 1, 13, 0, 2, 13, 0, 3, 13, 0, 4, 13, 0, 5, 1
 tile_data = PoolIntArray( 196617, 17, 0, 196618, 17, 0, 196625, 17, 0, 196626, 17, 0, 393228, 16, 0, 393231, 16, 0, 655369, 17, 0, 655370, 17, 0, 655377, 17, 0, 655378, 17, 0, 851980, 16, 0, 851983, 16, 0, 1114121, 17, 0, 1114122, 17, 0, 1114129, 17, 0, 1114130, 17, 0, 1310732, 16, 0, 1310735, 16, 0, 1572873, 17, 0, 1572874, 17, 0, 1572881, 17, 0, 1572882, 17, 0, 1769484, 16, 0, 1769487, 16, 0, 2162690, 16, 0, 2162692, 16, 0, 2162693, 17, 0, 2162694, 16, 0, 2162696, 16, 0, 2162697, 17, 0, 2162698, 16, 0, 2162700, 16, 0, 2162703, 16, 0, 2162705, 16, 0, 2162706, 17, 0, 2162707, 16, 0, 2162709, 16, 0, 2162710, 17, 0, 2162711, 16, 0, 2162713, 16, 0 )
 
 [node name="Flamethrower_TOP" parent="Traps" index="0" instance=ExtResource( 2 )]
-position = Vector2( 368, 1088 )
+position = Vector2( 240, 1088 )
 
 [node name="Flamethrower_TOP2" parent="Traps" index="1" instance=ExtResource( 2 )]
-position = Vector2( 528, 1088 )
+position = Vector2( 656, 1088 )
 
 [node name="Peaks" parent="Traps" index="2" instance=ExtResource( 3 )]
 position = Vector2( 208, 1544 )
@@ -35,11 +35,14 @@ position = Vector2( 448, 64 )
 [node name="Item chest" parent="Items" index="1" instance=ExtResource( 4 )]
 position = Vector2( 192, 1344 )
 
-[node name="Item chest2" parent="Items" index="2" instance=ExtResource( 4 )]
+[node name="Item chest4" parent="Items" index="2" instance=ExtResource( 4 )]
+position = Vector2( 752, 1128 )
+
+[node name="Item chest2" parent="Items" index="3" instance=ExtResource( 4 )]
 position = Vector2( 576, 1440 )
 weapon_type = "bear_trap"
 
-[node name="Item chest3" parent="Items" index="3" instance=ExtResource( 4 )]
+[node name="Item chest3" parent="Items" index="4" instance=ExtResource( 4 )]
 position = Vector2( 448, 1024 )
 weapon_type = "bear_trap"
 

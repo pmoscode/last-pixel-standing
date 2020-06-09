@@ -34,7 +34,11 @@ position = Vector2( 0, -16 )
 position = Vector2( 312, 64 )
 
 [node name="Item chest" parent="Items" index="1" instance=ExtResource( 4 )]
-position = Vector2( 355.823, 151.026 )
+position = Vector2( 352, 144 )
+weapon_type = "bear_trap"
+
+[node name="Item chest2" parent="Items" index="2" instance=ExtResource( 4 )]
+position = Vector2( 352, 184 )
 weapon_type = "bear_trap"
 
 [node name="Enemies" parent="." index="5"]
@@ -47,17 +51,17 @@ position = Vector2( 536.26, 203.264 )
 position = Vector2( 200.489, 132.736 )
 z_index = 2
 text_string = "So, the next one.
-You see the wonderful chest over there? Inside you will will find a bear trap.
-Place the bear trap inside the hall way (by pressing \"2\") in the middle and guard the skeleton to it...
+You see the wonderful chests over there? Inside you will will find a bear trap.
+Place the bear trap inside the hall way (by pressing \"2\") in the middle and guard the skeleton to it... His health bar indicates that he can last more than one hit.
 
 BUT, place the trap while running. If you place the trap while standing, you will kill yourself!!"
-box_dimension = Vector2( 230, 180 )
+box_dimension = Vector2( 230, 220 )
 
 [node name="TextBox" parent="TextBlock" index="0"]
-margin_left = -180.659
-margin_top = 135.63
-margin_right = -0.658905
-margin_bottom = 215.63
+margin_left = -136.489
+margin_top = 115.264
+margin_right = 43.5111
+margin_bottom = 195.264
 
 [node name="CollisionShape2D" parent="TextBlock/ContactArea" index="0"]
 position = Vector2( -40.489, 35.264 )
