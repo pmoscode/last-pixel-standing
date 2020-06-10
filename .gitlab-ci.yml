@@ -45,20 +45,6 @@ windows:
       - build/windows
     expire_in: 7 days
 
-#mac:
-#  stage: build
-#  only:
-#    - tags
-#  before_script:
-#    - mkdir -v -p build/mac
-#  script:
-#    - godot -v --export "mac" ./build/mac/$EXPORT_NAME-macosx.zip
-#  artifacts:
-#    name: $EXPORT_NAME-$CI_JOB_NAME
-#    paths:
-#      - build/mac
-#    expire_in: 7 days
-
 release:upload-artifacts:
   image: "python:latest"
   stage: release-binary-upload
@@ -73,28 +59,24 @@ release:upload-artifacts:
   script:
     - aws s3 cp build s3://${BUCKET_NAME}/${EXPORT_NAME}/${CI_COMMIT_TAG} --recursive
 
-#release:create-release:
-#  stage: release
-#  image: curlimages/curl
-#  when: manual
-#  only:
-#    - tags
-#  variables:
-#    CONTENT_TYPE: Content-Type:application/json
-#    NAME: Release ${CI_COMMIT_TAG}
-#    TAG_NAME: ${CI_COMMIT_TAG}
-#    ACCESS_TOKEN: PRIVATE-TOKEN:${API_ACCESS_TOKEN}
-#    DESCRIPTION: ${CI_COMMIT_TAG} release of Last Pixel Standing
-#    ASSET_NAME_LINUX: ${EXPORT_NAME}-linux
-#    ASSET_URL_LINUX: https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.x86_64
-#    ASSET_NAME_WINDOWS: ${EXPORT_NAME}-windows
-#    ASSET_URL_WINDOWS: https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/windows/${EXPORT_NAME}.exe
-#    ASSET_NAME_MACOS: ${EXPORT_NAME}-macos
-#    ASSET_URL_MACOS: https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/mac/${EXPORT_NAME}-macosx.zip
-#  dependencies:
-#    - release:upload-artifacts
-#  script:
-#    - curl --header "$CONTENT_TYPE" --header "$ACCESS_TOKEN" --data "{ \"name\":\"$NAME\", \"tag_name\":\"$TAG_NAME\", \"description\":\"$DESCRIPTION\", \"ref\":\"$TAG_NAME\", \"assets\":{ \"links\":[{ \"name\":\"$ASSET_NAME_LINUX\", \"url\":\"$ASSET_URL_LINUX\" },{ \"name\":\"$ASSET_NAME_WINDOWS\", \"url\":\"$ASSET_URL_WINDOWS\" },{ \"name\":\"$ASSET_NAME_MACOS\", \"url\":\"$ASSET_URL_MACOS\" }]}}" "$CI_API_V4_URL/projects/18341880/releases"
+release:update-release-links:
+  stage: release
+  image: curlimages/curl
+  when: manual
+  only:
+    - tags
+  variables:
+    TAG_NAME: ${CI_COMMIT_TAG}
+    ACCESS_TOKEN: PRIVATE-TOKEN:${API_ACCESS_TOKEN}
+    ASSET_NAME_LINUX: ${EXPORT_NAME}-linux
+    ASSET_URL_LINUX: https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/linux/${EXPORT_NAME}.x86_64
+    ASSET_NAME_WINDOWS: ${EXPORT_NAME}-windows
+    ASSET_URL_WINDOWS: https://${BUCKET_NAME}.s3.${AWS_DEFAULT_REGION}.amazonaws.com/${EXPORT_NAME}/${CI_COMMIT_TAG}/windows/${EXPORT_NAME}.exe
+  dependencies:
+    - release:upload-artifacts
+  script:
+    - curl --header "$ACCESS_TOKEN" --data link_type="package" --data name="${ASSET_NAME_LINUX}" --data url="${ASSET_URL_LINUX}" "$CI_API_V4_URL/projects/${CI_PROJECT_ID}/releases/${TAG_NAME}/assets/links"
+    - curl --header "$ACCESS_TOKEN" --data link_type="package" --data name="${ASSET_NAME_WINDOWS}" --data url="${ASSET_URL_WINDOWS}" "$CI_API_V4_URL/projects/${CI_PROJECT_ID}/releases/${TAG_NAME}/assets/links"
 
 # Itch.io Deploy
 itchio:linux:
@@ -114,12 +96,3 @@ itchio:windows:
     - butler push ./build/windows $ITCHIO_USERNAME/$ITCHIO_GAME:windows
   dependencies:
     - windows
-
-#itchio:macosx:
-#  stage: deploy
-#  only:
-#    - tags
-#  script:
-#    - butler push ./build/mac $ITCHIO_USERNAME/$ITCHIO_GAME:mac
-#  dependencies:
-#    - mac
