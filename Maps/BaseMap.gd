@@ -9,8 +9,9 @@ var counter = 1
 var exit_visible_state = false
 
 func _process(delta):
-	if counter % 500 == 0:
+	if counter >= 500:
 		enemy_died()
+		counter = 1
 	counter += 1
 
 func get_camera_limit_right():

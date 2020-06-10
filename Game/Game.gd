@@ -3,7 +3,6 @@ extends Node2D
 var item_dynamite = preload("res://Ressources/Items/Dynamite.tscn")
 var item_bear_trap = preload("res://Ressources/Items/BaerTrap.tscn")
 
-var current_map = 1 # Maps 1, 2, 3 are training levels
 var current_countdown = 3
 onready var player = $Player
 onready var camera = $Camera2D
@@ -22,21 +21,27 @@ onready var level_music = $AudioLevelMusic
 
 func _ready():
 	Global.player = player
-	Global.player_items = {}
+	Global.reset_player_items()
 	animation_player_fader.connect("animation_finished", self, "_on_animationPlayerFader_animation_finished")
 	countdown_timer.connect("timeout", self, "_on_CountdownTimer_timeout")
 
 	var map_number = get_map_number_from_dificulty(Global.difficulty)
+	
+	if Global.current_map > 0:
+		map_number = Global.current_map
+	
 	if Global.is_preselected_map():
 		map_number = Global.preselected_map
 		
 	if Global.debug_hints.test_map:
 		map_number = 90
 
+	Global.update_player_items_in_ui()
+	
 	setup_map(map_number)
 
 func setup_map(map: int):
-	current_map = map
+	Global.current_map = map
 	var map_name = get_current_map_name()
 	var map_scene = load("res://Maps/" + map_name + ".tscn")
 	var map_node: Node2D = map_scene.instance()
@@ -70,6 +75,8 @@ func remove_existing_map_nodes():
 	var nodes = get_children()
 	for node in nodes:
 		if node.name.begins_with("Map_"):
+			node.disconnect("map_finished", self, "change_map")
+			node.disconnect("exit_is_visible", self, "exit_visible")
 			remove_child(node)
 
 func setup_environment(settings: Node2D):
@@ -79,7 +86,7 @@ func setup_environment(settings: Node2D):
 	map_label.text = str(settings.map_name)
 
 func get_current_map_name():
-	return "Map_" + str(current_map)
+	return "Map_" + str(Global.current_map)
 
 func get_current_map_node():
 	return get_node(get_current_map_name())
@@ -87,11 +94,11 @@ func get_current_map_node():
 func change_map():
 	sound_level_complete.play()
 	player.set_state_static()
-	if current_map + 1 > Global.map_count or Global.is_preselected_map():
+	if Global.current_map + 1 > Global.map_count or Global.is_preselected_map():
 		game_victory.visible = true
 		countdown_timer.wait_time = 4
 		countdown_timer.start()
-		current_map = -1
+		Global.current_map = -1
 		Global.preselected_map = -1
 	else:
 		animation_player_fader.play("fade_out_next_level")
@@ -148,12 +155,12 @@ func is_object_on_position(position):
 		if is_player or is_enemy:
 			return 0
 	
-	print(result)
+	# print(result)
 	
 	return len(result) != 0
 
 func _on_CountdownTimer_timeout():
-	if current_map == -1:
+	if Global.current_map == -1:
 		animation_player_fader.play("fade_out_player_won")
 	else:
 		if current_countdown <= 1:
@@ -173,17 +180,15 @@ func _on_animationPlayerFader_animation_finished(anim_name: String):
 		"fade_out_next_level":
 			get_current_map_node().get_tree().paused = true
 			player.set_state_static()
-			if Global.difficulty >= 4 or current_map <=3:
-				Global.reset_player_items()
-			setup_map(current_map + 1)
+			Global.reset_player_items()
+			setup_map(Global.current_map + 1)
 		"fade_out_player_died":
 			if Global.player_current_lifes == 0:
 				get_tree().change_scene("res://UI/MainMenu.tscn")
 			else:
-				setup_map(current_map)
-				battle_lost_label.visible = false
 				Global.reset_player_items()
 				player.is_dead = false
+				get_tree().reload_current_scene()
 		"fade_out_player_won":
 			get_tree().change_scene("res://UI/MainMenu.tscn")
 

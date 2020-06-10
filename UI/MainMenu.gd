@@ -40,6 +40,7 @@ func _on_StartGame_pressed():
 		Global.debug_hints.test_map = true
 	
 	Global.init_player_current_lifes()
+	Global.current_map = 0
 	get_tree().change_scene("res://Game/Game.tscn")
 
 func _on_Difficulty_pressed():

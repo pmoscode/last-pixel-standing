@@ -111,8 +111,11 @@ func player_died_animation_finished():
 func _on_AudioStreamPlayer2D_finished():
 	emit_signal("player_died")
 
+func disable_hurtbox(value: bool):
+	hurtbox_collision_shape.disabled = value
+
 func change_god_mode():
 	if Global.debug_hints.god_mode:
-		hurtbox_collision_shape.disabled = true
+		disable_hurtbox(true)
 	else:
-		hurtbox_collision_shape.disabled = false
+		disable_hurtbox(false)

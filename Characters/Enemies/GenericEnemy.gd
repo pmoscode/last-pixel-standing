@@ -20,7 +20,6 @@ var is_dead = false
 signal enemy_died
 
 func _ready():
-	# hurtbox.connect("hurtanimation_finished", self, "enemy_died_animation_finished")
 	if max_health > 1:
 		health_indicator.min_value = 0
 		health_indicator.step = 1
@@ -35,18 +34,21 @@ func _physics_process(delta):
 
 	if is_dead:
 		velocity = Vector2.ZERO
-		
+
 	# enemy_sprite.flip_h = velocity.x < 0
 	animated_enemy_sprite.flip_h = velocity.x < 0
-	
+
 	if soft_collision.is_colliding():
 		velocity += soft_collision.get_push_vector() * delta * 500
-	
+
 	velocity = move_and_slide(velocity)
 
 func hurt(hit_points):
 	health -= hit_points
 	health_indicator.value = health
+	MAX_SPEED -= 20
+	ACCELERATION -= 50
+	FRICTION -= 50
 	if health <= 0:
 		health_indicator.value = 0
 		hurtbox.create_hit_effect(enemy_sprite.position, velocity.x)

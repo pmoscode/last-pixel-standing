@@ -23,6 +23,7 @@ var player_items = {}
 var player_current_lifes = 3 setget set_player_current_lifes, get_player_current_lifes
 var map_count = 13
 var preselected_map = -1
+var current_map = 0 # Maps 1, 2, 3 are training levels
 var game_data = {
 	"max_map": 1
 }
@@ -57,6 +58,10 @@ func add_item_to_player(item):
 	
 	emit_signal("player_item_changed", item, player_items[item])
 
+func update_player_items_in_ui():
+	for item in player_items.keys():
+		emit_signal("player_item_changed", item, player_items[item])
+
 func remove_item_from_player(item):
 	if has_player_item(item):
 		player_items[item] -= 1
@@ -66,9 +71,10 @@ func has_player_item(item):
 	return player_items.has(item) and player_items[item] > 0
 	
 func reset_player_items():
-	emit_signal("player_item_changed", "dynamite", 0)
-	emit_signal("player_item_changed", "bear_trap", 0)
-	player_items = {}
+	if difficulty >= 4 or current_map <=3:
+		emit_signal("player_item_changed", "dynamite", 0)
+		emit_signal("player_item_changed", "bear_trap", 0)
+		player_items = {}
 
 func get_difficulty_of_menu_index(index: int):
 	var keys = difficulty_options.keys()
