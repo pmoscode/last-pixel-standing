@@ -67,7 +67,6 @@ release:upload-artifacts:
     - tags
   dependencies:
     - linux
-    - mac
     - windows
   before_script:
     - pip install awscli
