@@ -78,7 +78,10 @@ animations = [ {
 radius = 13.052
 height = 12.5112
 
-[node name="Dynamite" type="Area2D"]
+[node name="Dynamite" type="Area2D" groups=[
+"trap_air",
+"trap_floor",
+]]
 collision_mask = 0
 script = ExtResource( 4 )
 

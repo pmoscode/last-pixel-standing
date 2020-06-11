@@ -470,6 +470,7 @@ cell_size = Vector2( 16, 16 )
 format = 1
 
 [node name="Traps" type="Node2D" parent="."]
+position = Vector2( -1, 2 )
 
 [node name="Items" type="Node2D" parent="."]
 

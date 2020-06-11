@@ -2,17 +2,12 @@ extends Node2D
 
 signal map_finished
 signal exit_is_visible
+signal map_unresolvable(layer)
 
 export(String) var map_name = "Map"
 
-var counter = 1
 var exit_visible_state = false
-
-func _process(delta):
-	if counter >= 500:
-		enemy_died()
-		counter = 1
-	counter += 1
+var exit_origin: Vector2 = Vector2.ZERO
 
 func get_camera_limit_right():
 	return get_node("CameraLimit").position.x
@@ -50,24 +45,60 @@ func connect_enemies():
 		enemy.connect("enemy_died", self, "enemy_died")
 
 func enemy_died():
-	var enemies_count = get_enemy_count()
-	if enemies_count <= 0 and not exit_visible_state:
+	print("Enemy died event triggered")
+	var enemies_alive = get_alive_enemies("enemy") > 0
+	print("Emeny alive: ", enemies_alive)
+	check_environment_state()
+	if not enemies_alive:
 		exit_visible(true)
-
-func get_enemy_count():
-	return get_node("Enemies").get_child_count()
 
 func exit_visible(visible: bool):
 	var exit_node = get_node("Items/Exit")
-	var exit_collision_node = get_node("Items/Exit/CollisionShape2D")
 	if visible:
-		exit_node.visible = true
-		exit_collision_node.disabled = false
-		exit_visible_state = true
+		exit_node.position = exit_origin
 		emit_signal("exit_is_visible")
 	else:
-		exit_node.visible = false
-		exit_collision_node.disabled = true
+		exit_origin = exit_node.position
+		exit_node.position = Vector2(-100, -100)
+
+func check_environment_state():
+	var items_left = get_node("Items").get_child_count() - 1
+	
+	if items_left <= 0:
+		var enemies_air = get_alive_enemies("enemy_air")
+		var traps_air = get_active_traps("trap_air")
+		var enemies_floor = get_alive_enemies("enemy_floor")
+		var traps_floor = get_active_traps("trap_floor")
+		print("il: ", items_left, " # ea: ", enemies_air, " # ta: ", traps_air, " # ef: ", enemies_floor, " # tf: ", traps_floor)
+		if enemies_air > 0 and traps_air <= 0:
+			print("unresolvable air")
+			emit_signal("map_unresolvable", "air")
+		elif enemies_floor > 0 and traps_floor <= 0:
+			print("unresolvable floor")
+			emit_signal("map_unresolvable", "floor")
+
+func get_active_traps(group):
+	var active_traps = 0
+	var nodes = get_node("Traps").get_children()
+	for node in nodes:
+		if node.is_in_group(group):
+			if node.has_method("trap_is_active"):
+				if node.trap_is_active():
+					active_traps += 1
+			else:
+				active_traps += 1
+	
+	return active_traps
+
+func get_alive_enemies(group):
+	var enemies_alive = 0
+	var nodes = get_node("Enemies").get_children()
+	for node in nodes:
+		if node.is_in_group(group):
+			if not node.is_enemy_dead():
+				enemies_alive += 1
+	
+	return enemies_alive
 
 func _on_Exit_player_exited():
 	emit_signal("map_finished")

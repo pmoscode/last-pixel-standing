@@ -7,10 +7,12 @@ var current_countdown = 3
 onready var player = $Player
 onready var camera = $Camera2D
 onready var countdown_timer = $CountdownTimer
+onready var no_ammo_timer = $NoAmmoTimer
 onready var countdown_ui = $CanvasLayer/Countdown
 onready var countdown_label = $CanvasLayer/Countdown/CenterContainer/VBoxContainer/Number
 onready var game_over_label = $CanvasLayer/GameOver/CenterContainer/GameOver
 onready var battle_lost_label = $CanvasLayer/GameOver/CenterContainer/BattleLost
+onready var no_ammo_label = $CanvasLayer/GameOver/CenterContainer/NoAmmo
 onready var game_victory = $CanvasLayer/Victory/CenterContainer/Label
 onready var map_label = $CanvasLayer/Countdown/CenterContainer/VBoxContainer/MapName
 onready var animation_player_fader = $CanvasLayer/AnimationPlayerFader
@@ -24,6 +26,7 @@ func _ready():
 	Global.reset_player_items()
 	animation_player_fader.connect("animation_finished", self, "_on_animationPlayerFader_animation_finished")
 	countdown_timer.connect("timeout", self, "_on_CountdownTimer_timeout")
+	no_ammo_timer.connect("timeout", self, "_on_no_ammo_time_timeout")
 
 	var map_number = get_map_number_from_dificulty(Global.difficulty)
 	
@@ -48,6 +51,7 @@ func setup_map(map: int):
 	setup_environment(map_node)
 	map_node.connect("map_finished", self, "change_map")
 	map_node.connect("exit_is_visible", self, "exit_visible")
+	map_node.connect("map_unresolvable", self, "check_level_state")
 	map_node.setup_map(Global.difficulty)
 	
 	remove_existing_map_nodes()
@@ -200,3 +204,20 @@ func _on_Player_player_dying():
 
 func exit_visible():
 	sound_exit_visible.play()
+
+func check_level_state(layer):
+	var level_resolvabel = false
+	
+	match layer:
+		"air": 
+			level_resolvabel = Global.has_player_item("dynamite")
+		"floor":
+			level_resolvabel = Global.has_player_item("dynamite") or Global.has_player_item("bear_trap")
+	
+	if not level_resolvabel:
+		no_ammo_label.visible = true
+		no_ammo_timer.one_shot = false
+		no_ammo_timer.start()
+
+func _on_no_ammo_time_timeout():
+	_on_Player_player_died()

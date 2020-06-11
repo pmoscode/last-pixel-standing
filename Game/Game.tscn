@@ -267,6 +267,9 @@ __meta__ = {
 [node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/GameOver"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [node name="GameOver" type="Label" parent="CanvasLayer/GameOver/CenterContainer"]
 visible = false
@@ -293,6 +296,19 @@ custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
 custom_constants/shadow_offset_x = 2
 custom_constants/shadow_offset_y = 2
 text = "Battle lost"
+
+[node name="NoAmmo" type="Label" parent="CanvasLayer/GameOver/CenterContainer"]
+visible = false
+margin_left = 213.0
+margin_top = 219.0
+margin_right = 427.0
+margin_bottom = 261.0
+custom_fonts/font = ExtResource( 6 )
+custom_colors/font_color = Color( 0.964706, 0.619608, 0.619608, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 2
+custom_constants/shadow_offset_y = 2
+text = "No ammo left"
 
 [node name="Victory" type="Control" parent="CanvasLayer"]
 anchor_right = 1.0
@@ -359,6 +375,9 @@ stream = ExtResource( 8 )
 
 [node name="AudioLevelMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 9 )
+
+[node name="NoAmmoTimer" type="Timer" parent="."]
+wait_time = 2.0
 [connection signal="player_died" from="Player" to="." method="_on_Player_player_died"]
 [connection signal="player_dropped_item" from="Player" to="." method="_on_Player_player_dropped_item"]
 [connection signal="player_dying" from="Player" to="." method="_on_Player_player_dying"]

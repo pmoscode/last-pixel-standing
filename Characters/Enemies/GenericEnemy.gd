@@ -50,16 +50,17 @@ func hurt(hit_points):
 	ACCELERATION -= 50
 	FRICTION -= 50
 	if health <= 0:
+		is_dead = true
+		emit_signal("enemy_died")
 		health_indicator.value = 0
 		hurtbox.create_hit_effect(enemy_sprite.position, velocity.x)
 		animated_enemy_sprite.stop()
 		sound.play()
-	
-func enemy_died_animation_finished():
-	is_dead = true
+
+func is_enemy_dead():
+	return is_dead
 
 func _on_AudioStreamPlayer2D_finished():
-	emit_signal("enemy_died")
 	queue_free()
 
 func _on_Hitbox_area_entered(area):

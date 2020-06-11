@@ -22,7 +22,10 @@ extents = Vector2( 19.3389, 22.7526 )
 [sub_resource type="RectangleShape2D" id=3]
 extents = Vector2( 9.48042, 10.6536 )
 
-[node name="Flamethrower_TOP" type="Area2D"]
+[node name="Flamethrower_TOP" type="Area2D" groups=[
+"trap_air",
+"trap_floor",
+]]
 collision_layer = 0
 collision_mask = 18
 script = ExtResource( 6 )

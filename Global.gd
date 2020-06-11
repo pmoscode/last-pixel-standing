@@ -69,7 +69,7 @@ func remove_item_from_player(item):
 
 func has_player_item(item):
 	return player_items.has(item) and player_items[item] > 0
-	
+
 func reset_player_items():
 	if difficulty >= 4 or current_map <=3:
 		emit_signal("player_item_changed", "dynamite", 0)
