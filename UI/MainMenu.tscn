@@ -80,37 +80,44 @@ custom_constants/separation = 16
 alignment = 1
 
 [node name="StartGame" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
-margin_top = 90.0
+margin_top = 67.0
 margin_right = 316.0
-margin_bottom = 120.0
+margin_bottom = 97.0
 custom_fonts/font = SubResource( 2 )
 text = "Start Game"
 
 [node name="SelectMap" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
-margin_top = 136.0
+margin_top = 113.0
 margin_right = 316.0
-margin_bottom = 166.0
+margin_bottom = 143.0
 custom_fonts/font = SubResource( 4 )
 text = "Select map"
 
 [node name="Difficulty" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
-margin_top = 182.0
+margin_top = 159.0
 margin_right = 316.0
-margin_bottom = 212.0
+margin_bottom = 189.0
 custom_fonts/font = SubResource( 2 )
 text = "Difficulty"
 
 [node name="HowToPlay" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
-margin_top = 228.0
+margin_top = 205.0
 margin_right = 316.0
-margin_bottom = 258.0
+margin_bottom = 235.0
 custom_fonts/font = SubResource( 2 )
 text = "How to play"
 
-[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
-margin_top = 274.0
+[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+margin_top = 251.0
 margin_right = 316.0
-margin_bottom = 304.0
+margin_bottom = 281.0
+custom_fonts/font = SubResource( 2 )
+text = "Credits"
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+margin_top = 297.0
+margin_right = 316.0
+margin_bottom = 327.0
 custom_fonts/font = SubResource( 2 )
 text = "Exit"
 
@@ -147,6 +154,31 @@ When you picked up an item, you can use it by pressing the numbers \"1\" and \"2
 
 		\"1\" for dynamite
 		\"2\" for bear trap"
+
+[node name="CreditsDialog" type="PopupDialog" parent="."]
+margin_left = 24.0
+margin_top = 182.0
+margin_right = 624.0
+margin_bottom = 345.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CreditsDialog"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 7.0
+margin_top = 6.0
+margin_right = -6.0
+margin_bottom = -6.0
+focus_mode = 2
+text = "Assets:
+https://pixel-poem.itch.io/dungeon-assetpuck
+https://biloumaster.itch.io/free-rpg-asset
+
+Sounds/Music:
+https://musopen.org/music/2547-piano-sonata-no-14-in-c-sharp-minor-moonlight-sonata-op-27-no-2/
+
+https://freesound.org/
+"
+selection_enabled = true
 
 [node name="MapSelect" type="TextureRect" parent="."]
 visible = false
@@ -291,6 +323,7 @@ text = "10 - Final"
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/SelectMap" to="." method="_on_SelectMap_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Difficulty" to="." method="_on_Difficulty_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HowToPlay" to="." method="_on_HowToPlay_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Credits" to="." method="_on_Credits_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/Exit" to="." method="_on_Exit_pressed"]
 [connection signal="item_selected" from="DifficultyDialog/ItemList" to="." method="_on_ItemList_item_selected"]
 [connection signal="pressed" from="MapSelect/CloseMapSelect" to="." method="_on_CloseMapSelect_pressed"]

@@ -2,6 +2,7 @@ extends Control
 
 onready var difficulty_dialog = $DifficultyDialog
 onready var how_to_play_dialog = $HowToPlayDialog
+onready var credits_dialog = $CreditsDialog
 onready var difficulty_label = $MarginContainer/VBoxContainer/VBoxContainer/Difficulty
 onready var difficulty_settings = $DifficultyDialog/ItemList
 onready var map_select = $MapSelect
@@ -67,3 +68,6 @@ func _on_CloseMapSelect_pressed():
 func map_select_button_pressed(selected_map):
 	Global.preselected_map = selected_map
 	_on_StartGame_pressed()
+
+func _on_Credits_pressed():
+	credits_dialog.popup()
