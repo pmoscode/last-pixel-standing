@@ -29,18 +29,18 @@ func _ready():
 	no_ammo_timer.connect("timeout", self, "_on_no_ammo_time_timeout")
 
 	var map_number = get_map_number_from_dificulty(Global.difficulty)
-	
+
 	if Global.current_map > 0:
 		map_number = Global.current_map
-	
+
 	if Global.is_preselected_map():
 		map_number = Global.preselected_map
-		
+
 	if Global.debug_hints.test_map:
 		map_number = 90
 
 	Global.update_player_items_in_ui()
-	
+
 	setup_map(map_number)
 
 func setup_map(map: int):
@@ -53,7 +53,7 @@ func setup_map(map: int):
 	map_node.connect("exit_is_visible", self, "exit_visible")
 	map_node.connect("map_unresolvable", self, "check_level_state")
 	map_node.setup_map(Global.difficulty)
-	
+
 	remove_existing_map_nodes()
 
 	add_child(map_node)
@@ -158,9 +158,9 @@ func is_object_on_position(position):
 		var is_player = result[0].collider.name == "Player"
 		if is_player or is_enemy:
 			return 0
-	
+
 	# print(result)
-	
+
 	return len(result) != 0
 
 func _on_CountdownTimer_timeout():
@@ -207,17 +207,24 @@ func exit_visible():
 
 func check_level_state(layer):
 	var level_resolvabel = false
-	
+
 	match layer:
-		"air": 
+		"air":
 			level_resolvabel = Global.has_player_item("dynamite")
 		"floor":
 			level_resolvabel = Global.has_player_item("dynamite") or Global.has_player_item("bear_trap")
-	
+
 	if not level_resolvabel:
-		no_ammo_label.visible = true
-		no_ammo_timer.one_shot = false
-		no_ammo_timer.start()
+		if Global.difficulty >= 4:
+			no_ammo_label.visible = true
+			no_ammo_timer.one_shot = false
+			no_ammo_timer.start()
+		else:
+			print("spawning ammo: ", layer)
+			spawn_ammo(layer)
 
 func _on_no_ammo_time_timeout():
 	_on_Player_player_died()
+
+func spawn_ammo(layer: String):
+	get_current_map_node().spawn_ammo(layer)

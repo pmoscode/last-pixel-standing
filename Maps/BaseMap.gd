@@ -8,6 +8,9 @@ export(String) var map_name = "Map"
 
 var exit_visible_state = false
 var exit_origin: Vector2 = Vector2.ZERO
+var item_chest = preload("res://Ressources/Items/Item chest.tscn")
+
+onready var player_marker = $PlayerMarker
 
 func get_camera_limit_right():
 	return get_node("CameraLimit").position.x
@@ -43,14 +46,18 @@ func connect_enemies():
 	var enemies_node = get_node("Enemies")
 	for enemy in enemies_node.get_children():
 		enemy.connect("enemy_died", self, "enemy_died")
+		enemy.connect("enemy_hurt", self, "enemy_hurt")
 
 func enemy_died():
-	print("Enemy died event triggered")
+	# print("Enemy died event triggered")
 	var enemies_alive = get_alive_enemies("enemy") > 0
-	print("Emeny alive: ", enemies_alive)
+	# print("Emeny alive: ", enemies_alive)
 	check_environment_state()
 	if not enemies_alive:
 		exit_visible(true)
+
+func enemy_hurt():
+	check_environment_state()
 
 func exit_visible(visible: bool):
 	var exit_node = get_node("Items/Exit")
@@ -99,6 +106,15 @@ func get_alive_enemies(group):
 				enemies_alive += 1
 	
 	return enemies_alive
+
+func spawn_ammo(layer: String):
+	var item_instance = item_chest.instance()
+	item_instance.weapon_type = "bear_trap"
+	if layer == "air":
+		item_instance.weapon_type = "dynamite"
+	item_instance.position = player_marker.position
+	
+	get_node("Items").call_deferred("add_child", item_instance)
 
 func _on_Exit_player_exited():
 	emit_signal("map_finished")

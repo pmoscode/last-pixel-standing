@@ -256,7 +256,7 @@ margin_bottom = 230.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 disabled = true
-text = "7 - Flying Circus"
+text = "7 - Surrounded"
 
 [node name="Map_11" type="Button" parent="MapSelect/GridContainer"]
 margin_left = 256.0

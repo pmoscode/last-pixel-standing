@@ -18,6 +18,7 @@ var velocity = Vector2.ZERO
 var is_dead = false
 
 signal enemy_died
+signal enemy_hurt
 
 func _ready():
 	if max_health > 1:
@@ -56,6 +57,8 @@ func hurt(hit_points):
 		hurtbox.create_hit_effect(enemy_sprite.position, velocity.x)
 		animated_enemy_sprite.stop()
 		sound.play()
+	else:
+		emit_signal("enemy_hurt")
 
 func is_enemy_dead():
 	return is_dead
