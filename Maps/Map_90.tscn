@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://Maps/BaseMap.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Ressources/Traps/Peaks.tscn" type="PackedScene" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://Characters/Enemies/Priest.tscn" type="PackedScene" id=5]
 [ext_resource path="res://Characters/Enemies/Skeleton.tscn" type="PackedScene" id=6]
 [ext_resource path="res://Characters/Enemies/Flying Skull.tscn" type="PackedScene" id=7]
+[ext_resource path="res://Ressources/Traps/Trapdoor.tscn" type="PackedScene" id=8]
 
 [node name="Map_90" instance=ExtResource( 1 )]
 map_name = "Testing Map"
@@ -22,6 +23,12 @@ position = Vector2( 280, 488 )
 
 [node name="Flamethrower_TOP" parent="Traps" index="1" instance=ExtResource( 3 )]
 position = Vector2( 192, 64 )
+
+[node name="Trapdoor" parent="Traps" index="2" instance=ExtResource( 8 )]
+position = Vector2( 193, 326 )
+
+[node name="Trapdoor2" parent="Traps" index="3" instance=ExtResource( 8 )]
+position = Vector2( 449, 510 )
 
 [node name="Exit" parent="Items" index="0"]
 position = Vector2( 352, -64 )

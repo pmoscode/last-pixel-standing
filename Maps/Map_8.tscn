@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://Ressources/Traps/Flamethrower_TOP.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Maps/BaseMap.tscn" type="PackedScene" id=2]
@@ -6,6 +6,7 @@
 [ext_resource path="res://Ressources/Items/Item chest.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Ressources/Traps/Peaks.tscn" type="PackedScene" id=5]
 [ext_resource path="res://Characters/Enemies/Flying Skull.tscn" type="PackedScene" id=6]
+[ext_resource path="res://Ressources/Traps/Trapdoor.tscn" type="PackedScene" id=7]
 
 [node name="Map_8" instance=ExtResource( 2 )]
 map_name = "Last resort"
@@ -21,6 +22,9 @@ position = Vector2( 224, 96 )
 
 [node name="Peaks" parent="Traps" index="1" instance=ExtResource( 5 )]
 position = Vector2( 568, 152 )
+
+[node name="Trapdoor" parent="Traps" index="2" instance=ExtResource( 7 )]
+position = Vector2( 337, 214 )
 
 [node name="Exit" parent="Items" index="0"]
 position = Vector2( 456, 96 )

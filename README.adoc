@@ -6,6 +6,8 @@ image:https://gitlab.com/pmoscode/last-pixel-standing/badges/0.0.11/pipeline.svg
 
 === Tiles, Traps and monsters
 https://pixel-poem.itch.io/dungeon-assetpuck
+https://oddpotatogift.itch.io/16x16-dungeon-tileset
+https://arktentrion.itch.io/pixel-rpg-asset-pack
 
 === Player
 https://biloumaster.itch.io/free-rpg-asset

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/Trapdoor.ogg-5cefe80261e56765b1ed12a220d68ab6.oggstr"
+
+[deps]
+
+source_file="res://Sounds/Traps/Trapdoor.ogg"
+dest_files=[ "res://.import/Trapdoor.ogg-5cefe80261e56765b1ed12a220d68ab6.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

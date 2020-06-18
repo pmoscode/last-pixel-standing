@@ -139,7 +139,7 @@ allow_reselect = true
 margin_left = 159.0
 margin_top = 318.0
 margin_right = 480.0
-margin_bottom = 454.0
+margin_bottom = 472.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="HowToPlayDialog"]
 anchor_right = 1.0
@@ -151,9 +151,10 @@ margin_bottom = -6.0
 text = "To move around use the arrow keys.
 
 When you picked up an item, you can use it by pressing the numbers \"1\" and \"2\" on the keyboard.
+		         \"1\" for dynamite
+		         \"2\" for bear trap
 
-		\"1\" for dynamite
-		\"2\" for bear trap"
+The trapdoor needs at least 2 bodies to release."
 
 [node name="CreditsDialog" type="PopupDialog" parent="."]
 margin_left = 24.0

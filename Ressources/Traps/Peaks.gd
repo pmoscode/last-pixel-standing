@@ -14,7 +14,7 @@ func _on_Peaks_body_entered(_body):
 	sound.play()
 
 func _on_Hitbox_area_entered(area):
-	if area.get_parent().has_method("hurt") and not area.get_parent().is_in_group("enemy_air"):
+	if area.get_parent().has_method("hurt") and area.get_parent().is_in_group("enemy_floor"):
 		area.get_parent().hurt(hit_points)	
 		if animatedSprite.frame == 5:
 			animatedSprite.frame = 0
