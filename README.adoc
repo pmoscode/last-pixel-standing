@@ -1,6 +1,6 @@
 == Last Pixel Standing
 
-image:https://gitlab.com/pmoscode/last-pixel-standing/badges/0.0.11/pipeline.svg[link="https://gitlab.com/pmoscode/last-pixel-standing/-/commits/0.0.12",title="pipeline status"]
+image:https://gitlab.com/pmoscode/last-pixel-standing/badges/0.0.12/pipeline.svg[link="https://gitlab.com/pmoscode/last-pixel-standing/-/commits/0.0.12",title="pipeline status"]
 
 === Credits
 
