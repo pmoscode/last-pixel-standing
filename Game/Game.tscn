@@ -1,9 +1,9 @@
-[gd_scene load_steps=19 format=2]
+[gd_scene load_steps=21 format=2]
 
 [ext_resource path="res://UI/Interface background dungeon.png" type="Texture" id=1]
 [ext_resource path="res://Game/Game.gd" type="Script" id=2]
 [ext_resource path="res://UI/HUD.gd" type="Script" id=3]
-[ext_resource path="res://Ressources/Items/Bear Trap/Bear-trap-open-ui.png" type="Texture" id=4]
+[ext_resource path="res://Ressources/Items/Bear Trap/Bear_Trap_single.png" type="Texture" id=4]
 [ext_resource path="res://Ressources/Items/Dynamite/Dynamite.png" type="Texture" id=5]
 [ext_resource path="res://UI/CustomFont.tres" type="DynamicFont" id=6]
 [ext_resource path="res://Sounds/Level/game-over.wav" type="AudioStream" id=7]
@@ -15,7 +15,14 @@
 [ext_resource path="res://UI/LifesUI.gd" type="Script" id=13]
 [ext_resource path="res://Sounds/Level/exit_visible.wav" type="AudioStream" id=14]
 
-[sub_resource type="Animation" id=1]
+[sub_resource type="DynamicFontData" id=1]
+font_path = "res://UI/fonts/exepixelperfect/EXEPixelPerfect.ttf"
+
+[sub_resource type="DynamicFont" id=2]
+size = 40
+font_data = SubResource( 1 )
+
+[sub_resource type="Animation" id=3]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -30,37 +37,37 @@ tracks/0/keys = {
 "values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
 }
 
-[sub_resource type="Animation" id=2]
-length = 2.0
-tracks/0/type = "value"
-tracks/0/path = NodePath("Fader/ColorRect:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/keys = {
-"times": PoolRealArray( 0, 2 ),
-"transitions": PoolRealArray( 1, 1 ),
-"update": 0,
-"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
-}
-
-[sub_resource type="Animation" id=3]
-length = 2.0
-tracks/0/type = "value"
-tracks/0/path = NodePath("Fader/ColorRect:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/keys = {
-"times": PoolRealArray( 0, 2 ),
-"transitions": PoolRealArray( 1, 1 ),
-"update": 0,
-"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
-}
-
 [sub_resource type="Animation" id=4]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Fader/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
+}
+
+[sub_resource type="Animation" id=5]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Fader/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
+}
+
+[sub_resource type="Animation" id=6]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Fader/ColorRect:color")
@@ -152,16 +159,16 @@ custom_constants/separation = 3
 
 [node name="BearTrap" type="TextureRect" parent="CanvasLayer/HUD/TextureRect/HBoxContainer"]
 margin_left = 52.0
-margin_top = 8.0
-margin_right = 84.0
-margin_bottom = 35.0
+margin_top = 13.0
+margin_right = 76.0
+margin_bottom = 29.0
 size_flags_vertical = 4
 texture = ExtResource( 4 )
 
 [node name="BaerTrapCount" type="Label" parent="CanvasLayer/HUD/TextureRect/HBoxContainer"]
-margin_left = 87.0
+margin_left = 79.0
 margin_top = 14.0
-margin_right = 95.0
+margin_right = 87.0
 margin_bottom = 28.0
 size_flags_horizontal = 4
 custom_colors/font_color = Color( 0, 0, 0, 1 )
@@ -356,10 +363,10 @@ __meta__ = {
 }
 
 [node name="AnimationPlayerFader" type="AnimationPlayer" parent="CanvasLayer"]
-anims/fade_in = SubResource( 1 )
-anims/fade_out_next_level = SubResource( 2 )
-anims/fade_out_player_died = SubResource( 3 )
-anims/fade_out_player_won = SubResource( 4 )
+anims/fade_in = SubResource( 3 )
+anims/fade_out_next_level = SubResource( 4 )
+anims/fade_out_player_died = SubResource( 5 )
+anims/fade_out_player_won = SubResource( 6 )
 
 [node name="CountdownTimer" type="Timer" parent="."]
 
