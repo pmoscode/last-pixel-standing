@@ -160,7 +160,7 @@ The trapdoor needs at least 2 bodies to release."
 margin_left = 24.0
 margin_top = 182.0
 margin_right = 624.0
-margin_bottom = 345.0
+margin_bottom = 352.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CreditsDialog"]
 anchor_right = 1.0
@@ -168,11 +168,12 @@ anchor_bottom = 1.0
 margin_left = 7.0
 margin_top = 6.0
 margin_right = -6.0
-margin_bottom = -6.0
+margin_bottom = 4.0
 focus_mode = 2
 text = "Assets:
 https://pixel-poem.itch.io/dungeon-assetpuck
 https://biloumaster.itch.io/free-rpg-asset
+https://oddpotatogift.itch.io/16x16-dungeon-tileset
 
 Sounds/Music:
 https://musopen.org/music/2547-piano-sonata-no-14-in-c-sharp-minor-moonlight-sonata-op-27-no-2/
