@@ -4,6 +4,8 @@ var item_dynamite = preload("res://Ressources/Items/Dynamite.tscn")
 var item_bear_trap = preload("res://Ressources/Items/BaerTrap.tscn")
 
 var current_countdown = 3
+var game_started = false
+
 onready var player = $Player
 onready var camera = $Camera2D
 onready var countdown_timer = $CountdownTimer
@@ -20,6 +22,7 @@ onready var sound_game_over = $AudioGameOver
 onready var sound_level_complete = $AudioLevelComplete
 onready var sound_exit_visible = $AudioExitVisible
 onready var level_music = $AudioLevelMusic
+onready var pause_menu = $CanvasLayer/PauseMenu
 
 func _ready():
 	Global.player = player
@@ -98,6 +101,7 @@ func get_current_map_node():
 func change_map():
 	sound_level_complete.play()
 	player.set_state_static()
+	game_started = false
 	if Global.current_map + 1 > Global.map_count or Global.is_preselected_map():
 		game_victory.visible = true
 		countdown_timer.wait_time = 4
@@ -117,6 +121,7 @@ func start_countdown():
 	level_music.play()
 
 func _on_Player_player_died():
+	game_started = false
 	Global.player_current_lifes = Global.player_current_lifes - 1
 
 	if Global.player_current_lifes == 0:
@@ -171,7 +176,9 @@ func _on_CountdownTimer_timeout():
 			get_current_map_node().get_tree().paused = false
 			player.set_state_dynamic()
 			countdown_timer.one_shot = true
+			countdown_timer.stop()
 			countdown_ui.visible = false
+			game_started = true
 		else:
 			current_countdown -= 1
 			countdown_label.text = str(current_countdown)
@@ -228,3 +235,14 @@ func _on_no_ammo_time_timeout():
 
 func spawn_ammo(layer: String):
 	get_current_map_node().spawn_ammo(layer)
+
+func _process(_delta):
+	if Input.is_action_just_pressed("ui_cancel"):
+		if game_started:
+			get_tree().paused = not get_tree().paused
+			if get_tree().paused:
+				player.set_state_static()
+				pause_menu.visible = true
+			else:
+				player.set_state_dynamic()
+				pause_menu.visible = false
