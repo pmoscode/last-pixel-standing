@@ -37,8 +37,8 @@ func setup_select_map():
 				map_node.connect("pressed", self, "map_select_button_pressed", [map_number])
 	
 func _on_StartGame_pressed():
-	if Input.is_action_pressed("ui_cheat_test_map"):
-		Global.debug_hints.test_map = true
+	#if Input.is_action_pressed("ui_cheat_test_map"):
+	#	Global.debug_hints.test_map = true
 	
 	Global.init_player_current_lifes()
 	Global.current_map = 0
