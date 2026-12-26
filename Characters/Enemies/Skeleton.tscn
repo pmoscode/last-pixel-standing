@@ -1,80 +1,52 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Characters/Enemies/GenericEnemy.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Characters/Enemies/Dungeon_Character_2.png" type="Texture" id=2]
-[ext_resource path="res://Characters/Enemies/Skeleton/skeleton2_v2_4.png" type="Texture" id=3]
-[ext_resource path="res://Characters/Enemies/Skeleton/skeleton2_v2_3.png" type="Texture" id=4]
-[ext_resource path="res://Characters/Enemies/Skeleton/skeleton2_v2_2.png" type="Texture" id=5]
-[ext_resource path="res://Characters/Enemies/Skeleton/skeleton2_v2_1.png" type="Texture" id=6]
+[ext_resource type="PackedScene" path="res://Characters/Enemies/GenericEnemy.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://Characters/Enemies/Skeleton/skeleton.png" id="2"]
 
-[sub_resource type="SpriteFrames" id=1]
-animations = [ {
-"frames": [ ExtResource( 6 ), ExtResource( 5 ), ExtResource( 4 ), ExtResource( 3 ) ],
-"loop": true,
-"name": "default",
-"speed": 5.0
-} ]
-
-[sub_resource type="CapsuleShape2D" id=2]
+[sub_resource type="CapsuleShape2D" id="c0"]
 radius = 6.02078
-height = 19.5588
+height = 31.6004
 
-[sub_resource type="CapsuleShape2D" id=3]
+[sub_resource type="CapsuleShape2D" id="c1"]
 radius = 4.92521
-height = 8.75501
+height = 18.6054
 
-[sub_resource type="CapsuleShape2D" id=4]
+[sub_resource type="CapsuleShape2D" id="c2"]
 radius = 9.4313
-height = 18.8977
+height = 37.7603
 
-[sub_resource type="CapsuleShape2D" id=5]
+[sub_resource type="CapsuleShape2D" id="c3"]
 radius = 7.38372
-height = 15.7575
+height = 30.5249
 
-[node name="Skeleton" groups=[
-"enemy_floor",
-] instance=ExtResource( 1 )]
-ACCELERATION = 500
-MAX_SPEED = 65
+[node name="Skeleton" groups=["enemy_floor"] instance=ExtResource("1")]
+acceleration = 500.0
+max_speed = 65.0
 max_health = 2
+glow_color = Color(1, 0.35, 0.25, 1)
 
-[node name="HealthIndicator" parent="TopLevelPosition" index="0"]
-margin_top = -52.3429
-margin_bottom = -46.3429
+[node name="Sprite" parent="."]
+texture = ExtResource("2")
 
-[node name="Enemy" parent="." index="2"]
-visible = false
-position = Vector2( 0.166084, -12.2902 )
-texture = ExtResource( 2 )
-region_rect = Rect2( 64, 16, 16, 16 )
-
-[node name="AnimatedEnemy" parent="." index="3"]
-position = Vector2( 0, -19.3905 )
-frames = SubResource( 1 )
-frame = 1
-playing = true
-
-[node name="CollisionShape2D" parent="." index="4"]
-position = Vector2( -1.06679, -4.32459 )
+[node name="CollisionShape2D" parent="."]
+position = Vector2(-1.06679, -4.32459)
 rotation = 1.5708
-shape = SubResource( 2 )
+shape = SubResource("c0")
 
-[node name="CollisionShape2D" parent="Hurtbox" index="0"]
-position = Vector2( -0.911341, -3.48352 )
+[node name="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(-0.911341, -3.48352)
 rotation = 1.5708
-shape = SubResource( 3 )
+shape = SubResource("c1")
 
-[node name="CollisionShape2D" parent="Hitbox" index="0"]
-position = Vector2( -1.00291, -16.7171 )
-shape = SubResource( 4 )
+[node name="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-1.00291, -16.7171)
+shape = SubResource("c2")
 
-[node name="CollisionShape2D" parent="SoftCollision" index="0"]
-position = Vector2( -1.73643, -5.15092 )
+[node name="CollisionShape2D" parent="SoftCollision"]
+position = Vector2(-1.73643, -5.15092)
 rotation = 1.5708
-shape = SubResource( 5 )
+shape = SubResource("c3")
 
 [editable path="Hurtbox"]
-
 [editable path="Hitbox"]
-
 [editable path="SoftCollision"]

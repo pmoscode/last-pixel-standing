@@ -1,8 +1,6 @@
-extends AnimatedSprite
+extends AnimatedSprite2D
 
-func _ready():
-	connect("animation_finished", self, "_on_animation_finished")
+
+func _ready() -> void:
+	animation_finished.connect(queue_free)
 	play("Animation")
-
-func _on_animation_finished():
-	queue_free()

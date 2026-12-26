@@ -1,0 +1,208 @@
+extends Node
+## A bot plays maps from start to exit, using only the regular input actions.
+##   godot --headless --fixed-fps 60 res://tests/playthrough.tscn -- 1 2 3 ...
+## The hero is invulnerable: this proves that every enemy, item and exit can be
+## reached and that the traps work, not that the bot is a good player.
+
+const LIMIT := 60 * 400 # frames per map
+
+var _grid: AStarGrid2D
+var _game: Node
+var _map: Node2D
+var _player: CharacterBody2D
+var _finished := false
+var _retreat := Vector2.ZERO
+var _lure := Vector2.ZERO
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	Global.save_enabled = false
+	reparent.call_deferred(get_tree().root)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().current_scene = null
+	var failed := 0
+	for arg in OS.get_cmdline_user_args():
+		if not await _play(int(arg)):
+			failed += 1
+	get_tree().quit(failed)
+
+
+func _play(number: int) -> bool:
+	Global.difficulty = 2
+	Global.init_player_current_lifes()
+	Global.player_items.clear()
+	Global.preselected_map = number
+	_finished = false
+	_lure = Vector2.ZERO
+	get_tree().change_scene_to_file("res://Game/Game.tscn")
+	await get_tree().scene_changed
+	_game = get_tree().current_scene
+	_map = _game._map
+	_player = _game.player
+	_player.hurtbox_shape.disabled = true
+	_map.map_finished.connect(func() -> void: _finished = true)
+	while not _game.game_started:
+		await get_tree().physics_frame
+	for i in 4: # let the physics server wake up after the countdown
+		await get_tree().physics_frame
+	_build_grid()
+	var exit_at: Vector2 = _map.to_global(_map.items.position + _map._exit_origin) + Vector2(0, 6)
+	print("map %2d  exit reachable: %s, chests reachable: %s" % [number, _reachable(exit_at),
+		_map.items.get_children().all(func(i: Node2D) -> bool: return i == _map.exit or not i.has_node("Glow") or _reachable(i.global_position))])
+	var frames := 0
+	while not _finished and frames < LIMIT:
+		_step(frames)
+		await get_tree().physics_frame
+		frames += 1
+	_release()
+	var alive: int = _map.get_alive_enemies("enemy")
+	print("map %2d  %-16s %s  %5.1fs  enemies left %d" % [
+		number, _map.map_name, "OK  " if _finished else "FAIL", frames / 60.0, alive])
+	if not _finished:
+		print("       hero %s dead %s items %s, exit %s, enemies %s" % [
+			"%s v%s started %s paused %s state %s path %d" % [_player.global_position.round(), _player.velocity.round(),
+				_game.game_started, get_tree().paused, _player.state, _path(_map.exit.global_position + Vector2(0, 6)).size()], _player.is_dead, Global.player_items, _map.exit.global_position.round(),
+			_map.enemies.get_children().map(func(e: Node2D) -> String: return "%s%s" % [e.name, e.global_position.round()])])
+	return _finished
+
+
+func _build_grid() -> void:
+	_grid = AStarGrid2D.new()
+	_grid.region = Rect2i(-4, -4, 90, 70)
+	_grid.cell_size = Vector2(32, 32)
+	_grid.offset = _map.get_node("Skin").global_position + Vector2(16, 20)
+	_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	_grid.update()
+	var space := _player.get_world_2d().direct_space_state
+	var query := PhysicsShapeQueryParameters2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(22, 12)
+	query.shape = shape
+	query.collision_mask = 1
+	for y in range(-4, 66):
+		for x in range(-4, 86):
+			query.transform = Transform2D(0, _grid.get_point_position(Vector2i(x, y)) + Vector2(0, -5))
+			_grid.set_point_solid(Vector2i(x, y), not space.intersect_shape(query, 1).is_empty())
+
+
+func _cell(at: Vector2) -> Vector2i:
+	return Vector2i(((at - _grid.offset) / 32.0).round())
+
+
+func _step(frame: int) -> void:
+	_expire_sounds()
+	var enemies: Array = _map.enemies.get_children().filter(func(e: Node) -> bool: return not e.is_dead)
+	if enemies.is_empty():
+		_walk(_map.exit.global_position + Vector2(0, 6))
+		return
+	var here := _player.global_position
+	var chests: Array = _map.items.get_children().filter(func(i: Node) -> bool:
+		return i.has_node("Glow") and i.sprite.visible and _reachable(i.global_position))
+	var armed: bool = Global.player_items.values().any(func(n: int) -> bool: return n > 0)
+	if not chests.is_empty() and (not armed or frame % 1200 < 700):
+		_walk(_nearest(chests).global_position)
+		return
+	# drop something in front of a pursuer
+	var enemy := _nearest(enemies)
+	var distance := here.distance_to(enemy.global_position)
+	var air := enemy.is_in_group("enemy_air")
+	if _player.velocity.length() > 80 and distance < 110 and frame % 20 == 0 \
+			and _player.velocity.dot(enemy.global_position - here) < 0:
+		var item := "ui_item_1" if air or not Global.has_player_item("bear_trap") else "ui_item_2"
+		Input.action_press(item)
+		await get_tree().physics_frame
+		Input.action_release(item)
+	# otherwise pull the enemies back and forth across a fixed trap
+	var traps: Array = _map.traps.get_children().filter(func(t: Node) -> bool:
+		return (t.is_in_group("trap_air") or not air) and _reachable(t.global_position + Vector2(0, 16)))
+	var baits: Array = (_map.traps.get_children() + _map.items.get_children()).filter(func(t: Node) -> bool:
+		return t.is_in_group("trap_air" if air else "trap_floor"))
+	if not baits.is_empty() and frame % 1800 < 900 and Global.player_items.values().all(func(n: int) -> bool: return n == 0):
+		if frame % 360 == 0 or _lure == Vector2.ZERO or here.distance_to(_lure) < 20:
+			var bait: Node2D = baits.pick_random()
+			_lure = _open_near(bait.global_position + enemy.global_position.direction_to(bait.global_position) * randf_range(40, 140))
+		_walk(_lure)
+	elif not traps.is_empty() and Global.player_items.values().all(func(n: int) -> bool: return n == 0):
+		var trap := _nearest(traps)
+		var cycle := (frame / 150) % 4
+		var side: Vector2 = Vector2(0, 16) if cycle % 2 == 0 else [Vector2(130, 40), Vector2(-130, 40)][cycle / 2]
+		_walk(trap.global_position + side)
+	elif armed and distance > 170 and _reachable(enemy.global_position):
+		_walk(enemy.global_position)
+	else:
+		if frame % 90 == 0 or here.distance_to(_retreat) < 30:
+			_retreat = _far_from(enemy.global_position)
+		_walk(_retreat)
+
+
+## Sounds play in real time, but the simulation runs many times faster.
+func _expire_sounds() -> void:
+	for node in _map.enemies.get_children() + _map.items.get_children():
+		if node.get("is_dead") == true or (node.has_node("Glow") and not node.sprite.visible):
+			node.set_meta("age", node.get_meta("age", 0) + 1)
+			if node.get_meta("age") == 45:
+				node.queue_free()
+
+
+func _nearest(nodes: Array) -> Node2D:
+	var here := _player.global_position
+	nodes.sort_custom(func(a: Node2D, b: Node2D) -> bool:
+		return a.global_position.distance_to(here) < b.global_position.distance_to(here))
+	return nodes[0]
+
+
+func _open_near(at: Vector2) -> Vector2:
+	var best := _player.global_position
+	for y in _grid.region.size.y:
+		for x in _grid.region.size.x:
+			var cell := _grid.region.position + Vector2i(x, y)
+			var point := _grid.get_point_position(cell)
+			if not _grid.is_point_solid(cell) and point.distance_to(at) < best.distance_to(at) and _reachable(point):
+				best = point
+	return best
+
+
+func _far_from(danger: Vector2) -> Vector2:
+	var best := _player.global_position
+	var score := -INF
+	for i in 30:
+		var at := _player.global_position + Vector2.from_angle(randf() * TAU) * randf_range(80, 260)
+		if _grid.region.has_point(_cell(at)) and not _grid.is_point_solid(_cell(at)) and _reachable(at):
+			var s := at.distance_to(danger) + randf() * 60
+			if s > score:
+				score = s
+				best = at
+	return best
+
+
+func _path(at: Vector2) -> PackedVector2Array:
+	var from := _cell(_player.global_position)
+	var to := _cell(at)
+	if not _grid.region.has_point(from) or not _grid.region.has_point(to):
+		return []
+	return _grid.get_point_path(from, to, true)
+
+
+func _reachable(at: Vector2) -> bool:
+	var path := _path(at)
+	return not path.is_empty() and path[-1].distance_to(at) < 40
+
+
+func _walk(at: Vector2) -> void:
+	_release()
+	var path := _path(at)
+	var next := at if path.size() < 2 else path[1]
+	var dir := (next - _player.global_position)
+	if dir.length() < 3:
+		return
+	dir = dir.normalized()
+	Input.action_press("ui_right" if dir.x > 0 else "ui_left", absf(dir.x))
+	Input.action_press("ui_down" if dir.y > 0 else "ui_up", absf(dir.y))
+
+
+func _release() -> void:
+	for action in ["ui_left", "ui_right", "ui_up", "ui_down"]:
+		Input.action_release(action)
+

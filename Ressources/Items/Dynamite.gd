@@ -1,32 +1,43 @@
 extends Area2D
 
-export(int) var hit_points = 1
+@export var hit_points := 1
 
-onready var sprite = $Dynamite
-onready var animatedSprite = $Explosion
-onready var collision_shape = $Hitbox/CollisionShape2D
-onready var sound = $AudioStreamPlayer2D
+var is_active := true
 
-var is_active = true
+@onready var sprite: Sprite2D = $Dynamite
+@onready var fuse: CPUParticles2D = $Fuse
+@onready var explosion: AnimatedSprite2D = $Explosion
+@onready var collision_shape: CollisionShape2D = $Hitbox/CollisionShape2D
+@onready var sound: AudioStreamPlayer = $AudioStreamPlayer2D
 
-func _on_Hitbox_area_entered(area):
-	if area.get_parent().has_method("hurt"):
-		is_active = false
-		area.get_parent().hurt(hit_points)
-		animatedSprite.visible = true
-		if not animatedSprite.is_playing():
-			animatedSprite.play("explode")
-			sound.play()
 
-func _on_Explosion_animation_finished():
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	var target := area.get_parent()
+	if not target.has_method("hurt"):
+		return
+	is_active = false
+	target.hurt(hit_points)
+	if explosion.visible:
+		return
+	explosion.show()
+	explosion.play("explode")
+	sound.play()
+	fuse.hide()
+	var center := collision_shape.global_position
+	Fx.light_flash(self, center, Color(1.0, 0.6, 0.25), 1.6, 3.5, 0.9)
+	Fx.burst(self, center, Color(1.0, 0.55, 0.15), 50, 190.0)
+	Fx.shake(self, 8.0)
+
+
+func _on_explosion_finished() -> void:
 	queue_free()
 
-func _on_Explosion_frame_changed():
-	if animatedSprite.frame == 4:
-		collision_shape.disabled = true
-	
-	if animatedSprite.frame == 5:
-		sprite.visible = false
 
-func trap_is_active():
+func _on_explosion_frame_changed() -> void:
+	match explosion.frame:
+		4: collision_shape.set_deferred("disabled", true)
+		5: sprite.hide()
+
+
+func trap_is_active() -> bool:
 	return is_active

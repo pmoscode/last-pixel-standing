@@ -1,58 +1,79 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Overlap/Hitbox.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Ressources/Traps/Flamethrower/flamethrower_1_4.png" type="Texture" id=2]
-[ext_resource path="res://Ressources/Traps/Flamethrower/flamethrower_1_2.png" type="Texture" id=3]
-[ext_resource path="res://Ressources/Traps/Flamethrower/flamethrower_1_1.png" type="Texture" id=4]
-[ext_resource path="res://Ressources/Traps/Flamethrower/flamethrower_1_3.png" type="Texture" id=5]
-[ext_resource path="res://Ressources/Traps/Flamethrower_TOP.gd" type="Script" id=6]
-[ext_resource path="res://Sounds/Traps/flamethower-trap.wav" type="AudioStream" id=7]
+[ext_resource type="PackedScene" path="res://Overlap/Hitbox.tscn" id="hit"]
+[ext_resource type="Script" path="res://Ressources/Traps/Flamethrower_TOP.gd" id="s"]
+[ext_resource type="AudioStream" path="res://Sounds/Traps/flamethower-trap.wav" id="snd"]
+[ext_resource type="Texture2D" path="res://Ressources/Traps/Flamethrower/nozzle.png" id="tex"]
+[ext_resource type="Texture2D" path="res://Effects/light.tres" id="light"]
 
-[sub_resource type="SpriteFrames" id=1]
-animations = [ {
-"frames": [ ExtResource( 2 ), ExtResource( 4 ), ExtResource( 3 ), ExtResource( 5 ) ],
-"loop": true,
-"name": "fire",
-"speed": 7.0
-} ]
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
 
-[sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 19.3389, 22.7526 )
+[sub_resource type="Gradient" id="fire"]
+offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
+colors = PackedColorArray(2.4, 2.2, 1.4, 1, 2.2, 1.3, 0.3, 1, 1.6, 0.4, 0.1, 0.8, 0.3, 0.1, 0.15, 0)
 
-[sub_resource type="RectangleShape2D" id=3]
-extents = Vector2( 9.48042, 10.6536 )
+[sub_resource type="RectangleShape2D" id="r"]
+size = Vector2(38.6778, 45.5052)
 
-[node name="Flamethrower_TOP" type="Area2D" groups=[
-"trap_air",
-"trap_floor",
-]]
+[sub_resource type="RectangleShape2D" id="h"]
+size = Vector2(18.96084, 21.3072)
+
+[node name="Flamethrower_TOP" type="Area2D" groups=["trap_air", "trap_floor"]]
 collision_layer = 0
 collision_mask = 18
-script = ExtResource( 6 )
+script = ExtResource("s")
 hit_points = 2
 
-[node name="Holes" type="Sprite" parent="."]
-texture = ExtResource( 2 )
+[node name="Nozzle" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("tex")
 
-[node name="Stream" type="AnimatedSprite" parent="."]
-frames = SubResource( 1 )
-animation = "fire"
+[node name="Stream" type="CPUParticles2D" parent="."]
+z_index = 3
+material = SubResource("unshaded")
+position = Vector2(0, -2)
+emitting = false
+amount = 90
+lifetime = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(7, 1)
+direction = Vector2(0, 1)
+spread = 14.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 95.0
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+color_ramp = SubResource("fire")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, 12)
+color = Color(1, 0.55, 0.2, 1)
+energy = 0.35
+texture = ExtResource("light")
+texture_scale = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( 0, 8.73815 )
-shape = SubResource( 2 )
+position = Vector2(0, 8.73815)
+shape = SubResource("r")
 
-[node name="Hitbox" parent="." instance=ExtResource( 1 )]
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[node name="Hitbox" parent="." instance=ExtResource("hit")]
 collision_mask = 44
 
-[node name="CollisionShape2D" parent="Hitbox" index="0"]
-position = Vector2( -7.56979e-06, 11.4268 )
-shape = SubResource( 3 )
+[node name="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 11.4268)
+shape = SubResource("h")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 7 )
-[connection signal="body_entered" from="." to="." method="_on_Flamethrower_TOP_body_entered"]
-[connection signal="animation_finished" from="Stream" to="." method="_on_Stream_animation_finished"]
-[connection signal="area_entered" from="Hitbox" to="." method="_on_Hitbox_area_entered"]
+stream = ExtResource("snd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 
 [editable path="Hitbox"]

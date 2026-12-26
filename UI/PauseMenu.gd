@@ -1,17 +1,23 @@
 extends Control
 
-var player = null
+signal continued
 
-func _ready():
-	player = get_node("../../Player")
 
-func _on_Continue_pressed():
+func focus() -> void:
+	$Panel/VBox/Continue.grab_focus()
+
+
+func _on_continue_pressed() -> void:
+	continued.emit()
+
+
+func _on_menu_pressed() -> void:
 	get_tree().paused = false
-	player.set_state_dynamic()
-	visible = false
+	Global.player = null
+	Global.preselected_map = -1
+	Global.test_map = false
+	get_tree().change_scene_to_file("res://UI/MainMenu.tscn")
 
-func _on_Back2Menu_pressed():
-	get_tree().change_scene("res://UI/MainMenu.tscn")
 
-func _on_Back2OS_pressed():
+func _on_quit_pressed() -> void:
 	get_tree().quit()

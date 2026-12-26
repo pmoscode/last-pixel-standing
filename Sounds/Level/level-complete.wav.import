@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/level-complete.wav-97d2c86c115f5f50b4d217d48d4c27cb.sample"
+type="AudioStreamWAV"
+uid="uid://dgtpi3hufr72f"
+path="res://.godot/imported/level-complete.wav-97d2c86c115f5f50b4d217d48d4c27cb.sample"
 
 [deps]
 
 source_file="res://Sounds/Level/level-complete.wav"
-dest_files=[ "res://.import/level-complete.wav-97d2c86c115f5f50b4d217d48d4c27cb.sample" ]
+dest_files=["res://.godot/imported/level-complete.wav-97d2c86c115f5f50b4d217d48d4c27cb.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
-compress/mode=0
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

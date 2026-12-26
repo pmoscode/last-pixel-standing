@@ -1,50 +1,81 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Ressources/Traps/Peaks/peaks_4.png" type="Texture" id=1]
-[ext_resource path="res://Ressources/Traps/Peaks/peaks_1.png" type="Texture" id=2]
-[ext_resource path="res://Ressources/Traps/Peaks/peaks_3.png" type="Texture" id=3]
-[ext_resource path="res://Ressources/Traps/Peaks/peaks_2.png" type="Texture" id=4]
-[ext_resource path="res://Ressources/Traps/Peaks.gd" type="Script" id=5]
-[ext_resource path="res://Overlap/Hitbox.tscn" type="PackedScene" id=6]
-[ext_resource path="res://Sounds/Traps/spike-trap.wav" type="AudioStream" id=7]
+[ext_resource type="PackedScene" path="res://Overlap/Hitbox.tscn" id="hit"]
+[ext_resource type="Script" path="res://Ressources/Traps/Peaks.gd" id="s"]
+[ext_resource type="AudioStream" path="res://Sounds/Traps/spike-trap.wav" id="snd"]
+[ext_resource type="Texture2D" path="res://Ressources/Traps/Peaks/peaks.png" id="tex"]
 
-[sub_resource type="SpriteFrames" id=1]
-animations = [ {
-"frames": [ ExtResource( 3 ), ExtResource( 1 ), ExtResource( 4 ), ExtResource( 2 ), ExtResource( 4 ), ExtResource( 1 ) ],
+[sub_resource type="AtlasTexture" id="a0"]
+atlas = ExtResource("tex")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="a1"]
+atlas = ExtResource("tex")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="a2"]
+atlas = ExtResource("tex")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="a3"]
+atlas = ExtResource("tex")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="fr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("a0")
+}, {
+"duration": 1.0,
+"texture": SubResource("a1")
+}, {
+"duration": 1.0,
+"texture": SubResource("a2")
+}, {
+"duration": 1.0,
+"texture": SubResource("a3")
+}, {
+"duration": 1.0,
+"texture": SubResource("a2")
+}, {
+"duration": 1.0,
+"texture": SubResource("a1")
+}],
 "loop": false,
-"name": "hurt",
+"name": &"hurt",
 "speed": 10.0
-} ]
+}]
 
-[sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 16.3855, 16.5636 )
+[sub_resource type="RectangleShape2D" id="r"]
+size = Vector2(32.771, 33.1272)
 
-[sub_resource type="RectangleShape2D" id=3]
+[sub_resource type="RectangleShape2D" id="h"]
+size = Vector2(20, 20)
 
-[node name="Peaks" type="Area2D" groups=[
-"trap_floor",
-]]
+[node name="Peaks" type="Area2D" groups=["trap_floor"]]
 collision_mask = 18
-script = ExtResource( 5 )
+script = ExtResource("s")
 
-[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
-scale = Vector2( 2, 2 )
-frames = SubResource( 1 )
-animation = "hurt"
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("fr")
+animation = &"hurt"
 
 [node name="AnimationStartCollision" type="CollisionShape2D" parent="."]
-shape = SubResource( 2 )
+shape = SubResource("r")
 
-[node name="Hitbox" parent="." instance=ExtResource( 6 )]
+[node name="Hitbox" parent="." instance=ExtResource("hit")]
 collision_mask = 12
 
-[node name="CollisionShape2D" parent="Hitbox" index="0"]
-shape = SubResource( 3 )
+[node name="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 0)
+shape = SubResource("h")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 7 )
-[connection signal="body_entered" from="." to="." method="_on_Peaks_body_entered"]
-[connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]
-[connection signal="area_entered" from="Hitbox" to="." method="_on_Hitbox_area_entered"]
+stream = ExtResource("snd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_animation_finished"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 
 [editable path="Hitbox"]

@@ -1,122 +1,96 @@
-extends KinematicBody2D
-
-export var ACCELERATION = 500
-export var MAX_SPEED = 100
-export var ROLL_SPEED = 120
-export var FRICTION = 500
+extends CharacterBody2D
 
 signal player_died
 signal player_dying
-signal player_dropped_item(item)
+signal player_dropped_item(item: String)
 
-onready var animationPlayer = $AnimationPlayer
-onready var animationTree = $AnimationTree
-onready var animationState = animationTree.get("parameters/playback")
-onready var hurtbox = $Hurtbox
-onready var hurtbox_collision_shape = $Hurtbox/CollisionShape2D
-onready var sprite = $Player
-onready var sound = $AudioStreamPlayer2D
+enum State { DYNAMIC, STATIC }
 
-var walk_direction = 0
-var velocity = Vector2.ZERO
-var is_dead = false setget set_is_dead, get_is_dead
-var state = STATE.DYNAMIC
+@export var acceleration := 500.0
+@export var max_speed := 100.0
+@export var friction := 500.0
 
-enum STATE {
-	DYNAMIC,
-	STATIC
-}
+var walk_direction := 0.0
+var state := State.DYNAMIC
+var is_dead := false:
+	set(value):
+		is_dead = value
+		hurtbox_shape.set_deferred("disabled", value)
 
-func _ready():
-	hurtbox.get_node("CollisionShape2D").disabled = false
-	animationTree.active = true
-	hurtbox.connect("hurtanimation_finished", self, "player_died_animation_finished")
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var animation_state: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
+@onready var hurtbox: Area2D = $Hurtbox
+@onready var hurtbox_shape: CollisionShape2D = $Hurtbox/CollisionShape2D
+@onready var sprite: Sprite2D = $Player
+@onready var sound: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var dust: CPUParticles2D = $Dust
+@onready var light: PointLight2D = $Light
 
-func _process(delta):
-	#if Input.is_action_pressed("ui_cheat_god"):
-	#	Global.debug_hints.god_mode = !Global.debug_hints.god_mode
-	#	change_god_mode()
-	
-	#if Input.is_action_just_pressed("ui_cheat_more_ammo"):
-	#	self.add_item("bear_trap")
-	#	self.add_item("dynamite")
-	pass
 
-func _physics_process(delta):
+func _ready() -> void:
+	animation_tree.active = true
+	hurtbox.hurtanimation_finished.connect(_on_hurtanimation_finished)
 
-	if is_dead:
-		set_state_static()
 
-	match state:
-		STATE.DYNAMIC:
-			dynamic_state(delta)
-		STATE.STATIC:
-			static_state()
+func _process(_delta: float) -> void:
+	light.energy = 1.25 + 0.06 * sin(Time.get_ticks_msec() * 0.004)
 
-func dynamic_state(delta):
-	var input_vector = Vector2.ZERO
-	input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
-	input_vector.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
-	input_vector = input_vector.normalized()
 
-	check_item_drop()
+func _physics_process(delta: float) -> void:
+	if is_dead or state == State.STATIC:
+		velocity = Vector2.ZERO
+		animation_state.travel("Idle")
+		dust.emitting = false
+		return
+	_move(delta)
+	for i in Global.ITEMS.size():
+		if Input.is_action_just_pressed("ui_item_%d" % (i + 1)):
+			player_dropped_item.emit(Global.ITEMS[i])
 
-	if input_vector != Vector2.ZERO:
-		animationTree.set("parameters/Idle/blend_position", input_vector)
-		animationTree.set("parameters/Run/blend_position", input_vector)
 
-		animationState.travel("Run")
-		walk_direction = -input_vector.x
-		velocity = velocity.move_toward(input_vector * MAX_SPEED, ACCELERATION * delta)
+func _move(delta: float) -> void:
+	var input := Vector2(
+		Input.get_axis("ui_left", "ui_right"),
+		Input.get_axis("ui_up", "ui_down")).normalized()
+	dust.emitting = input != Vector2.ZERO
+	if input != Vector2.ZERO:
+		animation_tree.set("parameters/Idle/blend_position", input)
+		animation_tree.set("parameters/Run/blend_position", input)
+		animation_state.travel("Run")
+		walk_direction = -input.x
+		velocity = velocity.move_toward(input * max_speed, acceleration * delta)
 	else:
-		animationState.travel("Idle")
-		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
+		animation_state.travel("Idle")
+		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+	move_and_slide()
 
-	velocity = move_and_slide(velocity)
 
-func static_state():
-	velocity = Vector2.ZERO
-	animationState.travel("Idle")
+func set_state_dynamic() -> void:
+	state = State.DYNAMIC
 
-func set_state_dynamic():
-	state = STATE.DYNAMIC
 
-func set_state_static():
-	state = STATE.STATIC
+func set_state_static() -> void:
+	state = State.STATIC
 
-func set_is_dead(value: bool):
-	is_dead = value
-	hurtbox.get_node("CollisionShape2D").disabled = value
 
-func get_is_dead():
-	return is_dead
-
-func add_item(item: String):
+func add_item(item: String) -> void:
 	Global.add_item_to_player(item)
 
-func check_item_drop():
-	if Input.is_action_just_pressed("ui_item_1"):
-		emit_signal("player_dropped_item", "dynamite")
 
-	if Input.is_action_just_pressed("ui_item_2"):
-		emit_signal("player_dropped_item", "bear_trap")
-
-func hurt(_hit_ponts):
+func hurt(_hit_points: int) -> void:
 	hurtbox.create_hit_effect(sprite.position, walk_direction)
 	sound.play()
 
-func player_died_animation_finished():
-	self.is_dead = true
-	emit_signal("player_dying")
 
-func _on_AudioStreamPlayer2D_finished():
-	emit_signal("player_died")
+func _on_hurtanimation_finished() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	Fx.dissolve(sprite, Color(0.6, 0.9, 1.0))
+	Fx.burst(self, global_position + Vector2(0, -16), Color(0.7, 0.95, 1.0), 40, 90.0)
+	create_tween().tween_property(light, "texture_scale", 0.05, 1.2)
+	player_dying.emit()
 
-func disable_hurtbox(value: bool):
-	hurtbox_collision_shape.disabled = value
 
-func change_god_mode():
-	if Global.debug_hints.god_mode:
-		disable_hurtbox(true)
-	else:
-		disable_hurtbox(false)
+func _on_audio_finished() -> void:
+	player_died.emit()

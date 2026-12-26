@@ -1,73 +1,91 @@
 extends Control
 
-onready var difficulty_dialog = $DifficultyDialog
-onready var how_to_play_dialog = $HowToPlayDialog
-onready var credits_dialog = $CreditsDialog
-onready var difficulty_label = $MarginContainer/VBoxContainer/VBoxContainer/Difficulty
-onready var difficulty_settings = $DifficultyDialog/ItemList
-onready var map_select = $MapSelect
+const CHAPTERS := [
+	["I  The Dungeon", 4, 13],
+	["II  The Drowned Crypt", 14, 17],
+	["III  The Ember Forge", 18, 21],
+]
 
-func _ready():
-	difficulty_settings.add_item(Global.difficulty_options.ewt)
-	difficulty_settings.add_item(Global.difficulty_options.ewot)
-	difficulty_settings.add_item(Global.difficulty_options.nwt)
-	difficulty_settings.add_item(Global.difficulty_options.nwot)
-	difficulty_settings.add_item(Global.difficulty_options.h)
-	difficulty_settings.add_item(Global.difficulty_options.n)
-	
-	change_difficulty_button_text()
-	Global.load_game_data()
-	setup_select_map()
-	
-func change_difficulty_button_text():
-	var difficulty = Global.difficulty
-	var difficulty_key = Global.get_difficulty_of_menu_index(difficulty)
-	
-	var text = "Difficulty (" + Global.difficulty_options[difficulty_key] + ")"
-	difficulty_label.text = text
+@onready var buttons: VBoxContainer = $Buttons
+@onready var difficulty_button: Button = $Buttons/Difficulty
+@onready var difficulty_list: ItemList = $Dialogs/Difficulty/ItemList
+@onready var map_chapters: VBoxContainer = $Dialogs/MapSelect/VBox/Chapters
+@onready var dialogs: Control = $Dialogs
 
-func setup_select_map():
-	var max_map = Global.game_data.max_map
-	if max_map > 3:
-		var grid_container = map_select.get_node("GridContainer")
-		for map_node in grid_container.get_children():
-			var map_number = int(map_node.name.split("_")[1])
-			if map_number <= max_map:
-				map_node.disabled = false
-				map_node.connect("pressed", self, "map_select_button_pressed", [map_number])
-	
-func _on_StartGame_pressed():
-	if Input.is_action_pressed("ui_cheat_test_map"):
-		Global.debug_hints.test_map = true
-	
+
+func _ready() -> void:
+	get_tree().paused = false
+	Music.play("menu")
+	for option in Global.DIFFICULTIES:
+		difficulty_list.add_item(option)
+	_update_difficulty_text()
+	_build_map_select()
+	$Version.text = "v" + ProjectSettings.get_setting("application/config/version")
+	$Buttons/StartGame.grab_focus()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_close_dialogs()
+
+
+func _update_difficulty_text() -> void:
+	difficulty_button.text = Global.DIFFICULTIES[Global.difficulty]
+
+
+func _build_map_select() -> void:
+	for chapter: Array in CHAPTERS:
+		var title := Label.new()
+		title.text = chapter[0]
+		title.theme_type_variation = "Heading"
+		map_chapters.add_child(title)
+		var grid := GridContainer.new()
+		grid.columns = 5
+		map_chapters.add_child(grid)
+		for map: int in range(chapter[1], chapter[2] + 1):
+			var button := Button.new()
+			var unlocked: bool = map <= Global.game_data.max_map
+			button.text = "%d - %s" % [map - Global.TUTORIAL_MAPS, Global.MAP_NAMES[map] if unlocked else "???"]
+			button.disabled = not unlocked
+			button.custom_minimum_size = Vector2(158, 34)
+			button.add_theme_font_size_override("font_size", 16)
+			button.pressed.connect(_start.bind(map))
+			grid.add_child(button)
+
+
+func _start(preselected := -1) -> void:
+	Global.test_map = Input.is_action_pressed("ui_cheat_test_map")
 	Global.init_player_current_lifes()
+	Global.player_items.clear()
 	Global.current_map = 0
-	get_tree().change_scene("res://Game/Game.tscn")
+	Global.preselected_map = preselected
+	if preselected > -1 or Global.test_map:
+		get_tree().change_scene_to_file("res://Game/Game.tscn")
+	else:
+		Global.story = "intro"
+		get_tree().change_scene_to_file("res://Game/Story.tscn")
 
-func _on_Difficulty_pressed():
-	difficulty_dialog.popup()
 
-func _on_Exit_pressed():
+func _open(dialog: String) -> void:
+	dialogs.show()
+	for child in dialogs.get_children():
+		child.visible = child.name == dialog or child.name == "Shade"
+	var focus: Control = difficulty_list if dialog == "Difficulty" else dialogs.get_node(dialog + "/VBox/Close")
+	focus.grab_focus()
+	if dialog == "Difficulty":
+		difficulty_list.select(Global.difficulty)
+
+
+func _close_dialogs() -> void:
+	dialogs.hide()
+	$Buttons/StartGame.grab_focus()
+
+
+func _on_difficulty_chosen(index: int) -> void:
+	Global.difficulty = index
+	_update_difficulty_text()
+	_close_dialogs()
+
+
+func _on_exit_pressed() -> void:
 	get_tree().quit()
-
-func _on_ItemList_item_selected(index):
-	if difficulty_settings.is_item_selectable(index):
-		Global.difficulty = index
-		difficulty_dialog.hide()
-		change_difficulty_button_text()
-
-func _on_HowToPlay_pressed():
-	how_to_play_dialog.popup()
-
-func _on_SelectMap_pressed():
-	map_select.visible = true
-
-func _on_CloseMapSelect_pressed():
-	map_select.visible = false
-
-func map_select_button_pressed(selected_map):
-	Global.preselected_map = selected_map
-	_on_StartGame_pressed()
-
-func _on_Credits_pressed():
-	credits_dialog.popup()

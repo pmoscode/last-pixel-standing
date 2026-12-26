@@ -1,72 +1,102 @@
-extends KinematicBody2D
-
-export var ACCELERATION = 300
-export var MAX_SPEED = 50
-export var FRICTION = 200
-export(int) var max_health = 1 
-
-onready var hurtbox = $Hurtbox
-onready var hitbox = $Hitbox
-onready var enemy_sprite = $Enemy
-onready var animated_enemy_sprite = $AnimatedEnemy
-onready var sound = $AudioStreamPlayer2D
-onready var soft_collision = $SoftCollision
-onready var health_indicator = $TopLevelPosition/HealthIndicator
-onready var health = max_health
-
-var velocity = Vector2.ZERO
-var is_dead = false
+extends CharacterBody2D
 
 signal enemy_died
 signal enemy_hurt
 
-func _ready():
-	if max_health > 1:
-		health_indicator.min_value = 0
-		health_indicator.step = 1
-		health_indicator.max_value = max_health
-		health_indicator.value = health
-		health_indicator.visible = true
+@export var acceleration := 300.0
+@export var max_speed := 50.0
+@export var max_health := 1
+@export_group("Look")
+@export var glow_color := Color(0.4, 1.0, 0.4)
+## Hovering enemies float, all others waddle.
+@export var hovers := false
 
-func _physics_process(delta):
-	if Global.player != null and not is_dead:
-		var direction = global_position.direction_to(Global.player.global_position)
-		velocity = velocity.move_toward(direction * MAX_SPEED, ACCELERATION * delta)
+var is_dead := false
+var _time := randf() * TAU
+var _sprite_origin: Vector2
+var _facing := 1.0
 
+@onready var health := max_health
+@onready var hurtbox: Area2D = $Hurtbox
+@onready var soft_collision: Area2D = $SoftCollision
+@onready var sprite: Sprite2D = $Sprite
+@onready var glow: PointLight2D = $Glow
+@onready var shadow: Sprite2D = $Shadow
+@onready var sound: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var health_indicator: ProgressBar = $TopLevelPosition/HealthIndicator
+
+
+func _ready() -> void:
+	_sprite_origin = sprite.position
+	glow.color = glow_color
+	health_indicator.max_value = max_health
+	health_indicator.value = health
+	health_indicator.visible = max_health > 1
+
+
+func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity = Vector2.ZERO
+	elif Global.player != null:
+		var direction := global_position.direction_to(Global.player.global_position)
+		velocity = velocity.move_toward(direction * max_speed, acceleration * delta)
+	velocity += soft_collision.get_push_vector() * delta * 500.0
+	move_and_slide()
+	_animate(delta)
 
-	# enemy_sprite.flip_h = velocity.x < 0
-	animated_enemy_sprite.flip_h = velocity.x < 0
 
-	if soft_collision.is_colliding():
-		velocity += soft_collision.get_push_vector() * delta * 500
-
-	velocity = move_and_slide(velocity)
-
-func hurt(hit_points):
-	health -= hit_points
-	health_indicator.value = health
-	MAX_SPEED -= 20
-	ACCELERATION -= 50
-	FRICTION -= 50
-	if health <= 0:
-		is_dead = true
-		emit_signal("enemy_died")
-		health_indicator.value = 0
-		hurtbox.create_hit_effect(enemy_sprite.position, velocity.x)
-		animated_enemy_sprite.stop()
-		sound.play()
+func _animate(delta: float) -> void:
+	if is_dead:
+		return
+	if Global.player != null: # whoever stands further down is drawn in front
+		z_index = 2 if global_position.y > Global.player.global_position.y else 0
+	if absf(velocity.x) > 2.0:
+		_facing = signf(velocity.x)
+	sprite.flip_h = _facing < 0.0
+	if hovers:
+		_time += delta * 4.0
+		sprite.position.y = _sprite_origin.y + sin(_time) * 3.0
+		sprite.rotation = velocity.x * 0.002
+		shadow.modulate.a = 0.75 + 0.2 * sin(_time)
 	else:
-		emit_signal("enemy_hurt")
+		_time += delta * (4.0 + velocity.length() * 0.14)
+		var step := absf(sin(_time))
+		sprite.position.y = _sprite_origin.y - step * 3.0
+		sprite.rotation = sin(_time) * 0.09
+		sprite.scale = Vector2(1.04 - step * 0.06, 0.96 + step * 0.06)
 
-func is_enemy_dead():
+
+func hurt(hit_points: int) -> void:
+	if is_dead:
+		return
+	health -= hit_points
+	health_indicator.value = maxi(health, 0)
+	max_speed -= 20.0
+	acceleration -= 50.0
+	Fx.flash(sprite)
+	if health > 0:
+		Fx.burst(self, global_position + _sprite_origin, glow_color, 10, 60.0)
+		enemy_hurt.emit()
+		return
+	is_dead = true
+	hurtbox.create_hit_effect(_sprite_origin, velocity.x)
+	Fx.dissolve(sprite, glow_color)
+	Fx.burst(self, global_position + _sprite_origin, glow_color, 36, 110.0)
+	create_tween().tween_property(glow, "energy", 0.0, 0.5)
+	health_indicator.hide()
+	sound.play()
+	enemy_died.emit()
+
+
+func is_enemy_dead() -> bool:
 	return is_dead
 
-func _on_AudioStreamPlayer2D_finished():
+
+func _on_audio_finished() -> void:
 	queue_free()
 
-func _on_Hitbox_area_entered(area):
-	var parent = area.get_parent()
-	if parent.has_method("hurt"):
-		parent.hurt(1)
+
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	var target := area.get_parent()
+	if target.has_method("hurt"):
+		target.hurt(1)

@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/flamethower-trap.wav-9799c7fabc4780832cc0487817df2089.sample"
+type="AudioStreamWAV"
+uid="uid://b5kaq47sgbf4e"
+path="res://.godot/imported/flamethower-trap.wav-9799c7fabc4780832cc0487817df2089.sample"
 
 [deps]
 
 source_file="res://Sounds/Traps/flamethower-trap.wav"
-dest_files=[ "res://.import/flamethower-trap.wav-9799c7fabc4780832cc0487817df2089.sample" ]
+dest_files=["res://.godot/imported/flamethower-trap.wav-9799c7fabc4780832cc0487817df2089.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
-compress/mode=0
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

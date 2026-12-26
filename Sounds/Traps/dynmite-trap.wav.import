@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/dynmite-trap.wav-f71c67c873d6281e0845ac51675dbb60.sample"
+type="AudioStreamWAV"
+uid="uid://bghn37uoyiara"
+path="res://.godot/imported/dynmite-trap.wav-f71c67c873d6281e0845ac51675dbb60.sample"
 
 [deps]
 
 source_file="res://Sounds/Traps/dynmite-trap.wav"
-dest_files=[ "res://.import/dynmite-trap.wav-f71c67c873d6281e0845ac51675dbb60.sample" ]
+dest_files=["res://.godot/imported/dynmite-trap.wav-f71c67c873d6281e0845ac51675dbb60.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
-compress/mode=0
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

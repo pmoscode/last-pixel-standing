@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/male-death.wav-6f3a4be222a0d956fc3e0f86da684674.sample"
+type="AudioStreamWAV"
+uid="uid://tskqot63ejhi"
+path="res://.godot/imported/male-death.wav-6f3a4be222a0d956fc3e0f86da684674.sample"
 
 [deps]
 
 source_file="res://Sounds/Death/male-death.wav"
-dest_files=[ "res://.import/male-death.wav-6f3a4be222a0d956fc3e0f86da684674.sample" ]
+dest_files=["res://.godot/imported/male-death.wav-6f3a4be222a0d956fc3e0f86da684674.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
-compress/mode=0
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

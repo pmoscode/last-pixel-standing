@@ -1,77 +1,74 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Maps/BaseMap.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Game/TextBlock.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Ressources/Items/Dynamite.tscn" type="PackedScene" id=11]
-[ext_resource path="res://Characters/Enemies/Priest.tscn" type="PackedScene" id=16]
+[ext_resource type="PackedScene" path="res://Maps/BaseMap.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Game/TextBlock.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Ressources/Items/Dynamite.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://Characters/Enemies/Priest.tscn" id="16"]
 
-[sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 188.257, 28.7593 )
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(376.514, 57.5186)
 
-[sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 188.257, 19.8341 )
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(376.514, 39.6682)
 
-[node name="Map_1" instance=ExtResource( 1 )]
+[node name="Map_1" instance=ExtResource("1")]
 position = Vector2( 0, 16 )
 map_name = "Tutorial 1"
+flavour = "First lesson: do not get caught."
 
-[node name="Floor" parent="." index="0"]
-position = Vector2( -53.5706, -48.7007 )
-scale = Vector2( 0.816982, 1.2595 )
+[node name="TileMap" parent="."]
+tile_map_data = PackedByteArray("AAD/////AAAIAAcAAAAAAP//AAAIAAcAAAABAP//AAAIAAcAAAACAP//AAAIAAcAAAADAP//AAAIAAcAAAAEAP//AAAIAAcAAAAFAP//AAAIAAcAAAAGAP//AAAIAAcAAAAHAP//AAAIAAcAAAAIAP//AAAIAAcAAAAJAP//AAAIAAcAAAAKAP//AAAIAAcAAAALAP//AAAIAAcAAAAMAP//AAAIAAcAAAANAP//AAAIAAcAAAAOAP//AAAIAAcAAAAPAP//AAAIAAcAAAAQAP//AAAIAAcAAAARAP//AAAIAAcAAAASAP//AAAIAAcAAAATAP//AAAIAAcAAAAUAP//AAAIAAcAAAD//wAAAAAIAAcAAAAAAAAAAAAAAAAAAAABAAAAAAADAAAAAAACAAAAAAACAAAAAAADAAAAAAACAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAADAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAAEAAAAAAAJAAAAAAACAAAAAAAKAAAAAAAEAAAAAAALAAAAAAACAAAAAAAMAAAAAAACAAAAAAANAAAAAAAFAAIAAAAOAAAAAAAAAAAAAAAPAAAAAAACAAAAAAAQAAAAAAADAAAAAAARAAAAAAACAAAAAAASAAAAAAADAAAAAAATAAAAAAAFAAMAAAAUAAAAAAAIAAcAAAD//wEAAAAIAAcAAAAAAAEAAAAAAAEAAAANAAEAAAAFAAIAAAAOAAEAAAAAAAEAAAATAAEAAAAFAAIAAAAUAAEAAAAIAAcAAAD//wIAAAAIAAcAAAAAAAIAAAAAAAAAAAANAAIAAAAFAAMAAAAOAAIAAAAAAAAAAAATAAIAAAAFAAIAAAAUAAIAAAAIAAcAAAD//wMAAAAIAAcAAAAAAAMAAAAAAAAAAAANAAMAAAAFAAIAAAAOAAMAAAAAAAEAAAATAAMAAAAFAAMAAAAUAAMAAAAIAAcAAAD//wQAAAAIAAcAAAAAAAQAAAAAAAEAAAANAAQAAAAFAAMAAAAOAAQAAAAAAAAAAAATAAQAAAAFAAIAAAAUAAQAAAAIAAcAAAD//wUAAAAIAAcAAAAAAAUAAAAAAAAAAAANAAUAAAAFAAMAAAAOAAUAAAAAAAEAAAATAAUAAAAFAAIAAAAUAAUAAAAIAAcAAAD//wYAAAAIAAcAAAAAAAYAAAAAAAEAAAANAAYAAAAFAAMAAAAOAAYAAAAAAAAAAAATAAYAAAAFAAMAAAAUAAYAAAAIAAcAAAD//wcAAAAIAAcAAAAAAAcAAAAAAAAAAAANAAcAAAAFAAIAAAAOAAcAAAAAAAAAAAATAAcAAAAFAAIAAAAUAAcAAAAIAAcAAAD//wgAAAAIAAcAAAAAAAgAAAAAAAAAAAANAAgAAAAFAAIAAAAOAAgAAAAAAAEAAAATAAgAAAAFAAIAAAAUAAgAAAAIAAcAAAD//wkAAAAIAAcAAAAAAAkAAAAAAAEAAAANAAkAAAAFAAMAAAAOAAkAAAAAAAAAAAATAAkAAAAFAAMAAAAUAAkAAAAIAAcAAAD//woAAAAIAAcAAAAAAAoAAAAAAAAAAAANAAoAAAAFAAIAAAAOAAoAAAAAAAEAAAATAAoAAAAFAAMAAAAUAAoAAAAIAAcAAAD//wsAAAAIAAcAAAAAAAsAAAAAAAEAAAANAAsAAAAFAAIAAAAOAAsAAAAAAAAAAAATAAsAAAAFAAIAAAAUAAsAAAAIAAcAAAD//wwAAAAIAAcAAAAAAAwAAAAAAAAAAAANAAwAAAAFAAMAAAAOAAwAAAAAAAAAAAATAAwAAAAFAAMAAAAUAAwAAAAIAAcAAAD//w0AAAAIAAcAAAAAAA0AAAAAAAEAAAANAA0AAAAFAAIAAAAOAA0AAAAAAAEAAAATAA0AAAAFAAMAAAAUAA0AAAAIAAcAAAD//w4AAAAIAAcAAAAAAA4AAAAAAAQAAAABAA4AAAABAAQAAAACAA4AAAACAAQAAAADAA4AAAABAAQAAAAEAA4AAAABAAQAAAAFAA4AAAACAAQAAAAGAA4AAAABAAQAAAAHAA4AAAACAAQAAAAIAA4AAAACAAQAAAAJAA4AAAABAAQAAAAKAA4AAAACAAQAAAALAA4AAAABAAQAAAAMAA4AAAACAAQAAAANAA4AAAAFAAQAAAAOAA4AAAAAAAQAAAAPAA4AAAACAAQAAAAQAA4AAAACAAQAAAARAA4AAAABAAQAAAASAA4AAAABAAQAAAATAA4AAAAFAAQAAAAUAA4AAAAIAAcAAAD//w8AAAAIAAcAAAAAAA8AAAAIAAcAAAABAA8AAAAIAAcAAAACAA8AAAAIAAcAAAADAA8AAAAIAAcAAAAEAA8AAAAIAAcAAAAFAA8AAAAIAAcAAAAGAA8AAAAIAAcAAAAHAA8AAAAIAAcAAAAIAA8AAAAIAAcAAAAJAA8AAAAIAAcAAAAKAA8AAAAIAAcAAAALAA8AAAAIAAcAAAAMAA8AAAAIAAcAAAANAA8AAAAIAAcAAAAOAA8AAAAIAAcAAAAPAA8AAAAIAAcAAAAQAA8AAAAIAAcAAAARAA8AAAAIAAcAAAASAA8AAAAIAAcAAAATAA8AAAAIAAcAAAAUAA8AAAAIAAcAAAA=")
 
-[node name="TileMap" parent="." index="1"]
-tile_data = PoolIntArray( -1, 13, 0, -65536, 13, 0, -65535, 13, 0, -65534, 13, 0, -65533, 13, 0, -65532, 13, 0, -65531, 13, 0, -65530, 13, 0, -65529, 13, 0, -65528, 13, 0, -65527, 13, 0, -65526, 13, 0, -65525, 13, 0, -65524, 13, 0, -65523, 13, 0, -65522, 13, 0, -65521, 13, 0, -65520, 13, 0, -65519, 13, 0, -65518, 13, 0, -65517, 13, 0, -65516, 13, 0, 65535, 13, 0, 0, 0, 0, 1, 9, 0, 2, 10, 0, 3, 10, 0, 4, 8, 0, 5, 9, 0, 6, 10, 0, 7, 10, 0, 8, 8, 0, 9, 10, 0, 10, 8, 0, 11, 10, 0, 12, 10, 0, 13, 7, 0, 14, 0, 0, 15, 10, 0, 16, 9, 0, 17, 10, 0, 18, 9, 0, 19, 6, 0, 20, 13, 0, 131071, 13, 0, 65536, 1, 0, 65549, 7, 0, 65550, 1, 0, 65555, 7, 0, 65556, 13, 0, 196607, 13, 0, 131072, 0, 0, 131085, 6, 0, 131086, 0, 0, 131091, 7, 0, 131092, 13, 0, 262143, 13, 0, 196608, 0, 0, 196621, 7, 0, 196622, 1, 0, 196627, 6, 0, 196628, 13, 0, 327679, 13, 0, 262144, 1, 0, 262157, 6, 0, 262158, 0, 0, 262163, 7, 0, 262164, 13, 0, 393215, 13, 0, 327680, 0, 0, 327693, 6, 0, 327694, 1, 0, 327699, 7, 0, 327700, 13, 0, 458751, 13, 0, 393216, 1, 0, 393229, 6, 0, 393230, 0, 0, 393235, 6, 0, 393236, 13, 0, 524287, 13, 0, 458752, 0, 0, 458765, 7, 0, 458766, 0, 0, 458771, 7, 0, 458772, 13, 0, 589823, 13, 0, 524288, 0, 0, 524301, 7, 0, 524302, 1, 0, 524307, 7, 0, 524308, 13, 0, 655359, 13, 0, 589824, 1, 0, 589837, 6, 0, 589838, 0, 0, 589843, 6, 0, 589844, 13, 0, 720895, 13, 0, 655360, 0, 0, 655373, 7, 0, 655374, 1, 0, 655379, 6, 0, 655380, 13, 0, 786431, 13, 0, 720896, 1, 0, 720909, 7, 0, 720910, 0, 0, 720915, 7, 0, 720916, 13, 0, 851967, 13, 0, 786432, 0, 0, 786445, 6, 0, 786446, 0, 0, 786451, 6, 0, 786452, 13, 0, 917503, 13, 0, 851968, 1, 0, 851981, 7, 0, 851982, 1, 0, 851987, 6, 0, 851988, 13, 0, 983039, 13, 0, 917504, 2, 0, 917505, 3, 0, 917506, 4, 0, 917507, 3, 0, 917508, 3, 0, 917509, 4, 0, 917510, 3, 0, 917511, 4, 0, 917512, 4, 0, 917513, 3, 0, 917514, 4, 0, 917515, 3, 0, 917516, 4, 0, 917517, 5, 0, 917518, 2, 0, 917519, 4, 0, 917520, 4, 0, 917521, 3, 0, 917522, 3, 0, 917523, 5, 0, 917524, 13, 0, 1048575, 13, 0, 983040, 13, 0, 983041, 13, 0, 983042, 13, 0, 983043, 13, 0, 983044, 13, 0, 983045, 13, 0, 983046, 13, 0, 983047, 13, 0, 983048, 13, 0, 983049, 13, 0, 983050, 13, 0, 983051, 13, 0, 983052, 13, 0, 983053, 13, 0, 983054, 13, 0, 983055, 13, 0, 983056, 13, 0, 983057, 13, 0, 983058, 13, 0, 983059, 13, 0, 983060, 13, 0 )
+[node name="TileMap_overlay" parent="."]
+tile_map_data = PackedByteArray("AAACAAAAAAAAAAkAAAAFAAAAAAAEAAcAAAAHAAAAAAACAAkAAAALAAAAAAAAAAkAAAARAAAAAAAAAAkAAAAQAAEAAAAIAAYAAAABAAIAAAABAAkAAAAFAAIAAAAHAAcAAAAPAAMAAAABAAkAAAABAAQAAAAIAAYAAAARAAQAAAAHAAcAAAABAAcAAAABAAkAAAAGAAgAAAAIAAYAAAARAAgAAAAIAAYAAAASAAoAAAAHAAcAAAABAAwAAAABAAkAAAAIAAwAAAAHAAcAAAAJAA0AAAAIAAYAAAAQAA0AAAAIAAYAAAA=")
 
-[node name="TileMap_overlay" parent="." index="2"]
-tile_data = PoolIntArray( 2, 17, 0, 5, 16, 0, 7, 18, 0, 11, 17, 0, 17, 17, 0, 65552, 15, 0, 131073, 19, 0, 131077, 14, 0, 196623, 19, 0, 262145, 15, 0, 262161, 14, 0, 458753, 19, 0, 524294, 15, 0, 524305, 15, 0, 655378, 14, 0, 786433, 19, 0, 786440, 14, 0, 851977, 15, 0, 851984, 15, 0 )
-
-[node name="Exit" parent="Items" index="0"]
+[node name="Exit" parent="Items"]
 position = Vector2( 304, 32 )
 
-[node name="Dynamite" parent="Items" index="1" instance=ExtResource( 11 )]
+[node name="Dynamite" parent="Items" instance=ExtResource("11")]
 position = Vector2( 493.801, 364.074 )
 
-[node name="Priest" parent="Enemies" index="0" instance=ExtResource( 16 )]
+[node name="Priest" parent="Enemies" instance=ExtResource("16")]
 position = Vector2( 529.826, 129.295 )
 
-[node name="First_hint" parent="." index="6" instance=ExtResource( 2 )]
+[node name="First_hint" parent="." instance=ExtResource("2")]
 position = Vector2( 0, -0.657898 )
 text_string = "Hi there! You noticed the priest on the right side? He tries to move towards you. You don't want to know, what he will do to you when he gets you... 
 But you can escape him... 
 Move down... "
 box_dimension = Vector2( 230, 120 )
 
-[node name="TextBox" parent="First_hint" index="0"]
-margin_left = 187.259
-margin_top = 52.05
-margin_right = 367.259
-margin_bottom = 132.05
+[node name="TextBox" parent="First_hint"]
+offset_left = 187.259
+offset_top = 52.05
+offset_right = 367.259
+offset_bottom = 132.05
 
-[node name="CollisionShape2D" parent="First_hint/ContactArea" index="0"]
+[node name="CollisionShape2D" parent="First_hint/ContactArea"]
 position = Vector2( 222.134, 196.351 )
-shape = SubResource( 1 )
+shape = SubResource("s1")
 
-[node name="Second_hint" parent="." index="7" instance=ExtResource( 2 )]
+[node name="Second_hint" parent="." instance=ExtResource("2")]
 position = Vector2( 0, -0.657898 )
 text_string = "... You can try to guide him to that explosive on the right side...
 Try it out, and when done, you're done with this first level.
 Then head upwards to the exit..."
 box_dimension = Vector2( 200, 100 )
 
-[node name="TextBox" parent="Second_hint" index="0"]
-margin_left = 55.3665
-margin_top = 345.584
-margin_right = 235.367
-margin_bottom = 425.584
+[node name="TextBox" parent="Second_hint"]
+offset_left = 55.3665
+offset_top = 345.584
+offset_right = 235.367
+offset_bottom = 425.584
 
-[node name="CollisionShape2D" parent="Second_hint/ContactArea" index="0"]
+[node name="CollisionShape2D" parent="Second_hint/ContactArea"]
 position = Vector2( 223.126, 309.401 )
-shape = SubResource( 2 )
+shape = SubResource("s2")
 
-[node name="PlayerMarker" parent="." index="8"]
+[node name="PlayerMarker" parent="."]
 position = Vector2( 96, 96 )
 
-[node name="CameraLimit" parent="." index="9"]
+[node name="CameraLimit" parent="."]
 position = Vector2( 648, 504 )
 
 [editable path="First_hint"]

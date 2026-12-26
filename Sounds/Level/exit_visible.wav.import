@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/exit_visible.wav-33ec2f1367334a682bd2d0b9635a1ab2.sample"
+type="AudioStreamWAV"
+uid="uid://2lg7e617kbbd"
+path="res://.godot/imported/exit_visible.wav-33ec2f1367334a682bd2d0b9635a1ab2.sample"
 
 [deps]
 
 source_file="res://Sounds/Level/exit_visible.wav"
-dest_files=[ "res://.import/exit_visible.wav-33ec2f1367334a682bd2d0b9635a1ab2.sample" ]
+dest_files=["res://.godot/imported/exit_visible.wav-33ec2f1367334a682bd2d0b9635a1ab2.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
-compress/mode=0
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

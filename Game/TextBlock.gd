@@ -1,19 +1,21 @@
 extends Node2D
 
-export(String, MULTILINE) var text_string = ""
-export(Vector2) var box_dimension = Vector2(180, 80)
+@export_multiline var text_string := ""
+@export var box_dimension := Vector2(180, 80)
 
-onready var text_box = $TextBox
-onready var text_content = $TextBox/HBoxContainer/TextureRect3/Label
+@onready var text_box: PanelContainer = $TextBox
 
-func _ready():
-	text_content.text = text_string
-	text_box.rect_size = box_dimension
 
-func _on_ContactArea_body_entered(_body):
-	print(_body.name)
-	text_box.visible = true
+func _ready() -> void:
+	$TextBox/Label.text = text_string
+	text_box.size = box_dimension
 
-func _on_ContactArea_body_exited(_body):
-	print(_body.name)
-	text_box.visible = false
+
+func _on_body_entered(_body: Node2D) -> void:
+	text_box.show()
+	text_box.modulate.a = 0.0
+	create_tween().tween_property(text_box, "modulate:a", 1.0, 0.25)
+
+
+func _on_body_exited(_body: Node2D) -> void:
+	text_box.hide()
