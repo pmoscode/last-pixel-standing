@@ -2,6 +2,8 @@ extends Area2D
 
 @export var hit_points := 1
 
+var kind := "fire"
+
 @onready var stream: CPUParticles2D = $Stream
 @onready var light: PointLight2D = $Light
 @onready var timer: Timer = $Timer
@@ -14,8 +16,8 @@ func _on_body_entered(_body: Node2D) -> void:
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	var target := area.get_parent()
-	if target.has_method("hurt"):
-		target.hurt(hit_points)
+	if Global.can_hurt(target, kind):
+		target.hurt(hit_points, kind)
 		_fire()
 
 

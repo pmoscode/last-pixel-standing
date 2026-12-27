@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Characters/Enemies/GenericEnemy.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://Characters/Enemies/Golem/golem.png" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
+
+[sub_resource type="CapsuleShape2D" id="body"]
+radius = 8
+height = 36
+
+[sub_resource type="CapsuleShape2D" id="hurt"]
+radius = 6
+height = 24
+
+[sub_resource type="CapsuleShape2D" id="hit"]
+radius = 13
+height = 42
+
+[sub_resource type="CapsuleShape2D" id="soft"]
+radius = 9
+height = 38
+
+[node name="Golem" groups=["enemy_floor"] instance=ExtResource("1")]
+max_speed = 46.0
+max_health = 3
+glow_color = Color(1, 0.5, 0.12, 1)
+immune_to = PackedStringArray("fire", "spike")
+weak_to = "water"
+ammo = "water"
+
+[node name="HealthIndicator" parent="TopLevelPosition"]
+offset_top = -62.0
+offset_bottom = -57.0
+
+[node name="Shadow" parent="."]
+scale = Vector2(3, 2.3)
+
+[node name="Sprite" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -25)
+
+[node name="Glow" parent="."]
+position = Vector2(0, -25)
+
+[node name="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+rotation = 1.5708
+shape = SubResource("body")
+
+[node name="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -3.5)
+rotation = 1.5708
+shape = SubResource("hurt")
+
+[node name="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -20)
+shape = SubResource("hit")
+
+[node name="CollisionShape2D" parent="SoftCollision"]
+position = Vector2(0, -5)
+rotation = 1.5708
+shape = SubResource("soft")
+
+[node name="Flames" type="CPUParticles2D" parent="."]
+show_behind_parent = true
+material = SubResource("unshaded")
+position = Vector2(0, -26)
+amount = 12
+lifetime = 0.7
+emission_shape = 1
+emission_sphere_radius = 14.0
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -50)
+initial_velocity_min = 6.0
+initial_velocity_max = 24.0
+scale_amount_min = 1.0
+scale_amount_max = 3.0
+color = Color(2.2, 0.8, 0.2, 0.7)
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
+[editable path="SoftCollision"]

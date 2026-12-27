@@ -47,9 +47,10 @@ func _physics_process(delta: float) -> void:
 		dust.emitting = false
 		return
 	_move(delta)
-	for i in Global.ITEMS.size():
+	var slots := Global.get_item_slots()
+	for i in slots.size():
 		if Input.is_action_just_pressed("ui_item_%d" % (i + 1)):
-			player_dropped_item.emit(Global.ITEMS[i])
+			player_dropped_item.emit(slots[i])
 
 
 func _move(delta: float) -> void:
@@ -82,7 +83,7 @@ func add_item(item: String) -> void:
 		Global.add_item_to_player(item)
 
 
-func hurt(_hit_points: int) -> void:
+func hurt(_hit_points: int, _kind := "") -> void:
 	if _invulnerable:
 		return
 	if Global.rules.hearts_absorb and not is_dead and Global.player_current_lifes > 1:
@@ -90,6 +91,12 @@ func hurt(_hit_points: int) -> void:
 		return
 	hurtbox.create_hit_effect(sprite.position, walk_direction)
 	sound.play()
+
+
+## Explosions that do not use a hitbox.
+func hit_by_blast() -> void:
+	if not is_dead and not hurtbox_shape.disabled:
+		hurt(1, "blast")
 
 
 func _absorb_hit() -> void:

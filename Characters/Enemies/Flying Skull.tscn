@@ -27,6 +27,7 @@ max_speed = 80.0
 max_health = 2
 glow_color = Color(0.3, 0.75, 1, 1)
 hovers = true
+ammo = "dynamite"
 
 [node name="Sprite" parent="."]
 texture = ExtResource("2")

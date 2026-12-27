@@ -3,6 +3,9 @@ extends Node2D
 const DROPPABLE := {
 	"dynamite": preload("res://Ressources/Items/Dynamite.tscn"),
 	"bear_trap": preload("res://Ressources/Items/BaerTrap.tscn"),
+	"salt": preload("res://Ressources/Items/Salt.tscn"),
+	"flare": preload("res://Ressources/Items/Flare.tscn"),
+	"water": preload("res://Ressources/Items/Water.tscn"),
 }
 const DROP_DISTANCE := 45.0
 const DROP_CORRECTION := Vector2(-12, -15)
@@ -59,6 +62,7 @@ func setup_map(map: int) -> void:
 	_map.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_map)
 	_map.setup_map()
+	Global.special_item = Global.SPECIAL_ITEMS[_map.biome] if map >= Global.FIRST_SPECIAL_MAP and map != Global.TEST_MAP else ""
 	_map.map_finished.connect(change_map)
 	_map.exit_is_visible.connect($AudioExitVisible.play)
 	_map.map_unresolvable.connect(check_level_state)
@@ -215,13 +219,11 @@ func _is_blocked(at: Vector2) -> bool:
 	return not hits.is_empty()
 
 
-func check_level_state(layer: String) -> void:
+func check_level_state(ammo: String) -> void:
 	if not no_ammo_timer.is_stopped():
 		return
-	if Global.has_player_item("dynamite") or (layer == "floor" and Global.has_player_item("bear_trap")):
-		return
-	if not Global.rules.new_ammo:
+	if Global.rules.new_ammo:
+		_map.spawn_ammo(ammo)
+	else:
 		_show_message("No ammo left")
 		no_ammo_timer.start()
-	else:
-		_map.spawn_ammo(layer)

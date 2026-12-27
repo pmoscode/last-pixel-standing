@@ -1,6 +1,6 @@
 extends Area2D
 
-@export_enum("dynamite", "bear_trap") var weapon_type := "dynamite"
+@export_enum("dynamite", "bear_trap", "salt", "flare", "water") var weapon_type := "dynamite"
 
 @onready var sound: AudioStreamPlayer = $AudioStreamPlayer2D
 @onready var sprite: Sprite2D = $Sprite

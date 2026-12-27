@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Ressources/Traps/Lamp.gd" id="s"]
+[ext_resource type="Texture2D" path="res://Ressources/Traps/Lamp/lamp.png" id="tex"]
+[ext_resource type="AudioStream" path="res://Sounds/Traps/lamp.wav" id="snd"]
+[ext_resource type="Texture2D" path="res://Effects/light.tres" id="light"]
+
+[sub_resource type="CircleShape2D" id="near"]
+radius = 26.0
+
+[node name="Lamp" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -22)
+texture = ExtResource("tex")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -36)
+color = Color(1, 0.85, 0.5, 1)
+energy = 0.0
+texture = ExtResource("light")
+texture_scale = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("near")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snd")

@@ -4,6 +4,7 @@ extends Area2D
 @export var hit_points := 10
 @export_range(1, 4) var bodies_need_to_release := 2
 
+var kind := "pit"
 var bodies_on_trap := 0
 var is_open := false
 
@@ -22,7 +23,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		animated_sprite.play("action")
 		sound.play()
 		Fx.shake(self, 4.0)
-	target.hurt(hit_points)
+	target.hurt(hit_points, kind)
 
 
 func _on_body_entered(body: Node2D) -> void:

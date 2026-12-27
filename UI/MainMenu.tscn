@@ -136,10 +136,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -310.0
-offset_top = -200.0
-offset_right = 310.0
-offset_bottom = 200.0
+offset_left = -400.0
+offset_top = -255.0
+offset_right = 400.0
+offset_bottom = 255.0
 
 [node name="VBox" type="VBoxContainer" parent="Dialogs/HowToPlay"]
 theme_override_constants/separation = 10
@@ -156,12 +156,17 @@ text = "You carry the last pixel and must not fight. Lure your enemies into the 
 Move            Arrow keys or left stick
 Dynamite      1 or button A
 Bear trap     2 or button X
+Special        3 or button Y
 Pause            Esc
 Fullscreen   F11
 
 Items drop behind you while you run. If you stand still, they drop on your own feet - and kill you!
 Skulls fly over spikes, bear traps and trapdoors. Only fire and dynamite can hurt them.
-A trapdoor needs at least two bodies to open."
+A trapdoor needs at least two bodies to open.
+
+The Dungeon: Slimes split when struck. Salt or fire settles them. And not every chest is a chest.
+The Drowned Crypt: Wraiths pass through walls and fear only light. Drop flares, or run past a lamp to light it.
+The Ember Forge: Golems laugh at fire and spikes. Water stops them, explosions crack them. Imps blow up themselves and everybody around."
 selection_enabled = true
 
 [node name="Close" type="Button" parent="Dialogs/HowToPlay/VBox"]

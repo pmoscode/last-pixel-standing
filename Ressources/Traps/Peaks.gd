@@ -2,6 +2,8 @@ extends Area2D
 
 @export var hit_points := 1
 
+var kind := "spike"
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite
 @onready var sound: AudioStreamPlayer = $AudioStreamPlayer2D
 
@@ -12,8 +14,8 @@ func _on_body_entered(_body: Node2D) -> void:
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	var target := area.get_parent()
-	if target.has_method("hurt") and not target.is_in_group("enemy_air"):
-		target.hurt(hit_points)
+	if Global.can_hurt(target, kind):
+		target.hurt(hit_points, kind)
 		_trigger()
 
 

@@ -2,6 +2,7 @@ extends Area2D
 
 @export var hit_points := 1
 
+var kind := "blast"
 var is_active := true
 
 @onready var sprite: Sprite2D = $Dynamite
@@ -13,10 +14,10 @@ var is_active := true
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	var target := area.get_parent()
-	if not target.has_method("hurt"):
+	if not Global.can_hurt(target, kind):
 		return
 	is_active = false
-	target.hurt(hit_points)
+	target.hurt(hit_points, kind)
 	if explosion.visible:
 		return
 	explosion.show()

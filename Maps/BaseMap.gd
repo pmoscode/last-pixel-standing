@@ -2,11 +2,9 @@ extends Node2D
 
 signal map_finished
 signal exit_is_visible
-signal map_unresolvable(layer: String)
+signal map_unresolvable(ammo: String)
 
 const ItemChest := preload("res://Ressources/Items/Item chest.tscn")
-## Sleepers wake up when the hero comes this close.
-const WAKE_DISTANCE := 75.0
 const HIDDEN := Vector2(-100, -100)
 
 @export var map_name := "Map"
@@ -27,11 +25,8 @@ var _ammo_timer := 1.0
 
 
 func setup_map() -> void:
-	var speed: float = Global.rules.speed - Global.rules.mercy * mini(Global.defeats, Global.MERCY_STEPS)
 	for enemy in enemies.get_children():
-		enemy.max_speed += speed
-		enemy.enemy_died.connect(_on_enemy_died)
-		enemy.enemy_hurt.connect(check_environment_state)
+		_adopt(enemy)
 		enemy.sleep()
 	_exit_origin = exit.position
 	exit.position = HIDDEN
@@ -57,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	for enemy in enemies.get_children():
 		if enemy.is_dead:
 			continue
-		if enemy.asleep and enemy.global_position.distance_to(Global.player.global_position) < WAKE_DISTANCE:
+		if enemy.asleep and enemy.global_position.distance_to(Global.player.global_position) < enemy.wake_distance:
 			enemy.wake()
 		hunters += int(not enemy.asleep)
 	if hunters >= Global.rules.hunters:
@@ -74,7 +69,7 @@ func _wake_nearest() -> void:
 	var best := INF
 	for enemy in enemies.get_children():
 		var distance: float = enemy.global_position.distance_to(Global.player.global_position)
-		if enemy.asleep and not enemy.is_dead and distance < best:
+		if enemy.asleep and not enemy.ambushes and not enemy.is_dead and distance < best:
 			best = distance
 			nearest = enemy
 	if nearest != null:
@@ -101,19 +96,22 @@ func show_exit() -> void:
 	exit_is_visible.emit()
 
 
-## Tells the game when enemies are left that nothing on the map can hurt any more.
+## Tells the game when an enemy is left that nothing on the map can hurt any more.
 func check_environment_state() -> void:
 	if items.get_child_count() > 1: # the exit is always there
 		return
-	if get_alive_enemies("enemy_air") > 0 and get_active_traps("trap_air") == 0:
-		map_unresolvable.emit("air")
-	elif get_alive_enemies("enemy_floor") > 0 and get_active_traps("trap_floor") == 0:
-		map_unresolvable.emit("floor")
+	for enemy in enemies.get_children():
+		if not enemy.is_dead and not enemy.self_destructs and not _can_be_hurt(enemy):
+			map_unresolvable.emit(enemy.ammo)
+			return
 
 
-func get_active_traps(group: String) -> int:
-	return traps.get_children().filter(func(trap: Node) -> bool:
-		return trap.is_in_group(group) and (not trap.has_method("trap_is_active") or trap.trap_is_active())).size()
+func _can_be_hurt(enemy: Node2D) -> bool:
+	for trap in traps.get_children():
+		if enemy.is_hurt_by(trap.kind) and (not trap.has_method("trap_is_active") or trap.trap_is_active()):
+			return true
+	return Global.ITEMS.any(func(item: String) -> bool:
+		return Global.has_player_item(item) and enemy.is_hurt_by(Global.ITEM_KIND[item]))
 
 
 func get_alive_enemies(group: String) -> int:
@@ -121,11 +119,33 @@ func get_alive_enemies(group: String) -> int:
 		return enemy.is_in_group(group) and not enemy.is_enemy_dead()).size()
 
 
-func spawn_ammo(layer: String) -> void:
+func spawn_ammo(item: String) -> void:
+	spawn_chest.call_deferred(item, to_global(player_marker.position))
+
+
+func spawn_chest(item: String, at: Vector2) -> void:
 	var chest := ItemChest.instantiate()
-	chest.weapon_type = "dynamite" if layer == "air" else "bear_trap"
-	chest.position = player_marker.position
-	items.add_child.call_deferred(chest)
+	chest.weapon_type = item
+	items.add_child(chest)
+	chest.global_position = at
+
+
+## For enemies that join later.
+func add_enemy(enemy: Node2D, at: Vector2, push := Vector2.ZERO) -> void:
+	enemies.add_child(enemy)
+	enemy.global_position = at
+	enemy.reset_physics_interpolation()
+	_adopt(enemy)
+	enemy.velocity = push
+	enemy.daze(0.5)
+
+
+func _adopt(enemy: Node2D) -> void:
+	enemy.map = self
+	enemy.max_speed += Global.rules.speed - Global.rules.mercy * mini(Global.defeats, Global.MERCY_STEPS)
+	# Deferred: a dying enemy may leave others or a chest behind
+	enemy.enemy_died.connect(_on_enemy_died, CONNECT_DEFERRED)
+	enemy.enemy_hurt.connect(check_environment_state)
 
 
 func _on_exit_player_exited() -> void:

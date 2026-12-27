@@ -78,6 +78,10 @@ func _play(number: int) -> bool:
 			"%s v%s started %s paused %s state %s path %d" % [_player.global_position.round(), _player.velocity.round(),
 				_game.game_started, get_tree().paused, _player.state, _path(_map.exit.global_position + Vector2(0, 6)).size()], _player.is_dead, Global.player_items, _map.exit.global_position.round(),
 			_map.enemies.get_children().map(func(e: Node2D) -> String: return "%s%s" % [e.name, e.global_position.round()])])
+	if not _finished:
+		print("       chests %s, armed traps %s" % [
+			_map.items.get_children().filter(func(i: Node) -> bool: return i != _map.exit).map(func(i: Node2D) -> String: return "%s%s" % [i.weapon_type, i.global_position.round()]),
+			_map.traps.get_children().filter(func(t: Node) -> bool: return t.has_method("trap_is_active") and t.trap_is_active()).map(func(t: Node2D) -> String: return "%s%s" % [t.kind, t.global_position.round()])])
 	return _finished
 
 
@@ -123,8 +127,11 @@ func _step(frame: int) -> void:
 		return
 	var here := _player.global_position
 	var enemy := _nearest(enemies.filter(func(e: Node) -> bool: return not e.asleep) if enemies.any(func(e: Node) -> bool: return not e.asleep) else enemies)
-	var air := enemy.is_in_group("enemy_air")
-	var armed := Global.has_player_item("dynamite") or (not air and Global.has_player_item("bear_trap"))
+	var slots := Global.get_item_slots()
+	slots.reverse() # the special weapon first
+	var useful := slots.filter(func(i: String) -> bool:
+		return Global.has_player_item(i) and enemy.is_hurt_by(Global.ITEM_KIND[i]))
+	var armed := not useful.is_empty()
 	var chests: Array = _map.items.get_children().filter(func(i: Node) -> bool:
 		return i.has_node("Glow") and i.sprite.visible and _reachable(i.global_position))
 	if not chests.is_empty() and (not armed or frame % 1200 < 700):
@@ -134,15 +141,18 @@ func _step(frame: int) -> void:
 	var distance := here.distance_to(enemy.global_position)
 	if _player.velocity.length() > 80 and distance < 110 and frame % 20 == 0 \
 			and _player.velocity.dot(enemy.global_position - here) < 0:
-		var item := "ui_item_1" if air or not Global.has_player_item("bear_trap") else "ui_item_2"
+		var item := "ui_item_%d" % (Global.get_item_slots().find(useful[0] if armed else "bear_trap") + 1)
 		Input.action_press(item)
 		await get_tree().physics_frame
 		Input.action_release(item)
+	if enemy.asleep and _reachable(enemy.global_position):
+		_walk(enemy.global_position)
+		return
 	# otherwise pull the enemies back and forth across a fixed trap
 	var traps: Array = _map.traps.get_children().filter(func(t: Node) -> bool:
-		return (t.is_in_group("trap_air") or not air) and _reachable(t.global_position + Vector2(0, 16)))
+		return (not t.has_method("trap_is_active") and enemy.is_hurt_by(t.kind)) and _reachable(t.global_position + Vector2(0, 16)))
 	var baits: Array = (_map.traps.get_children() + _map.items.get_children()).filter(func(t: Node) -> bool:
-		return t.is_in_group("trap_air" if air else "trap_floor"))
+		return t.get("kind") != null and enemy.is_hurt_by(t.kind))
 	if not baits.is_empty() and frame % 1800 < 900 and not armed:
 		if frame % 360 == 0 or _lure == Vector2.ZERO or here.distance_to(_lure) < 20:
 			var bait: Node2D = baits.pick_random()

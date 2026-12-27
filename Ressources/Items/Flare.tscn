@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Ressources/Items/Flare.gd" id="s"]
+[ext_resource type="Texture2D" path="res://Ressources/Items/Flare/flare.png" id="tex"]
+[ext_resource type="AudioStream" path="res://Sounds/Traps/flare.wav" id="snd"]
+[ext_resource type="Texture2D" path="res://Effects/light.tres" id="light"]
+
+[node name="Flare" type="Node2D"]
+script = ExtResource("s")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(9, 0)
+texture = ExtResource("tex")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(9, 0)
+color = Color(1, 0.9, 0.6, 1)
+energy = 0.8
+texture = ExtResource("light")
+texture_scale = 0.4
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snd")

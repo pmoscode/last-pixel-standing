@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" path="res://Characters/Enemies/Skeleton.tscn" id="0"]
 [ext_resource type="PackedScene" path="res://Characters/Enemies/Priest.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://Characters/Enemies/Flying Skull.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://Ressources/Traps/Peaks.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://Ressources/Traps/Flamethrower_TOP.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://Ressources/Traps/Trapdoor.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://Ressources/Items/Item chest.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Characters/Enemies/Wraith.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Ressources/Traps/Lamp.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Ressources/Items/Item chest.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Ressources/Traps/Peaks.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Ressources/Traps/Flamethrower_TOP.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Ressources/Traps/Trapdoor.tscn" id="8"]
 
 [node name="Map_17" instance=ExtResource("base")]
 map_name = "Drowned Hall"
@@ -20,52 +22,60 @@ tile_map_data = PackedByteArray("AAD/////AAAIAAcAAAAAAP//AAAIAAcAAAABAP//AAAIAAc
 [node name="TileMap_overlay" parent="."]
 tile_map_data = PackedByteArray("AAAFAAEAAAAAAAkAAAAJAAEAAAAEAAcAAAAcAAEAAAAEAAcAAAAgAAEAAAAAAAkAAAACAAoAAAAAAAkAAAAkAAoAAAAAAAkAAAAFABIAAAAIAAYAAAAeABIAAAAHAAcAAAA=")
 
-[node name="Flamethrower_TOP" parent="Traps" instance=ExtResource("4")]
+[node name="Flamethrower_TOP" parent="Traps" instance=ExtResource("7")]
 position = Vector2(433, 62)
 
-[node name="Flamethrower_TOP2" parent="Traps" instance=ExtResource("4")]
+[node name="Flamethrower_TOP2" parent="Traps" instance=ExtResource("7")]
 position = Vector2(785, 62)
 
-[node name="Peaks" parent="Traps" instance=ExtResource("3")]
+[node name="Peaks" parent="Traps" instance=ExtResource("6")]
 position = Vector2(593, 174)
 
-[node name="Trapdoor" parent="Traps" instance=ExtResource("5")]
+[node name="Lamp" parent="Traps" instance=ExtResource("4")]
+position = Vector2(657, 238)
+
+[node name="Trapdoor" parent="Traps" instance=ExtResource("8")]
 position = Vector2(625, 398)
 
-[node name="Peaks2" parent="Traps" instance=ExtResource("3")]
+[node name="Lamp2" parent="Traps" instance=ExtResource("4")]
+position = Vector2(657, 494)
+
+[node name="Peaks2" parent="Traps" instance=ExtResource("6")]
 position = Vector2(433, 558)
 
-[node name="Peaks3" parent="Traps" instance=ExtResource("3")]
+[node name="Peaks3" parent="Traps" instance=ExtResource("6")]
 position = Vector2(817, 558)
 
 [node name="Exit" parent="Items"]
 position = Vector2(608, 64)
 
-[node name="Dynamite" parent="Items" instance=ExtResource("6")]
+[node name="Dynamite" parent="Items" instance=ExtResource("5")]
 position = Vector2(80, 112)
 
-[node name="BearTrap" parent="Items" instance=ExtResource("6")]
+[node name="BearTrap" parent="Items" instance=ExtResource("5")]
 position = Vector2(1200, 112)
 weapon_type = "bear_trap"
 
-[node name="BearTrap2" parent="Items" instance=ExtResource("6")]
+[node name="BearTrap2" parent="Items" instance=ExtResource("5")]
 position = Vector2(80, 432)
 weapon_type = "bear_trap"
 
-[node name="Dynamite2" parent="Items" instance=ExtResource("6")]
+[node name="Flares" parent="Items" instance=ExtResource("5")]
 position = Vector2(1200, 432)
+weapon_type = "flare"
 
-[node name="Dynamite3" parent="Items" instance=ExtResource("6")]
+[node name="Flares2" parent="Items" instance=ExtResource("5")]
 position = Vector2(80, 624)
+weapon_type = "flare"
 
-[node name="BearTrap3" parent="Items" instance=ExtResource("6")]
+[node name="BearTrap3" parent="Items" instance=ExtResource("5")]
 position = Vector2(560, 624)
 weapon_type = "bear_trap"
 
-[node name="Dynamite4" parent="Items" instance=ExtResource("6")]
+[node name="Dynamite2" parent="Items" instance=ExtResource("5")]
 position = Vector2(720, 624)
 
-[node name="BearTrap4" parent="Items" instance=ExtResource("6")]
+[node name="BearTrap4" parent="Items" instance=ExtResource("5")]
 position = Vector2(1200, 624)
 weapon_type = "bear_trap"
 
@@ -75,7 +85,7 @@ position = Vector2(112, 176)
 [node name="Flying Skull" parent="Enemies" instance=ExtResource("2")]
 position = Vector2(1072, 176)
 
-[node name="Flying Skull2" parent="Enemies" instance=ExtResource("2")]
+[node name="Wraith" parent="Enemies" instance=ExtResource("3")]
 position = Vector2(112, 496)
 
 [node name="Priest" parent="Enemies" instance=ExtResource("1")]
@@ -84,10 +94,10 @@ position = Vector2(1072, 496)
 [node name="Skeleton2" parent="Enemies" instance=ExtResource("0")]
 position = Vector2(1168, 496)
 
-[node name="Priest2" parent="Enemies" instance=ExtResource("1")]
+[node name="Wraith2" parent="Enemies" instance=ExtResource("3")]
 position = Vector2(304, 624)
 
-[node name="Priest3" parent="Enemies" instance=ExtResource("1")]
+[node name="Priest2" parent="Enemies" instance=ExtResource("1")]
 position = Vector2(1040, 624)
 
 [node name="PlayerMarker" parent="."]

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Ressources/Items/Patch.gd" id="s"]
+[ext_resource type="AudioStream" path="res://Sounds/Traps/water.wav" id="snd"]
+
+[sub_resource type="CapsuleShape2D" id="c"]
+radius = 15.0
+height = 46.0
+
+[node name="Water" type="Area2D"]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("s")
+kind = "water"
+color = Color(0.3, 0.65, 1, 0.85)
+wet = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(9, 10)
+rotation = 1.5708
+shape = SubResource("c")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snd")

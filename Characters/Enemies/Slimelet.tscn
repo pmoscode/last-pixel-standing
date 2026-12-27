@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Characters/Enemies/GenericEnemy.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://Characters/Enemies/Slime/slimelet.png" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
+
+[sub_resource type="CapsuleShape2D" id="body"]
+radius = 4
+height = 16
+
+[sub_resource type="CapsuleShape2D" id="hurt"]
+radius = 4
+height = 12
+
+[sub_resource type="CapsuleShape2D" id="hit"]
+radius = 6
+height = 16
+
+[sub_resource type="CapsuleShape2D" id="soft"]
+radius = 5
+height = 16
+
+[node name="Slimelet" groups=["enemy_floor"] instance=ExtResource("1")]
+max_speed = 68.0
+glow_color = Color(0.5, 1, 0.3, 1)
+weak_to = "salt"
+ammo = "salt"
+
+[node name="HealthIndicator" parent="TopLevelPosition"]
+offset_top = -30.0
+offset_bottom = -25.0
+
+[node name="Shadow" parent="."]
+scale = Vector2(1.3, 1.1)
+
+[node name="Sprite" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -9)
+
+[node name="Glow" parent="."]
+position = Vector2(0, -9)
+
+[node name="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+rotation = 1.5708
+shape = SubResource("body")
+
+[node name="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -3.5)
+rotation = 1.5708
+shape = SubResource("hurt")
+
+[node name="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -8)
+shape = SubResource("hit")
+
+[node name="CollisionShape2D" parent="SoftCollision"]
+position = Vector2(0, -5)
+rotation = 1.5708
+shape = SubResource("soft")
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
+[editable path="SoftCollision"]

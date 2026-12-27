@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Characters/Enemies/GenericEnemy.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://Characters/Enemies/Mimic/mimic.png" id="2"]
+[ext_resource type="Script" path="res://Characters/Enemies/Mimic.gd" id="s"]
+
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
+
+[sub_resource type="CapsuleShape2D" id="body"]
+radius = 6
+height = 28
+
+[sub_resource type="CapsuleShape2D" id="hurt"]
+radius = 5
+height = 18.6
+
+[sub_resource type="CapsuleShape2D" id="hit"]
+radius = 9.4
+height = 28
+
+[sub_resource type="CapsuleShape2D" id="soft"]
+radius = 7.4
+height = 30
+
+[node name="Mimic" groups=["enemy_floor"] instance=ExtResource("1")]
+script = ExtResource("s")
+acceleration = 400.0
+max_speed = 82.0
+glow_color = Color(1, 0.3, 0.25, 1)
+ambushes = true
+wake_distance = 52.0
+
+[node name="HealthIndicator" parent="TopLevelPosition"]
+offset_top = -46.0
+offset_bottom = -41.0
+
+[node name="Shadow" parent="."]
+scale = Vector2(2.2, 1.8)
+
+[node name="Sprite" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -17)
+
+[node name="Glow" parent="."]
+position = Vector2(0, -17)
+
+[node name="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+rotation = 1.5708
+shape = SubResource("body")
+
+[node name="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -3.5)
+rotation = 1.5708
+shape = SubResource("hurt")
+
+[node name="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -13)
+shape = SubResource("hit")
+
+[node name="CollisionShape2D" parent="SoftCollision"]
+position = Vector2(0, -5)
+rotation = 1.5708
+shape = SubResource("soft")
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]
+[editable path="SoftCollision"]

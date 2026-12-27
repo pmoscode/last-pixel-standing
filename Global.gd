@@ -3,6 +3,7 @@ extends Node
 
 signal player_item_changed(item: String, new_value: int)
 signal player_lifes_changed
+signal special_item_changed
 
 const GAME_DATA_PATH := "user://last-pixel-standing.save"
 const GAME_DATA_PASS := "pmoscodeLPS"
@@ -51,7 +52,13 @@ const RULES: Array[Dictionary] = [
 ]
 const RULES_OF_DIFFICULTY: Array[int] = [0, 0, 1, 1, 2, 3]
 const MERCY_STEPS := 3
-const ITEMS: Array[String] = ["dynamite", "bear_trap"]
+const ITEMS: Array[String] = ["dynamite", "bear_trap", "salt", "flare", "water"]
+## What an item does to enemies, see GenericEnemy.is_hurt_by().
+const ITEM_KIND := {"dynamite": "blast", "bear_trap": "spike", "salt": "salt", "flare": "light", "water": "water"}
+const SPECIAL_KINDS := ["salt", "light", "water"]
+## Every chapter has its own weapon in the third slot.
+const SPECIAL_ITEMS := {"dungeon": "salt", "crypt": "flare", "forge": "water"}
+const FIRST_SPECIAL_MAP := 8
 
 const TEST_MAP := 90
 const TUTORIAL_MAPS := 3 # Maps 1, 2, 3 are training levels
@@ -76,6 +83,10 @@ var player_current_lifes := 3:
 	set(value):
 		player_current_lifes = value
 		player_lifes_changed.emit()
+var special_item := "": # empty = the third slot is not in use
+	set(value):
+		special_item = value
+		special_item_changed.emit()
 var preselected_map := -1
 var current_map := 0
 var test_map := false
@@ -119,6 +130,17 @@ func add_item_to_player(item: String) -> void:
 func remove_item_from_player(item: String) -> void:
 	if has_player_item(item):
 		_set_item(item, player_items[item] - 1)
+
+
+func get_item_slots() -> Array[String]:
+	var slots: Array[String] = ["dynamite", "bear_trap"]
+	if special_item != "":
+		slots.append(special_item)
+	return slots
+
+
+func can_hurt(target: Node, kind: String) -> bool:
+	return target.has_method("hurt") and (not target.has_method("is_hurt_by") or target.is_hurt_by(kind))
 
 
 func has_player_item(item: String) -> bool:
