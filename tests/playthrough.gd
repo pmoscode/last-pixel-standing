@@ -6,7 +6,7 @@ extends Node
 ## "d0" to "d5" set the difficulty for the maps that follow, "mortal" lets the bot die:
 ## it then shows how forgiving the difficulties are compared to each other.
 
-const LIMIT := 60 * 400 # frames per map
+const LIMIT := 60 * 1200 # frames per map, the maze of map 11 takes about 650 seconds
 
 var _grid: AStarGrid2D
 var _game: Node
@@ -15,6 +15,9 @@ var _player: CharacterBody2D
 var _finished := false
 var _retreat := Vector2.ZERO
 var _lure := Vector2.ZERO
+var _lure_until := 0
+var _on_bait := false # stand right on it, the enemies run straight at the hero
+var _fetching := false # on the way back to an enemy that got stuck behind a wall
 var _difficulty := 2
 var _mortal := false
 var _touches := 0 # how often a mortal hero would have been hit by an enemy
@@ -48,6 +51,8 @@ func _play(number: int) -> bool:
 	Global.preselected_map = number
 	_finished = false
 	_lure = Vector2.ZERO
+	_fetching = false
+	_lure_until = 0
 	get_tree().change_scene_to_file("res://Game/Game.tscn")
 	await get_tree().scene_changed
 	_game = get_tree().current_scene
@@ -126,7 +131,8 @@ func _step(frame: int) -> void:
 		_walk(_map.exit.global_position + Vector2(0, 6))
 		return
 	var here := _player.global_position
-	var enemy := _nearest(enemies.filter(func(e: Node) -> bool: return not e.asleep) if enemies.any(func(e: Node) -> bool: return not e.asleep) else enemies)
+	var hunters := enemies.filter(func(e: Node) -> bool: return not e.asleep)
+	var enemy := _shortest_walk(enemies if hunters.is_empty() else hunters)
 	var slots := Global.get_item_slots()
 	slots.reverse() # the special weapon first
 	var useful := slots.filter(func(i: String) -> bool:
@@ -135,11 +141,13 @@ func _step(frame: int) -> void:
 	var chests: Array = _map.items.get_children().filter(func(i: Node) -> bool:
 		return i.has_node("Glow") and i.sprite.visible and _reachable(i.global_position))
 	if not chests.is_empty() and (not armed or frame % 1200 < 700):
-		_walk(_nearest(chests).global_position)
+		_walk(_shortest_walk(chests).global_position)
 		return
-	# drop something in front of a pursuer
+	# drop something in front of a pursuer, but not with a wall in between
 	var distance := here.distance_to(enemy.global_position)
-	if _player.velocity.length() > 80 and distance < 110 and frame % 20 == 0 \
+	var walk := _walk_length(enemy.global_position)
+	var apart := walk < INF and walk > distance * 1.5 + 80
+	if _player.velocity.length() > 80 and distance < 110 and not apart and frame % 20 == 0 \
 			and _player.velocity.dot(enemy.global_position - here) < 0:
 		var item := "ui_item_%d" % (Global.get_item_slots().find(useful[0] if armed else "bear_trap") + 1)
 		Input.action_press(item)
@@ -148,18 +156,29 @@ func _step(frame: int) -> void:
 	if enemy.asleep and _reachable(enemy.global_position):
 		_walk(enemy.global_position)
 		return
+	# enemies run straight at the hero and get stuck in mazes and niches: pick them up again
+	_fetching = apart or walk > 500 or (_fetching and walk > 100)
+	if _fetching:
+		_walk(enemy.global_position)
+		return
 	# otherwise pull the enemies back and forth across a fixed trap
 	var traps: Array = _map.traps.get_children().filter(func(t: Node) -> bool:
 		return (not t.has_method("trap_is_active") and enemy.is_hurt_by(t.kind)) and _reachable(t.global_position + Vector2(0, 16)))
 	var baits: Array = (_map.traps.get_children() + _map.items.get_children()).filter(func(t: Node) -> bool:
-		return t.get("kind") != null and enemy.is_hurt_by(t.kind))
-	if not baits.is_empty() and frame % 1800 < 900 and not armed:
-		if frame % 360 == 0 or _lure == Vector2.ZERO or here.distance_to(_lure) < 20:
-			var bait: Node2D = baits.pick_random()
-			_lure = _open_near(bait.global_position + enemy.global_position.direction_to(bait.global_position) * randf_range(40, 140))
+		return t.get("kind") != null and enemy.is_hurt_by(t.kind) \
+			and (not t.has_method("trap_is_active") or t.trap_is_active()))
+	if not baits.is_empty() and not armed and (frame % 1800 < 900 or traps.is_empty()):
+		if frame > _lure_until or _lure == Vector2.ZERO or (here.distance_to(_lure) < 20 and not _on_bait):
+			_on_bait = not _mortal and randf() < 0.7
+			if _on_bait:
+				_lure = _center(_shortest_walk(baits))
+			else:
+				var bait: Node2D = baits.pick_random()
+				_lure = _open_near(bait.global_position + enemy.global_position.direction_to(bait.global_position) * randf_range(40, 140))
+			_lure_until = frame + maxi(360, int(_walk_length(_lure))) # twice the time it takes
 		_walk(_lure)
 	elif not traps.is_empty() and not armed:
-		var trap := _nearest(traps)
+		var trap := _shortest_walk(traps)
 		var cycle := (frame / 150) % 4
 		var side: Vector2 = Vector2(0, 16) if cycle % 2 == 0 else [Vector2(130, 40), Vector2(-130, 40)][cycle / 2]
 		_walk(trap.global_position + side)
@@ -180,11 +199,33 @@ func _expire_sounds() -> void:
 				node.queue_free()
 
 
-func _nearest(nodes: Array) -> Node2D:
-	var here := _player.global_position
-	nodes.sort_custom(func(a: Node2D, b: Node2D) -> bool:
-		return a.global_position.distance_to(here) < b.global_position.distance_to(here))
-	return nodes[0]
+## Where to go next. The distance as the crow flies would let the bot turn back and forth
+## between two goals in a maze, because the other one gets closer behind a wall.
+func _shortest_walk(nodes: Array) -> Node2D:
+	var best: Node2D = nodes[0]
+	var shortest := INF
+	for node: Node2D in nodes:
+		var length := _walk_length(node.global_position)
+		if length < shortest:
+			shortest = length
+			best = node
+	return best
+
+
+## Where the feet have to be to set it off: the origin of a trap is its upper left corner.
+func _center(trap: Node2D) -> Vector2:
+	var shapes := trap.find_children("*", "CollisionShape2D", true, false)
+	return trap.global_position if shapes.is_empty() else shapes[0].global_position + Vector2(0, 4)
+
+
+func _walk_length(at: Vector2) -> float:
+	var path := _path(at)
+	if path.is_empty():
+		return INF
+	var length := path[-1].distance_to(at)
+	for i in range(1, path.size()):
+		length += path[i - 1].distance_to(path[i])
+	return length
 
 
 func _open_near(at: Vector2) -> Vector2:
@@ -211,9 +252,27 @@ func _far_from(danger: Vector2) -> Vector2:
 	return best
 
 
+## Whoever leans against a wall stands on a blocked cell: take the closest free one next to it.
+func _free_cell(at: Vector2) -> Vector2i:
+	var cell := _cell(at)
+	if not _grid.region.has_point(cell) or not _grid.is_point_solid(cell):
+		return cell
+	var best := cell
+	var closest := 40.0
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			var next := cell + Vector2i(x, y)
+			if _grid.region.has_point(next) and not _grid.is_point_solid(next):
+				var distance := _grid.get_point_position(next).distance_to(at)
+				if distance < closest:
+					closest = distance
+					best = next
+	return best
+
+
 func _path(at: Vector2) -> PackedVector2Array:
 	var from := _cell(_player.global_position)
-	var to := _cell(at)
+	var to := _free_cell(at)
 	if not _grid.region.has_point(from) or not _grid.region.has_point(to):
 		return []
 	return _grid.get_point_path(from, to, true)
