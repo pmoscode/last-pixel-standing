@@ -12,6 +12,8 @@ signal enemy_hurt
 @export var hovers := false
 
 var is_dead := false
+var asleep := false
+var _stunned := 0.0
 var _time := randf() * TAU
 var _sprite_origin: Vector2
 var _facing := 1.0
@@ -37,6 +39,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity = Vector2.ZERO
+	elif asleep:
+		velocity = velocity.move_toward(Vector2.ZERO, acceleration * delta)
+	elif _stunned > 0.0:
+		_stunned -= delta
+		velocity = velocity.move_toward(Vector2.ZERO, 350.0 * delta)
 	elif Global.player != null:
 		var direction := global_position.direction_to(Global.player.global_position)
 		velocity = velocity.move_toward(direction * max_speed, acceleration * delta)
@@ -54,10 +61,16 @@ func _animate(delta: float) -> void:
 		_facing = signf(velocity.x)
 	sprite.flip_h = _facing < 0.0
 	if hovers:
-		_time += delta * 4.0
+		_time += delta * (1.5 if asleep else 4.0)
 		sprite.position.y = _sprite_origin.y + sin(_time) * 3.0
 		sprite.rotation = velocity.x * 0.002
 		shadow.modulate.a = 0.75 + 0.2 * sin(_time)
+	elif asleep: # only breathing
+		_time += delta * 2.0
+		var breath := sin(_time) * 0.025
+		sprite.position.y = _sprite_origin.y
+		sprite.rotation = 0.0
+		sprite.scale = Vector2(1.0 - breath, 1.0 + breath)
 	else:
 		_time += delta * (4.0 + velocity.length() * 0.14)
 		var step := absf(sin(_time))
@@ -66,12 +79,36 @@ func _animate(delta: float) -> void:
 		sprite.scale = Vector2(1.04 - step * 0.06, 0.96 + step * 0.06)
 
 
+func sleep() -> void:
+	asleep = true
+	sprite.modulate = Color(0.5, 0.5, 0.65)
+	glow.energy = 0.25
+
+
+func wake() -> void:
+	if not asleep:
+		return
+	asleep = false
+	var tween := create_tween().set_parallel()
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.3)
+	tween.tween_property(glow, "energy", 0.9, 0.3)
+	Fx.burst(self, global_position + _sprite_origin, glow_color, 8, 50.0)
+
+
+## Thrown back and dazed for a moment.
+func repel(from: Vector2) -> void:
+	wake()
+	_stunned = 1.1
+	velocity = from.direction_to(global_position) * 260.0
+
+
 func hurt(hit_points: int) -> void:
 	if is_dead:
 		return
+	wake()
 	health -= hit_points
 	health_indicator.value = maxi(health, 0)
-	max_speed -= 20.0
+	max_speed = maxf(max_speed - 20.0, 15.0)
 	acceleration -= 50.0
 	Fx.flash(sprite)
 	if health > 0:

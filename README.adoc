@@ -9,7 +9,12 @@ to kindle all colours again. Its bearer must never strike a blow, so lure your e
 and let the dungeon do the fighting.
 
 * 3 tutorial maps and 18 levels in three chapters: The Dungeon, The Drowned Crypt, The Ember Forge
-* Six difficulties, keyboard and gamepad
+* Keyboard and gamepad
+* Four difficulties that play differently (`RULES` in `Global.gd`):
+** *Easy:* two hunters at a time, a hit only costs a heart, no game over, every defeat makes the map easier
+** *Normal:* up to four hunters at a time, one hit loses the battle, three tries per map
+** *Hard:* everybody hunts, faster enemies, two lifes for the whole journey, no extra ammo
+** *Nightmare:* like Hard, even faster, one life
 
 === Development
 
@@ -23,8 +28,10 @@ Made with Godot 4.8 (Forward+).
 ----
 # a bot plays the given maps from start to exit
 godot --headless --fixed-fps 60 res://tests/playthrough.tscn -- 4 5 6
+# the same on Easy (difficulty 0 to 5)
+godot --headless --fixed-fps 60 res://tests/playthrough.tscn -- d0 4 5 6
 # game flow
-godot --headless res://tests/flow.tscn -- death chapter ending ammo pause
+godot --headless res://tests/flow.tscn -- death chapter ending ammo pause easy refill
 # screenshots
 godot res://tests/screenshots.tscn -- /tmp menu storyintro 4 21
 ----

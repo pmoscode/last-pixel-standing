@@ -11,6 +11,9 @@ func _ready() -> void:
 	await get_tree().process_frame
 	get_tree().current_scene = null
 	for what in args.slice(1):
+		if what == "easy": # for everything that follows
+			Global.difficulty = 0
+			continue
 		if what.begins_with("menu"):
 			get_tree().change_scene_to_file("res://UI/MainMenu.tscn")
 			await _wait(1.5)
@@ -32,6 +35,10 @@ func _ready() -> void:
 			if not what.ends_with("c"): # c = keep the countdown visible
 				game.countdown_ui.hide()
 				await _wait(0.2)
+			if what.ends_with("h"): # h = the hunt has begun
+				while not game.game_started:
+					await get_tree().process_frame
+				await _wait(1.0)
 			if what.ends_with("x"):
 				get_tree().current_scene._map.show_exit()
 				await _wait(1.5)

@@ -15,7 +15,42 @@ const DIFFICULTIES: Array[String] = [
 	"Hard",
 	"Nightmare",
 ]
-const INITIAL_LIFES: Array[int] = [4, 4, 3, 3, 2, 1]
+## What the difficulties change, in the order Easy, Normal, Hard, Nightmare:
+##   text           shown in the difficulty dialog
+##   lifes          hearts at the start
+##   hearts_absorb  a hit only costs a heart, the map restarts (with full hearts) after the last one
+##   refill         hearts are full again on every new map
+##   hunters        enemies chasing the hero at the same time, the others sleep
+##   wake_delay     seconds until the next sleeper replaces a dead hunter
+##   speed          added to the speed of all enemies
+##   mercy          speed taken away per defeat on the same map (up to MERCY_STEPS times)
+##   chest_ammo     items per chest
+##   new_ammo       a new chest appears when nothing is left to hurt the enemies with
+##   keep_items     unused items are carried over to the next map
+const RULES: Array[Dictionary] = [
+	{
+		"text": "Two enemies hunt you at a time, the others sleep until you come close. A hit costs a heart and throws them back. No game over: maps restart with full hearts and get easier with every defeat. Chests hold two items.",
+		"lifes": 4, "hearts_absorb": true, "refill": true, "hunters": 2, "wake_delay": 3.0,
+		"speed": -15.0, "mercy": 4.0, "chest_ammo": 2, "new_ammo": true, "keep_items": true,
+	},
+	{
+		"text": "Up to four enemies hunt you at a time. One hit loses the battle, but you have three tries for every map.",
+		"lifes": 3, "hearts_absorb": false, "refill": true, "hunters": 4, "wake_delay": 1.5,
+		"speed": 0.0, "mercy": 0.0, "chest_ammo": 1, "new_ammo": true, "keep_items": true,
+	},
+	{
+		"text": "All enemies hunt you at once and run faster. Two lifes for the whole journey, no extra ammo, and items are lost after every map.",
+		"lifes": 2, "hearts_absorb": false, "refill": false, "hunters": 99, "wake_delay": 0.0,
+		"speed": 8.0, "mercy": 0.0, "chest_ammo": 1, "new_ammo": false, "keep_items": false,
+	},
+	{
+		"text": "Like Hard, but even faster. And there is only one life.",
+		"lifes": 1, "hearts_absorb": false, "refill": false, "hunters": 99, "wake_delay": 0.0,
+		"speed": 15.0, "mercy": 0.0, "chest_ammo": 1, "new_ammo": false, "keep_items": false,
+	},
+]
+const RULES_OF_DIFFICULTY: Array[int] = [0, 0, 1, 1, 2, 3]
+const MERCY_STEPS := 3
 const ITEMS: Array[String] = ["dynamite", "bear_trap"]
 
 const TEST_MAP := 90
@@ -31,6 +66,10 @@ const MAP_NAMES := {
 }
 
 var difficulty := 2
+var rules: Dictionary:
+	get:
+		return RULES[RULES_OF_DIFFICULTY[difficulty]]
+var defeats := 0 # on the current map
 var player: CharacterBody2D = null
 var player_items := {}
 var player_current_lifes := 3:
@@ -70,7 +109,7 @@ func _fit_window() -> void:
 
 
 func init_player_current_lifes() -> void:
-	player_current_lifes = INITIAL_LIFES[difficulty]
+	player_current_lifes = rules.lifes
 
 
 func add_item_to_player(item: String) -> void:
@@ -91,9 +130,8 @@ func update_player_items_in_ui() -> void:
 		player_item_changed.emit(item, player_items[item])
 
 
-## Items are only carried over to the next map on Easy and Normal, after the tutorial.
 func reset_player_items() -> void:
-	if difficulty >= 4 or current_map <= TUTORIAL_MAPS:
+	if not rules.keep_items or current_map <= TUTORIAL_MAPS:
 		player_items.clear()
 		for item in ITEMS:
 			player_item_changed.emit(item, 0)

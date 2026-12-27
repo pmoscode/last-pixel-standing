@@ -109,13 +109,25 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -135.0
-offset_right = 180.0
-offset_bottom = 135.0
+offset_left = -240.0
+offset_top = -215.0
+offset_right = 240.0
+offset_bottom = 215.0
 
-[node name="ItemList" type="ItemList" parent="Dialogs/Difficulty"]
+[node name="VBox" type="VBoxContainer" parent="Dialogs/Difficulty"]
+theme_override_constants/separation = 10
+
+[node name="ItemList" type="ItemList" parent="Dialogs/Difficulty/VBox"]
+size_flags_vertical = 3
 allow_reselect = true
+
+[node name="Text" type="Label" parent="Dialogs/Difficulty/VBox"]
+custom_minimum_size = Vector2(0, 118)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="Dialogs/Difficulty/VBox"]
+text = "Close"
 
 [node name="HowToPlay" type="PanelContainer" parent="Dialogs"]
 visible = false
@@ -227,7 +239,9 @@ text = "Close"
 [connection signal="pressed" from="Buttons/HowToPlay" to="." method="_open" binds= ["HowToPlay"]]
 [connection signal="pressed" from="Buttons/Credits" to="." method="_open" binds= ["Credits"]]
 [connection signal="pressed" from="Buttons/Exit" to="." method="_on_exit_pressed"]
-[connection signal="item_selected" from="Dialogs/Difficulty/ItemList" to="." method="_on_difficulty_chosen"]
+[connection signal="item_selected" from="Dialogs/Difficulty/VBox/ItemList" to="." method="_on_difficulty_chosen"]
+[connection signal="item_activated" from="Dialogs/Difficulty/VBox/ItemList" to="." method="_on_difficulty_activated"]
+[connection signal="pressed" from="Dialogs/Difficulty/VBox/Close" to="." method="_close_dialogs"]
 [connection signal="pressed" from="Dialogs/HowToPlay/VBox/Close" to="." method="_close_dialogs"]
 [connection signal="pressed" from="Dialogs/Credits/VBox/Close" to="." method="_close_dialogs"]
 [connection signal="pressed" from="Dialogs/MapSelect/VBox/Close" to="." method="_close_dialogs"]

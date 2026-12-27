@@ -1,5 +1,5 @@
 extends Node
-## Checks the game flow in real time: godot --headless res://tests/flow.tscn -- death|chapter|ending|ammo|pause
+## Checks the game flow in real time: godot --headless res://tests/flow.tscn -- death|chapter|ending|ammo|pause|easy|refill
 
 var _failed := 0
 
@@ -99,6 +99,52 @@ func _test_ammo() -> void:
 	game._map.enemies.get_child(0).hurt(1)
 	await get_tree().scene_changed
 	_check("no ammo on Hard costs one life", Global.player_current_lifes == 2)
+
+
+func _hunters(game: Node) -> int:
+	return game._map.enemies.get_children().filter(func(e: Node) -> bool: return not e.is_dead and not e.asleep).size()
+
+
+func _test_easy() -> void:
+	Global.difficulty = 1
+	Global.defeats = 0
+	var game := await _start(10, 4)
+	_check("two of five hunt on Easy", _hunters(game) == 2)
+	var hunter: Node2D = game._map.enemies.get_children().filter(func(e: Node) -> bool: return not e.asleep)[0]
+	hunter.global_position = game.player.global_position + Vector2(30, 0)
+	await get_tree().create_timer(0.8).timeout
+	_check("a hit costs a heart only", Global.player_current_lifes == 3 and not game.player.is_dead)
+	_check("the hunter is thrown back", hunter.global_position.distance_to(game.player.global_position) > 60)
+	hunter.hurt(99)
+	await get_tree().create_timer(4.0).timeout
+	_check("a sleeper takes over", _hunters(game) >= 2)
+	var speed: float = game._map.enemies.get_children().back().max_speed
+	await get_tree().scene_changed # stand still until all hearts are gone
+	game = await _started()
+	_check("same map with full hearts, no game over", game._map.name == "Map_10" and Global.player_current_lifes == 4)
+	_check("enemies are slower after a defeat", game._map.enemies.get_children().back().max_speed < speed)
+	Global.add_item_to_player("dynamite")
+	var before: int = Global.player_items.dynamite
+	game.player.add_item("dynamite")
+	_check("chests hold two items", Global.player_items.dynamite == before + 2)
+	Global.difficulty = 3
+
+
+func _test_refill() -> void:
+	var game := await _start(10, 1)
+	_check("four of five hunt on Normal", _hunters(game) == 4)
+	await _clear(game)
+	await get_tree().create_timer(2.0).timeout
+	await _started()
+	_check("hearts are refilled on Normal", Global.player_current_lifes == 3)
+	Global.difficulty = 4
+	game = await _start(10, 1)
+	_check("all hunt on Hard", _hunters(game) == 5)
+	await _clear(game)
+	await get_tree().create_timer(2.0).timeout
+	await _started()
+	_check("no refill on Hard", Global.player_current_lifes == 1)
+	Global.difficulty = 3
 
 
 func _test_pause() -> void:

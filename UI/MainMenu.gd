@@ -8,7 +8,8 @@ const CHAPTERS := [
 
 @onready var buttons: VBoxContainer = $Buttons
 @onready var difficulty_button: Button = $Buttons/Difficulty
-@onready var difficulty_list: ItemList = $Dialogs/Difficulty/ItemList
+@onready var difficulty_list: ItemList = $Dialogs/Difficulty/VBox/ItemList
+@onready var difficulty_text: Label = $Dialogs/Difficulty/VBox/Text
 @onready var map_chapters: VBoxContainer = $Dialogs/MapSelect/VBox/Chapters
 @onready var dialogs: Control = $Dialogs
 
@@ -31,6 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _update_difficulty_text() -> void:
 	difficulty_button.text = Global.DIFFICULTIES[Global.difficulty]
+	difficulty_text.text = Global.rules.text
 
 
 func _build_map_select() -> void:
@@ -58,6 +60,7 @@ func _start(preselected := -1) -> void:
 	Global.init_player_current_lifes()
 	Global.player_items.clear()
 	Global.current_map = 0
+	Global.defeats = 0
 	Global.preselected_map = preselected
 	if preselected > -1 or Global.test_map:
 		get_tree().change_scene_to_file("res://Game/Game.tscn")
@@ -84,6 +87,9 @@ func _close_dialogs() -> void:
 func _on_difficulty_chosen(index: int) -> void:
 	Global.difficulty = index
 	_update_difficulty_text()
+
+
+func _on_difficulty_activated(_index: int) -> void:
 	_close_dialogs()
 
 

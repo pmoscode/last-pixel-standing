@@ -3,6 +3,8 @@ extends Node
 ##   godot --headless --fixed-fps 60 res://tests/playthrough.tscn -- 1 2 3 ...
 ## The hero is invulnerable: this proves that every enemy, item and exit can be
 ## reached and that the traps work, not that the bot is a good player.
+## "d0" to "d5" set the difficulty for the maps that follow, "mortal" lets the bot die:
+## it then shows how forgiving the difficulties are compared to each other.
 
 const LIMIT := 60 * 400 # frames per map
 
@@ -13,6 +15,10 @@ var _player: CharacterBody2D
 var _finished := false
 var _retreat := Vector2.ZERO
 var _lure := Vector2.ZERO
+var _difficulty := 2
+var _mortal := false
+var _touches := 0 # how often a mortal hero would have been hit by an enemy
+var _touch_pause := 0
 
 
 func _ready() -> void:
@@ -24,13 +30,19 @@ func _ready() -> void:
 	get_tree().current_scene = null
 	var failed := 0
 	for arg in OS.get_cmdline_user_args():
-		if not await _play(int(arg)):
+		if arg == "mortal":
+			_mortal = true
+		elif arg.begins_with("d"):
+			_difficulty = int(arg)
+		elif not await _play(int(arg)):
 			failed += 1
 	get_tree().quit(failed)
 
 
 func _play(number: int) -> bool:
-	Global.difficulty = 2
+	Global.difficulty = _difficulty
+	Global.defeats = 0
+	_touches = 0
 	Global.init_player_current_lifes()
 	Global.player_items.clear()
 	Global.preselected_map = number
@@ -41,7 +53,7 @@ func _play(number: int) -> bool:
 	_game = get_tree().current_scene
 	_map = _game._map
 	_player = _game.player
-	_player.hurtbox_shape.disabled = true
+	_player.hurtbox_shape.disabled = not _mortal
 	_map.map_finished.connect(func() -> void: _finished = true)
 	while not _game.game_started:
 		await get_tree().physics_frame
@@ -52,20 +64,32 @@ func _play(number: int) -> bool:
 	print("map %2d  exit reachable: %s, chests reachable: %s" % [number, _reachable(exit_at),
 		_map.items.get_children().all(func(i: Node2D) -> bool: return i == _map.exit or not i.has_node("Glow") or _reachable(i.global_position))])
 	var frames := 0
-	while not _finished and frames < LIMIT:
+	while not _finished and frames < LIMIT and not _player.is_dead:
 		_step(frames)
+		_count_touches()
 		await get_tree().physics_frame
 		frames += 1
 	_release()
 	var alive: int = _map.get_alive_enemies("enemy")
-	print("map %2d  %-16s %s  %5.1fs  enemies left %d" % [
-		number, _map.map_name, "OK  " if _finished else "FAIL", frames / 60.0, alive])
+	print("map %2d  %-16s %s  %5.1fs  enemies left %d  touched %d" % [
+		number, _map.map_name, "OK  " if _finished else "FAIL", frames / 60.0, alive, _touches])
 	if not _finished:
 		print("       hero %s dead %s items %s, exit %s, enemies %s" % [
 			"%s v%s started %s paused %s state %s path %d" % [_player.global_position.round(), _player.velocity.round(),
 				_game.game_started, get_tree().paused, _player.state, _path(_map.exit.global_position + Vector2(0, 6)).size()], _player.is_dead, Global.player_items, _map.exit.global_position.round(),
 			_map.enemies.get_children().map(func(e: Node2D) -> String: return "%s%s" % [e.name, e.global_position.round()])])
 	return _finished
+
+
+func _count_touches() -> void:
+	_touch_pause -= 1
+	if _touch_pause > 0:
+		return
+	for enemy in _map.enemies.get_children():
+		if not enemy.is_dead and enemy.global_position.distance_to(_player.global_position) < 20:
+			_touches += 1
+			_touch_pause = 120
+			return
 
 
 func _build_grid() -> void:
@@ -98,16 +122,16 @@ func _step(frame: int) -> void:
 		_walk(_map.exit.global_position + Vector2(0, 6))
 		return
 	var here := _player.global_position
+	var enemy := _nearest(enemies.filter(func(e: Node) -> bool: return not e.asleep) if enemies.any(func(e: Node) -> bool: return not e.asleep) else enemies)
+	var air := enemy.is_in_group("enemy_air")
+	var armed := Global.has_player_item("dynamite") or (not air and Global.has_player_item("bear_trap"))
 	var chests: Array = _map.items.get_children().filter(func(i: Node) -> bool:
 		return i.has_node("Glow") and i.sprite.visible and _reachable(i.global_position))
-	var armed: bool = Global.player_items.values().any(func(n: int) -> bool: return n > 0)
 	if not chests.is_empty() and (not armed or frame % 1200 < 700):
 		_walk(_nearest(chests).global_position)
 		return
 	# drop something in front of a pursuer
-	var enemy := _nearest(enemies)
 	var distance := here.distance_to(enemy.global_position)
-	var air := enemy.is_in_group("enemy_air")
 	if _player.velocity.length() > 80 and distance < 110 and frame % 20 == 0 \
 			and _player.velocity.dot(enemy.global_position - here) < 0:
 		var item := "ui_item_1" if air or not Global.has_player_item("bear_trap") else "ui_item_2"
@@ -119,12 +143,12 @@ func _step(frame: int) -> void:
 		return (t.is_in_group("trap_air") or not air) and _reachable(t.global_position + Vector2(0, 16)))
 	var baits: Array = (_map.traps.get_children() + _map.items.get_children()).filter(func(t: Node) -> bool:
 		return t.is_in_group("trap_air" if air else "trap_floor"))
-	if not baits.is_empty() and frame % 1800 < 900 and Global.player_items.values().all(func(n: int) -> bool: return n == 0):
+	if not baits.is_empty() and frame % 1800 < 900 and not armed:
 		if frame % 360 == 0 or _lure == Vector2.ZERO or here.distance_to(_lure) < 20:
 			var bait: Node2D = baits.pick_random()
 			_lure = _open_near(bait.global_position + enemy.global_position.direction_to(bait.global_position) * randf_range(40, 140))
 		_walk(_lure)
-	elif not traps.is_empty() and Global.player_items.values().all(func(n: int) -> bool: return n == 0):
+	elif not traps.is_empty() and not armed:
 		var trap := _nearest(traps)
 		var cycle := (frame / 150) % 4
 		var side: Vector2 = Vector2(0, 16) if cycle % 2 == 0 else [Vector2(130, 40), Vector2(-130, 40)][cycle / 2]

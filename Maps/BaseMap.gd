@@ -5,7 +5,8 @@ signal exit_is_visible
 signal map_unresolvable(layer: String)
 
 const ItemChest := preload("res://Ressources/Items/Item chest.tscn")
-const SPEED_OFFSET := {0: -10.0, 1: -10.0, 4: 8.0, 5: 15.0}
+## Sleepers wake up when the hero comes this close.
+const WAKE_DISTANCE := 75.0
 const HIDDEN := Vector2(-100, -100)
 
 @export var map_name := "Map"
@@ -14,6 +15,8 @@ const HIDDEN := Vector2(-100, -100)
 @export_enum("dungeon", "crypt", "forge") var biome := "dungeon"
 
 var _exit_origin: Vector2
+var _wake_timer := 0.0
+var _ammo_timer := 1.0
 
 @onready var player_marker: Marker2D = $PlayerMarker
 @onready var camera_limit: Marker2D = $CameraLimit
@@ -23,13 +26,66 @@ var _exit_origin: Vector2
 @onready var exit: Area2D = $Items/Exit
 
 
-func setup_map(difficulty: int) -> void:
+func setup_map() -> void:
+	var speed: float = Global.rules.speed - Global.rules.mercy * mini(Global.defeats, Global.MERCY_STEPS)
 	for enemy in enemies.get_children():
-		enemy.max_speed += SPEED_OFFSET.get(difficulty, 0.0)
+		enemy.max_speed += speed
 		enemy.enemy_died.connect(_on_enemy_died)
 		enemy.enemy_hurt.connect(check_environment_state)
+		enemy.sleep()
 	_exit_origin = exit.position
 	exit.position = HIDDEN
+	set_physics_process(false)
+
+
+## Called when the countdown is over.
+func start_hunt() -> void:
+	for i in Global.rules.hunters:
+		_wake_nearest()
+	set_physics_process(true)
+
+
+## Keeps the number of hunters up and wakes everybody the hero gets too close to.
+func _physics_process(delta: float) -> void:
+	if Global.player == null:
+		return
+	_ammo_timer -= delta
+	if _ammo_timer <= 0.0: # also notices a last item that was wasted
+		_ammo_timer = 1.0
+		check_environment_state()
+	var hunters := 0
+	for enemy in enemies.get_children():
+		if enemy.is_dead:
+			continue
+		if enemy.asleep and enemy.global_position.distance_to(Global.player.global_position) < WAKE_DISTANCE:
+			enemy.wake()
+		hunters += int(not enemy.asleep)
+	if hunters >= Global.rules.hunters:
+		_wake_timer = Global.rules.wake_delay
+		return
+	_wake_timer -= delta
+	if _wake_timer <= 0.0:
+		_wake_nearest()
+		_wake_timer = Global.rules.wake_delay
+
+
+func _wake_nearest() -> void:
+	var nearest: Node2D = null
+	var best := INF
+	for enemy in enemies.get_children():
+		var distance: float = enemy.global_position.distance_to(Global.player.global_position)
+		if enemy.asleep and not enemy.is_dead and distance < best:
+			best = distance
+			nearest = enemy
+	if nearest != null:
+		nearest.wake()
+
+
+## The pixel flares up when the hero is hit and survives.
+func repel_enemies(from: Vector2, radius: float) -> void:
+	for enemy in enemies.get_children():
+		if not enemy.is_dead and enemy.global_position.distance_to(from) < radius:
+			enemy.repel(from)
 
 
 func _on_enemy_died() -> void:

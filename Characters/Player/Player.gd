@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
 signal player_died
+signal player_repelled # hit, but a heart was left
 signal player_dying
 signal player_dropped_item(item: String)
+
+const INVULNERABLE_SECONDS := 2.0
 
 enum State { DYNAMIC, STATIC }
 
@@ -12,6 +15,7 @@ enum State { DYNAMIC, STATIC }
 
 var walk_direction := 0.0
 var state := State.DYNAMIC
+var _invulnerable := false
 var is_dead := false:
 	set(value):
 		is_dead = value
@@ -74,12 +78,34 @@ func set_state_static() -> void:
 
 
 func add_item(item: String) -> void:
-	Global.add_item_to_player(item)
+	for i in Global.rules.chest_ammo:
+		Global.add_item_to_player(item)
 
 
 func hurt(_hit_points: int) -> void:
+	if _invulnerable:
+		return
+	if Global.rules.hearts_absorb and not is_dead and Global.player_current_lifes > 1:
+		_absorb_hit()
+		return
 	hurtbox.create_hit_effect(sprite.position, walk_direction)
 	sound.play()
+
+
+func _absorb_hit() -> void:
+	_invulnerable = true
+	Global.player_current_lifes -= 1
+	hurtbox_shape.set_deferred("disabled", true)
+	Fx.light_flash(self, global_position, Color(0.7, 0.95, 1.0), 2.0, 3.0, 0.6)
+	Fx.burst(self, global_position + Vector2(0, -16), Color(0.7, 0.95, 1.0), 30, 150.0)
+	Fx.shake(self, 5.0)
+	player_repelled.emit()
+	var blink := create_tween().set_loops(int(INVULNERABLE_SECONDS / 0.2))
+	blink.tween_property(sprite, "modulate:a", 0.3, 0.1)
+	blink.tween_property(sprite, "modulate:a", 1.0, 0.1)
+	await blink.finished
+	_invulnerable = false
+	hurtbox_shape.set_deferred("disabled", false) # enemies still touching the hero hit again
 
 
 func _on_hurtanimation_finished() -> void:

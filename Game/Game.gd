@@ -6,6 +6,7 @@ const DROPPABLE := {
 }
 const DROP_DISTANCE := 45.0
 const DROP_CORRECTION := Vector2(-12, -15)
+const REPEL_RADIUS := 170.0
 const MENU := "res://UI/MainMenu.tscn"
 const STORY := "res://Game/Story.tscn"
 
@@ -30,6 +31,7 @@ func _ready() -> void:
 	Global.player = player
 	Global.reset_player_items()
 	Global.update_player_items_in_ui()
+	player.player_repelled.connect(_on_player_repelled)
 	setup_map(_first_map())
 
 
@@ -56,7 +58,7 @@ func setup_map(map: int) -> void:
 	_map = load("res://Maps/Map_%d.tscn" % map).instantiate()
 	_map.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_map)
-	_map.setup_map(Global.difficulty)
+	_map.setup_map()
 	_map.map_finished.connect(change_map)
 	_map.exit_is_visible.connect($AudioExitVisible.play)
 	_map.map_unresolvable.connect(check_level_state)
@@ -98,6 +100,7 @@ func _start_countdown() -> void:
 	countdown_ui.hide()
 	get_tree().paused = false
 	player.set_state_dynamic()
+	_map.start_hunt()
 	game_started = true
 
 
@@ -106,6 +109,9 @@ func change_map() -> void:
 		return
 	_stop_game()
 	$AudioLevelComplete.play()
+	Global.defeats = 0
+	if Global.rules.refill:
+		Global.init_player_current_lifes()
 	var next := Global.current_map + 1
 	if Global.is_preselected_map() or Global.test_map:
 		_show_message("Map cleared!")
@@ -126,7 +132,7 @@ func change_map() -> void:
 
 func _on_player_dying() -> void:
 	# The life is taken after the sound ended
-	_show_message("Game Over" if Global.player_current_lifes <= 1 else "Battle lost")
+	_show_message("Game Over" if Global.player_current_lifes <= 1 and not Global.rules.hearts_absorb else "Battle lost")
 
 
 func _on_player_died() -> void:
@@ -134,13 +140,20 @@ func _on_player_died() -> void:
 		return
 	_losing = true
 	Global.player_current_lifes -= 1
+	Global.defeats += 1
 	_stop_game()
 	$AudioGameOver.play()
-	if Global.player_current_lifes <= 0:
+	if Global.player_current_lifes <= 0 and not Global.rules.hearts_absorb:
 		await _leave(MENU)
 	else:
 		await _fade(1.0)
+		if Global.rules.hearts_absorb:
+			Global.init_player_current_lifes()
 		get_tree().reload_current_scene()
+
+
+func _on_player_repelled() -> void:
+	_map.repel_enemies(player.global_position, REPEL_RADIUS)
 
 
 func _stop_game() -> void:
@@ -203,9 +216,11 @@ func _is_blocked(at: Vector2) -> bool:
 
 
 func check_level_state(layer: String) -> void:
+	if not no_ammo_timer.is_stopped():
+		return
 	if Global.has_player_item("dynamite") or (layer == "floor" and Global.has_player_item("bear_trap")):
 		return
-	if Global.difficulty >= 4:
+	if not Global.rules.new_ammo:
 		_show_message("No ammo left")
 		no_ammo_timer.start()
 	else:
