@@ -1,0 +1,190 @@
+# Taskfile für "Last Pixel Standing" – https://taskfile.dev
+#
+#   task                      → Übersicht aller Tasks
+#   task run                  → Spiel starten
+#   task test                 → alle Tests (parallel, rund eine Minute)
+#   task screenshots -- 4 21  → Kontrollbilder nach build/screenshots
+#   task build                → Linux, Windows und macOS exportieren
+#
+# Der Pfad zu Godot lässt sich überschreiben:  GODOT=/pfad/zu/godot task run
+
+version: "3"
+
+vars:
+  GODOT: '{{.GODOT | default "godot"}}'
+  PYTHON: '{{.PYTHON | default "python3"}}'
+  EXPORT_NAME: last-pixel-standing
+  VENV: .godot/tools-venv # von git und Godot ignoriert
+
+tasks:
+  default:
+    desc: Zeigt alle verfügbaren Tasks
+    silent: true
+    cmds:
+      - task --list
+
+  # ---------------------------------------------------------------- Spielen
+
+  run:
+    desc: Startet das Spiel
+    aliases: [play]
+    cmds:
+      - '{{.GODOT}} --path . {{.CLI_ARGS}}'
+
+  run:debug:
+    desc: Startet das Spiel mit sichtbaren Kollisionsformen und Navigation
+    cmds:
+      - '{{.GODOT}} --path . --debug-collisions --debug-navigation {{.CLI_ARGS}}'
+
+  editor:
+    desc: Öffnet das Projekt im Godot-Editor
+    aliases: [edit]
+    cmds:
+      - '{{.GODOT}} --path . --editor'
+
+  import:
+    desc: Importiert neue und geänderte Assets
+    run: once
+    cmds:
+      - '{{.GODOT}} --headless --path . --import'
+
+  # ---------------------------------------------------------------- Testen
+
+  test:
+    desc: Alle Tests – Spielablauf und Bot auf allen 21 Karten
+    deps: [import]
+    cmds:
+      - task: test:all
+
+  test:all:
+    internal: true
+    deps:
+      - for:
+          - death chapter ending
+          - ammo pause easy refill
+          - slime mimic wraith golem imp
+        task: flow
+        vars: { WHAT: "{{.ITEM}}" }
+      - for:
+          - 1 2 3 4 5 6 7
+          - 8 9 10 11 12 13 14
+          - 15 16 17 18 19 20 21
+        task: maps
+        vars: { WHAT: "{{.ITEM}}" }
+
+  test:flow:
+    desc: "Spielablauf, alles oder einzeln: task test:flow -- death golem"
+    deps: [import]
+    cmds:
+      - task: flow
+        vars:
+          WHAT: '{{.CLI_ARGS | default "death chapter ending ammo pause easy refill slime mimic wraith golem imp"}}'
+
+  test:maps:
+    desc: "Bot spielt Karten durch: task test:maps -- 4 5 6 (davor optional d0 bis d5 für die Schwierigkeit)"
+    deps: [import]
+    cmds:
+      - task: maps
+        vars: { WHAT: '{{.CLI_ARGS | default "4 5 6"}}' }
+
+  flow:
+    internal: true
+    label: "test:flow {{.WHAT}}"
+    preconditions:
+      # ein unbekannter Name würde den Testlauf endlos hängen lassen
+      - sh: for t in {{.WHAT}}; do grep -q "^func _test_$t()" tests/flow.gd || exit 1; done
+        msg: "Unbekannter Test in: {{.WHAT}}"
+    cmds:
+      - '{{.GODOT}} --headless --path . res://tests/flow.tscn -- {{.WHAT}}'
+
+  maps:
+    internal: true
+    label: "test:maps {{.WHAT}}"
+    cmds:
+      - '{{.GODOT}} --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- {{.WHAT}}'
+
+  screenshots:
+    desc: "Kontrollbilder nach build/screenshots: task screenshots -- menu storyintro 4 21"
+    deps: [import, build:dir]
+    cmds:
+      - mkdir -p build/screenshots
+      - '{{.GODOT}} --path . res://tests/screenshots.tscn -- "{{.ROOT_DIR}}/build/screenshots" {{.CLI_ARGS | default "menu storyintro 4 14 21"}}'
+
+  # ---------------------------------------------------------------- Grafiken
+
+  bake:
+    desc: Erzeugt Kacheln und Spielfigur neu und importiert sie
+    cmds:
+      - task: bake:tiles
+      - task: bake:player
+      - task: import
+
+  bake:tiles:
+    desc: Erzeugt die Kacheln in Ressources/Biomes
+    deps: [venv]
+    cmds:
+      - '{{.VENV}}/bin/python tools/bake_tiles.py'
+
+  bake:player:
+    desc: Erzeugt die Spielfigur Characters/Player/pix.png
+    deps: [venv]
+    cmds:
+      - '{{.VENV}}/bin/python tools/bake_player.py'
+
+  venv:
+    internal: true
+    run: once
+    status:
+      - '{{.VENV}}/bin/python -c "import numpy, PIL"'
+    cmds:
+      - '{{.PYTHON}} -m venv {{.VENV}}'
+      - '{{.VENV}}/bin/pip install --quiet --disable-pip-version-check numpy pillow'
+
+  # ---------------------------------------------------------------- Bauen
+
+  build:
+    desc: Exportiert das Spiel für Linux, Windows und macOS nach build/
+    cmds: # nacheinander, die Exporte teilen sich den Import-Cache
+      - task: build:linux
+      - task: build:windows
+      - task: build:mac
+
+  build:linux:
+    desc: Exportiert für Linux
+    cmds:
+      - task: export
+        vars: { PRESET: linux, FILE: "{{.EXPORT_NAME}}.x86_64" }
+
+  build:windows:
+    desc: Exportiert für Windows
+    cmds:
+      - task: export
+        vars: { PRESET: windows, FILE: "{{.EXPORT_NAME}}.exe" }
+
+  build:mac:
+    desc: Exportiert für macOS
+    cmds:
+      - task: export
+        vars: { PRESET: mac, FILE: "{{.EXPORT_NAME}}.zip" }
+
+  export:
+    internal: true
+    label: "build:{{.PRESET}}"
+    deps: [import, build:dir]
+    cmds:
+      - mkdir -p build/{{.PRESET}}
+      - '{{.GODOT}} --headless --path . --export-release "{{.PRESET}}" build/{{.PRESET}}/{{.FILE}}'
+
+  build:dir:
+    internal: true
+    run: once
+    status:
+      - test -f build/.gdignore
+    cmds: # sonst importiert Godot die eigenen Screenshots
+      - mkdir -p build
+      - touch build/.gdignore
+
+  clean:
+    desc: Löscht build/ (Exporte und Screenshots)
+    cmds:
+      - rm -rf build

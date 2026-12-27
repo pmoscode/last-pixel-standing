@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://Characters/Player/AH-People1.png" id="1"]
+[ext_resource type="Texture2D" path="res://Characters/Player/pix.png" id="1"]
 [ext_resource type="Texture2D" path="res://Ressources/Shadows/LargeShadow.png" id="2"]
 [ext_resource type="Script" path="res://Characters/Player/Player.gd" id="3"]
 [ext_resource type="PackedScene" path="res://Overlap/Hurtbox.tscn" id="4"]
@@ -28,7 +28,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [4]
+"values": [1]
 }
 
 [sub_resource type="Animation" id="Idle_left"]
@@ -44,7 +44,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [16]
+"values": [4]
 }
 
 [sub_resource type="Animation" id="Idle_right"]
@@ -60,7 +60,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [28]
+"values": [7]
 }
 
 [sub_resource type="Animation" id="Idle_up"]
@@ -76,7 +76,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [40]
+"values": [10]
 }
 
 [sub_resource type="Animation" id="Run_down"]
@@ -93,7 +93,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [3, 4, 5, 4]
+"values": [0, 1, 2, 1]
 }
 
 [sub_resource type="Animation" id="Run_left"]
@@ -110,7 +110,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [15, 16, 17, 16]
+"values": [3, 4, 5, 4]
 }
 
 [sub_resource type="Animation" id="Run_right"]
@@ -127,7 +127,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [27, 28, 29, 28]
+"values": [6, 7, 8, 7]
 }
 
 [sub_resource type="Animation" id="Run_up"]
@@ -144,7 +144,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [39, 40, 41, 40]
+"values": [9, 10, 11, 10]
 }
 
 [sub_resource type="AnimationLibrary" id="lib"]
@@ -253,12 +253,13 @@ scale_amount_max = 3.0
 color = Color(0.75, 0.68, 0.72, 0.45)
 
 [node name="Player" type="Sprite2D" parent="."]
-position = Vector2(-15.4582, -32.7566)
+position = Vector2(-15, -40)
 texture = ExtResource("1")
 centered = false
-hframes = 12
-vframes = 8
-frame = 4
+offset = Vector2(-5, 0)
+hframes = 3
+vframes = 4
+frame = 1
 
 [node name="Light" type="PointLight2D" parent="."]
 position = Vector2(0, -16)

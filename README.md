@@ -27,8 +27,14 @@ Made with Godot 4.8 (Forward+).
 - **Level design:** paint the old 16px tiles on `TileMap` / `TileMap_overlay` of a map inheriting from
   `Maps/BaseMap.tscn`. `Maps/MapSkin.gd` turns them into walls, floor, light and shadows of the chosen `biome` at runtime.
 - **Biome tiles:** `tools/bake_tiles.py` (needs numpy and Pillow) draws the images in `Ressources/Biomes`.
+- **Player:** `tools/bake_player.py` (needs Pillow) draws Pix (`Characters/Player/pix.png`) to match the story pictures.
 - **New enemies:** inherit from `Characters/Enemies/GenericEnemy.tscn` and set `immune_to`, `weak_to` and `ammo`.
   Traps and items carry a `kind` of damage (fire, blast, spike, pit, salt, light, water).
+
+### Tasks
+
+`Taskfile.yml` wraps the common commands for [Task](https://taskfile.dev): `task` lists them all,
+`task run` starts the game, `task test` runs all tests, `task build` exports for Linux, Windows and macOS.
 
 ### Tests
 
